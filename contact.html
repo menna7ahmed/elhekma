@@ -1,1051 +1,1284 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تواصل معنا - الحكمة الطبية</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تواصل معنا - الحكمة الطبية</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Cairo', sans-serif;
-      padding-top: 120px;
-      overflow-x: hidden;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(79,195,247,0.18), transparent 28%),
-        radial-gradient(circle at 85% 15%, rgba(6,37,39,0.12), transparent 30%),
-        linear-gradient(135deg, #f8fbfc 0%, #edf7f8 45%, #ffffff 100%);
-      color: #222;
-    }
-
-    a {
-      text-decoration: none;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image:
-        url("https://cdn-icons-png.flaticon.com/512/2966/2966486.png"),
-        url("https://cdn-icons-png.flaticon.com/512/4320/4320337.png"),
-        url("https://cdn-icons-png.flaticon.com/512/3022/3022567.png"),
-        url("https://cdn-icons-png.flaticon.com/512/4149/4149672.png");
-      background-size: 90px, 80px, 85px, 75px;
-      background-position: 8% 25%, 92% 45%, 12% 82%, 80% 78%;
-      background-repeat: no-repeat;
-      opacity: 0.045;
-      pointer-events: none;
-      animation: floatMedical 9s ease-in-out infinite alternate;
-      z-index: -1;
-    }
-
-    @keyframes floatMedical {
-      from { transform: translateY(0); }
-      to { transform: translateY(-24px); }
-    }
-
-    .top-navbar {
-      background: #062527;
-      color: #fff;
-      padding: 8px 0;
-      font-size: 0.85rem;
-      position: fixed;
-      top: 0;
-      right: 0;
-      left: 0;
-      z-index: 1050;
-      border-bottom: 2px solid #fff;
-    }
-
-    .top-navbar a {
-      color: rgba(255,255,255,0.9);
-      margin: 0 8px;
-      font-weight: 500;
-      font-size: 0.82rem;
-      white-space: nowrap;
-    }
-
-    .top-navbar a:hover {
-      color: #4fc3f7;
-    }
-
-    .top-navbar .phone {
-      font-weight: 800;
-      color: #fff;
-      margin-right: 15px;
-    }
-
-    .main-navbar {
-      background: rgba(255,255,255,0.94);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 8px 30px rgba(6,37,39,0.12);
-      padding: 12px 0;
-      position: fixed;
-      top: 38px;
-      right: 0;
-      left: 0;
-      z-index: 1040;
-    }
-
-    .navbar-brand {
-      font-weight: 800;
-      color: #062527 !important;
-      font-size: 1.55rem;
-      display: flex;
-      align-items: center;
-    }
-
-    .navbar-brand img {
-      max-height: 50px;
-      margin-left: 10px;
-      border-radius: 10px;
-    }
-
-    .dropdown-toggle {
-      background: linear-gradient(135deg, #062527, #0a5c61);
-      color: #fff;
-      border: none;
-      padding: 9px 20px;
-      border-radius: 50px;
-      font-weight: 700;
-      box-shadow: 0 8px 20px rgba(6,37,39,0.25);
-    }
-
-    .dropdown-menu {
-      padding: 10px 0;
-      border: none;
-      box-shadow: 0 15px 45px rgba(0,0,0,0.16);
-      border-radius: 18px;
-      min-width: 290px;
-      max-height: 500px;
-      overflow-y: auto;
-    }
-
-    .dropdown-item {
-      padding: 10px 25px;
-      font-weight: 600;
-      border-right: 3px solid transparent;
-    }
-
-    .dropdown-item:hover {
-      background: #e8f4f5;
-      color: #062527;
-      border-right-color: #062527;
-    }
-
-    .dropdown-item i,
-    .dropdown-header i {
-      margin-left: 10px;
-      color: #062527;
-      width: 22px;
-      text-align: center;
-    }
-
-    .dropdown-header {
-      font-weight: 800;
-      color: #062527;
-      background: #f0f7f7;
-      padding: 10px 25px;
-    }
-
-    .search-box {
-      display: flex;
-      align-items: center;
-      flex: 1;
-      max-width: 430px;
-      margin: 0 15px;
-    }
-
-    .search-box input {
-      border-radius: 50px 0 0 50px;
-      padding: 9px 18px;
-      border: 2px solid #dce8e9;
-      border-left: none;
-      background: #f8fafa;
-      width: 100%;
-      outline: none;
-    }
-
-    .search-box input:focus {
-      border-color: #062527;
-      background: #fff;
-    }
-
-    .search-btn {
-      border-radius: 0 50px 50px 0;
-      background: #062527;
-      color: #fff;
-      border: 2px solid #062527;
-      padding: 9px 20px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .customer-service {
-      font-weight: 700;
-      color: #062527;
-      white-space: nowrap;
-      margin-right: 12px;
-      transition:0.3s;
-    }
-
-    .customer-service:hover {
-      color:#25d366;
-      transform:translateY(-2px);
-    }
-
-    .cart-icon { display:none; } /* removed cart */
-    .old-cart-icon {
-      font-size: 1.5rem;
-      color: #062527;
-      position: relative;
-      margin-right: 15px;
-    }
-
-    .badge-cart { display:none; } /* removed badge */
-    .old-badge-cart {
-      position: absolute;
-      top: -10px;
-      right: -10px;
-      background: #062527;
-      color: #fff;
-      border-radius: 50%;
-      padding: 2px 8px;
-      font-size: 0.7rem;
-    }
-
-    .icon-btn {
-      background: #eef7f8;
-      border: none;
-      color: #062527;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      margin-right: 7px;
-      transition: 0.3s;
-    }
-
-    .icon-btn:hover {
-      background: #062527;
-      color: #fff;
-      transform: scale(1.1);
-    }
-
-    .page-header {
-      position: relative;
-      overflow: hidden;
-      background:
-        linear-gradient(135deg, rgba(6,37,39,0.95), rgba(10,72,76,0.92)),
-        url("https://images.unsplash.com/photo-1581093458791-9d15482442f6?auto=format&fit=crop&w=1600&q=80");
-      background-size: cover;
-      background-position: center;
-      color: #fff;
-      padding: 90px 0 70px;
-      text-align: center;
-      margin-top: 70px;
-    }
-
-    .page-header::before {
-      content: "";
-      position: absolute;
-      width: 280px;
-      height: 280px;
-      background: rgba(79,195,247,0.18);
-      border-radius: 50%;
-      top: -90px;
-      left: -80px;
-      filter: blur(5px);
-      animation: glowMove 5s ease-in-out infinite alternate;
-    }
-
-    @keyframes glowMove {
-      from { transform: scale(1); opacity: .5; }
-      to { transform: scale(1.25); opacity: 1; }
-    }
-
-    .page-header h1 {
-      position: relative;
-      z-index: 2;
-      font-size: 3rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-      text-shadow: 0 8px 25px rgba(0,0,0,0.25);
-    }
-
-    .page-header p {
-      position: relative;
-      z-index: 2;
-      font-size: 1.2rem;
-      opacity: 0.95;
-    }
-
-    .contact-section {
-      padding: 65px 0 35px;
-    }
-
-    .contact-card {
-      position: relative;
-      overflow: hidden;
-      height: 100%;
-      text-align: center;
-      padding: 34px 22px;
-      border-radius: 24px;
-      background: rgba(255,255,255,0.93);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(6,37,39,0.09);
-      box-shadow: 0 14px 40px rgba(6,37,39,0.11);
-      transition: 0.35s ease;
-    }
-
-    .contact-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(79,195,247,0.18), transparent 45%);
-      opacity: 0;
-      transition: 0.35s;
-    }
-
-    .contact-card:hover::before {
-      opacity: 1;
-    }
-
-    .contact-card:hover {
-      transform: translateY(-10px) scale(1.02);
-      box-shadow: 0 24px 60px rgba(6,37,39,0.22);
-      border-color: rgba(6,37,39,0.25);
-    }
-
-    .contact-card > i {
-      position: relative;
-      z-index: 2;
-      width: 78px;
-      height: 78px;
-      margin: 0 auto 18px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #062527, #0a5c61);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.4rem;
-      box-shadow: 0 12px 28px rgba(6,37,39,0.25);
-      transition: 0.35s;
-    }
-
-    .contact-card:hover > i {
-      transform: rotate(8deg) scale(1.08);
-      box-shadow: 0 0 30px rgba(79,195,247,0.55);
-    }
-
-    .contact-card h5,
-    .contact-card p,
-    .contact-card a {
-      position: relative;
-      z-index: 2;
-    }
-
-    .contact-card h5 {
-      font-weight: 800;
-      color: #062527;
-      margin-bottom: 8px;
-    }
-
-    .contact-card p {
-      color: #555;
-      margin-bottom: 14px;
-    }
-
-    .contact-link {
-      display: inline-block;
-      padding: 9px 18px;
-      border-radius: 50px;
-      color: #062527;
-      font-weight: 800;
-      background: #e8f4f5;
-      border: 1px solid rgba(6,37,39,0.12);
-      transition: 0.3s;
-    }
-
-    .contact-link:hover {
-      background: #062527;
-      color: #fff;
-      box-shadow: 0 8px 22px rgba(6,37,39,0.25);
-    }
-
-    .contact-info-box,
-    .location-box,
-    .counter-box {
-      background: rgba(255,255,255,0.94);
-      border-radius: 24px;
-      padding: 30px;
-      border: 1px solid rgba(6,37,39,0.08);
-      box-shadow: 0 15px 40px rgba(6,37,39,0.1);
-      transition: 0.35s;
-    }
-
-    .contact-info-box:hover,
-    .location-box:hover,
-    .counter-box:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 24px 55px rgba(6,37,39,0.18);
-    }
-
-    .contact-info-box {
-      border-right: 5px solid #062527;
-      height: 100%;
-    }
-
-    .contact-info-box h5 {
-      font-weight: 800;
-      color: #062527;
-      margin-bottom: 22px;
-    }
-
-    .info-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      margin-bottom: 17px;
-    }
-
-    .info-item i {
-      width: 42px;
-      height: 42px;
-      background: linear-gradient(135deg, #062527, #0a5c61);
-      color: #fff;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 8px 20px rgba(6,37,39,0.2);
-    }
-
-    .info-item p {
-      margin: 0;
-      color: #555;
-      line-height: 1.8;
-    }
-
-    .info-item strong {
-      color: #062527;
-    }
-
-    .counter-section {
-      padding: 40px 0;
-    }
-
-    .counter-box {
-      text-align: center;
-      padding: 32px 20px;
-    }
-
-    .counter-box i {
-      font-size: 2.5rem;
-      color: #062527;
-      margin-bottom: 12px;
-    }
-
-    .counter-number {
-      font-size: 2.6rem;
-      font-weight: 800;
-      color: #062527;
-    }
-
-    .counter-label {
-      color: #555;
-      font-weight: 700;
-    }
-
-    .location-section {
-      padding: 35px 0;
-    }
-
-    .location-box h4 {
-      color: #062527;
-      font-weight: 800;
-      margin-bottom: 20px;
-    }
-
-    .location-box iframe {
-      width: 100%;
-      height: 330px;
-      border: none;
-      border-radius: 18px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
-    }
-
-    .footer-custom {
-      background: #062527;
-      color: #fff;
-      padding: 45px 0 20px;
-      margin-top: 55px;
-    }
-
-    .footer-custom h5 {
-      font-weight: 800;
-      margin-bottom: 15px;
-    }
-
-    .footer-links a {
-      color: rgba(255,255,255,0.75);
-      margin: 0 10px;
-      font-size: 0.9rem;
-    }
-
-    .footer-links a:hover {
-      color: #4fc3f7;
-    }
-
-    .social-icons a {
-      display: inline-flex;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      margin: 0 5px;
-      transition: 0.3s;
-    }
-
-    .social-icons a:hover {
-      background: #4fc3f7;
-      color: #062527;
-      transform: translateY(-4px);
-    }
-
-    .copy {
-      color: rgba(255,255,255,0.55);
-      font-size: 0.85rem;
-    }
-
-    .whatsapp-float {
-      position: fixed;
-      bottom: 25px;
-      left: 25px;
-      background: #25d366;
-      color: #fff;
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.4rem;
-      box-shadow: 0 5px 25px rgba(37,211,102,0.5);
-      z-index: 999;
-      transition: 0.3s;
-    }
-
-    .whatsapp-float:hover {
-      transform: scale(1.1);
-      color: #fff;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(35px);
-      transition: 0.75s ease;
-    }
-
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    body.dark-mode {
-      background: #101415;
-      color: #e0e0e0;
-    }
-
-    body.dark-mode .main-navbar,
-    body.dark-mode .contact-card,
-    body.dark-mode .contact-info-box,
-    body.dark-mode .location-box,
-    body.dark-mode .counter-box {
-      background: rgba(30,30,30,0.94);
-      color: #e0e0e0;
-    }
-
-    body.dark-mode h5,
-    body.dark-mode h4,
-    body.dark-mode .counter-number,
-    body.dark-mode .navbar-brand,
-    body.dark-mode .customer-service,
-    body.dark-mode .customer-service {
-      color: #4fc3f7 !important;
-    }
-
-    body.dark-mode p,
-    body.dark-mode .counter-label {
-      color: #bbb;
-    }
-
-    @media (max-width: 992px) {
       body {
-        padding-top: 95px;
+        font-family: "Cairo", sans-serif;
+        padding-top: 120px;
+        overflow-x: hidden;
+        background:
+          radial-gradient(
+            circle at 15% 20%,
+            rgba(79, 195, 247, 0.18),
+            transparent 28%
+          ),
+          radial-gradient(
+            circle at 85% 15%,
+            rgba(6, 37, 39, 0.12),
+            transparent 30%
+          ),
+          linear-gradient(135deg, #f8fbfc 0%, #edf7f8 45%, #ffffff 100%);
+        color: #222;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          url("https://cdn-icons-png.flaticon.com/512/2966/2966486.png"),
+          url("https://cdn-icons-png.flaticon.com/512/4320/4320337.png"),
+          url("https://cdn-icons-png.flaticon.com/512/3022/3022567.png"),
+          url("https://cdn-icons-png.flaticon.com/512/4149/4149672.png");
+        background-size: 90px, 80px, 85px, 75px;
+        background-position:
+          8% 25%,
+          92% 45%,
+          12% 82%,
+          80% 78%;
+        background-repeat: no-repeat;
+        opacity: 0.045;
+        pointer-events: none;
+        animation: floatMedical 9s ease-in-out infinite alternate;
+        z-index: -1;
+      }
+
+      @keyframes floatMedical {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(-24px);
+        }
       }
 
       .top-navbar {
-        display: none;
+        background: #062527;
+        color: #fff;
+        padding: 8px 0;
+        font-size: 0.85rem;
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        z-index: 1050;
+        border-bottom: 2px solid #fff;
+      }
+
+      .top-navbar a {
+        color: rgba(255, 255, 255, 0.9);
+        margin: 0 8px;
+        font-weight: 500;
+        font-size: 0.82rem;
+        white-space: nowrap;
+      }
+
+      .top-navbar a:hover {
+        color: #4fc3f7;
+      }
+
+      .top-navbar .phone {
+        font-weight: 800;
+        color: #fff;
+        margin-right: 15px;
       }
 
       .main-navbar {
-        top: 0;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 8px 30px rgba(6, 37, 39, 0.12);
+        padding: 12px 0;
+        position: fixed;
+        top: 38px;
+        right: 0;
+        left: 0;
+        z-index: 1040;
       }
 
-      .search-box {
-        max-width: 100%;
-        margin: 15px 0;
-      }
-
-      .page-header {
-        margin-top: 55px;
-        padding: 65px 0 45px;
-      }
-
-      .page-header h1 {
-        font-size: 2.2rem;
-      }
-    }
-
-    @media (max-width: 768px) {
       .navbar-brand {
-        font-size: 1.1rem;
+        font-weight: 800;
+        color: #062527 !important;
+        font-size: 1.55rem;
+        display: flex;
+        align-items: center;
       }
 
       .navbar-brand img {
-        max-height: 34px;
+        max-height: 50px;
+        margin-left: 10px;
+        border-radius: 10px;
       }
 
       .dropdown-toggle {
-        font-size: 0.75rem;
-        padding: 7px 12px;
+        background: linear-gradient(135deg, #062527, #0a5c61);
+        color: #fff;
+        border: none;
+        padding: 9px 20px;
+        border-radius: 50px;
+        font-weight: 700;
+        box-shadow: 0 8px 20px rgba(6, 37, 39, 0.25);
+      }
+
+      .dropdown-menu {
+        padding: 10px 0;
+        border: none;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.16);
+        border-radius: 18px;
+        min-width: 290px;
+        max-height: 500px;
+        overflow-y: auto;
+      }
+
+      .dropdown-item {
+        padding: 10px 25px;
+        font-weight: 600;
+        border-right: 3px solid transparent;
+      }
+
+      .dropdown-item:hover {
+        background: #e8f4f5;
+        color: #062527;
+        border-right-color: #062527;
+      }
+
+      .dropdown-item i,
+      .dropdown-header i {
+        margin-left: 10px;
+        color: #062527;
+        width: 22px;
+        text-align: center;
+      }
+
+      .dropdown-header {
+        font-weight: 800;
+        color: #062527;
+        background: #f0f7f7;
+        padding: 10px 25px;
+      }
+
+      .search-box {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        max-width: 430px;
+        margin: 0 15px;
+      }
+
+      .search-box input {
+        border-radius: 50px 0 0 50px;
+        padding: 9px 18px;
+        border: 2px solid #dce8e9;
+        border-left: none;
+        background: #f8fafa;
+        width: 100%;
+        outline: none;
+      }
+
+      .search-box input:focus {
+        border-color: #062527;
+        background: #fff;
+      }
+
+      .search-btn {
+        border-radius: 0 50px 50px 0;
+        background: #062527;
+        color: #fff;
+        border: 2px solid #062527;
+        padding: 9px 20px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .customer-service {
+        font-weight: 700;
+        color: #062527;
+        white-space: nowrap;
+        margin-right: 12px;
+        transition: 0.3s;
+      }
+
+      .customer-service:hover {
+        color: #25d366;
+        transform: translateY(-2px);
+      }
+
+      .cart-icon {
+        display: none;
+      } /* removed cart */
+      .old-cart-icon {
+        font-size: 1.5rem;
+        color: #062527;
+        position: relative;
+        margin-right: 15px;
+      }
+
+      .badge-cart {
+        display: none;
+      } /* removed badge */
+      .old-badge-cart {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: #062527;
+        color: #fff;
+        border-radius: 50%;
+        padding: 2px 8px;
+        font-size: 0.7rem;
+      }
+
+      .icon-btn {
+        background: #eef7f8;
+        border: none;
+        color: #062527;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        margin-right: 7px;
+        transition: 0.3s;
+      }
+
+      .icon-btn:hover {
+        background: #062527;
+        color: #fff;
+        transform: scale(1.1);
+      }
+
+      .page-header {
+        position: relative;
+        overflow: hidden;
+        background:
+          linear-gradient(
+            135deg,
+            rgba(6, 37, 39, 0.95),
+            rgba(10, 72, 76, 0.92)
+          ),
+          url("https://images.unsplash.com/photo-1581093458791-9d15482442f6?auto=format&fit=crop&w=1600&q=80");
+        background-size: cover;
+        background-position: center;
+        color: #fff;
+        padding: 90px 0 70px;
+        text-align: center;
+        margin-top: 70px;
+      }
+
+      .page-header::before {
+        content: "";
+        position: absolute;
+        width: 280px;
+        height: 280px;
+        background: rgba(79, 195, 247, 0.18);
+        border-radius: 50%;
+        top: -90px;
+        left: -80px;
+        filter: blur(5px);
+        animation: glowMove 5s ease-in-out infinite alternate;
+      }
+
+      @keyframes glowMove {
+        from {
+          transform: scale(1);
+          opacity: 0.5;
+        }
+        to {
+          transform: scale(1.25);
+          opacity: 1;
+        }
       }
 
       .page-header h1 {
-        font-size: 1.8rem;
+        position: relative;
+        z-index: 2;
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 12px;
+        text-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
       }
 
       .page-header p {
-        font-size: 1rem;
+        position: relative;
+        z-index: 2;
+        font-size: 1.2rem;
+        opacity: 0.95;
+      }
+
+      .contact-section {
+        padding: 65px 0 35px;
       }
 
       .contact-card {
-        padding: 28px 18px;
+        position: relative;
+        overflow: hidden;
+        height: 100%;
+        text-align: center;
+        padding: 34px 22px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.93);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(6, 37, 39, 0.09);
+        box-shadow: 0 14px 40px rgba(6, 37, 39, 0.11);
+        transition: 0.35s ease;
+      }
+
+      .contact-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(79, 195, 247, 0.18),
+          transparent 45%
+        );
+        opacity: 0;
+        transition: 0.35s;
+      }
+
+      .contact-card:hover::before {
+        opacity: 1;
+      }
+
+      .contact-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 24px 60px rgba(6, 37, 39, 0.22);
+        border-color: rgba(6, 37, 39, 0.25);
+      }
+
+      .contact-card > i {
+        position: relative;
+        z-index: 2;
+        width: 78px;
+        height: 78px;
+        margin: 0 auto 18px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #062527, #0a5c61);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.4rem;
+        box-shadow: 0 12px 28px rgba(6, 37, 39, 0.25);
+        transition: 0.35s;
+      }
+
+      .contact-card:hover > i {
+        transform: rotate(8deg) scale(1.08);
+        box-shadow: 0 0 30px rgba(79, 195, 247, 0.55);
+      }
+
+      .contact-card h5,
+      .contact-card p,
+      .contact-card a {
+        position: relative;
+        z-index: 2;
+      }
+
+      .contact-card h5 {
+        font-weight: 800;
+        color: #062527;
+        margin-bottom: 8px;
+      }
+
+      .contact-card p {
+        color: #555;
+        margin-bottom: 14px;
+      }
+
+      .contact-link {
+        display: inline-block;
+        padding: 9px 18px;
+        border-radius: 50px;
+        color: #062527;
+        font-weight: 800;
+        background: #e8f4f5;
+        border: 1px solid rgba(6, 37, 39, 0.12);
+        transition: 0.3s;
+      }
+
+      .contact-link:hover {
+        background: #062527;
+        color: #fff;
+        box-shadow: 0 8px 22px rgba(6, 37, 39, 0.25);
+      }
+
+      .contact-info-box,
+      .location-box,
+      .counter-box {
+        background: rgba(255, 255, 255, 0.94);
+        border-radius: 24px;
+        padding: 30px;
+        border: 1px solid rgba(6, 37, 39, 0.08);
+        box-shadow: 0 15px 40px rgba(6, 37, 39, 0.1);
+        transition: 0.35s;
+      }
+
+      .contact-info-box:hover,
+      .location-box:hover,
+      .counter-box:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 24px 55px rgba(6, 37, 39, 0.18);
+      }
+
+      .contact-info-box {
+        border-right: 5px solid #062527;
+        height: 100%;
+      }
+
+      .contact-info-box h5 {
+        font-weight: 800;
+        color: #062527;
+        margin-bottom: 22px;
+      }
+
+      .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 17px;
+      }
+
+      .info-item i {
+        width: 42px;
+        height: 42px;
+        background: linear-gradient(135deg, #062527, #0a5c61);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 8px 20px rgba(6, 37, 39, 0.2);
+      }
+
+      .info-item p {
+        margin: 0;
+        color: #555;
+        line-height: 1.8;
+      }
+
+      .info-item strong {
+        color: #062527;
+      }
+
+      .counter-section {
+        padding: 40px 0;
+      }
+
+      .counter-box {
+        text-align: center;
+        padding: 32px 20px;
+      }
+
+      .counter-box i {
+        font-size: 2.5rem;
+        color: #062527;
+        margin-bottom: 12px;
+      }
+
+      .counter-number {
+        font-size: 2.6rem;
+        font-weight: 800;
+        color: #062527;
+      }
+
+      .counter-label {
+        color: #555;
+        font-weight: 700;
+      }
+
+      .location-section {
+        padding: 35px 0;
+      }
+
+      .location-box h4 {
+        color: #062527;
+        font-weight: 800;
+        margin-bottom: 20px;
       }
 
       .location-box iframe {
-        height: 240px;
+        width: 100%;
+        height: 330px;
+        border: none;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
       }
-    }
-  
-    body.dark-mode .dropdown-menu {
-      background:#252525;
-    }
-    body.dark-mode .dropdown-item {
-      color:#eee;
-    }
-    body.dark-mode .dropdown-item:hover {
-      background:#333;
-      color:#4fc3f7;
-    }
-    body.dark-mode .dropdown-header {
-      background:#1b1b1b;
-      color:#4fc3f7;
-    }
-    body.dark-mode .search-box input {
-      background:#2d2d2d;
-      border-color:#444;
-      color:#e0e0e0;
-    }
-    body.dark-mode .icon-btn {
-      color:#4fc3f7;
-      background:#2d2d2d;
-    }
 
-  </style>
-</head>
-
-<body>
-
-  
-  <nav class="top-navbar">
-    <div class="container d-flex justify-content-between align-items-center flex-wrap">
-      <div class="d-flex flex-wrap">
-        <a href="index.html"><i class="fas fa-hospital ms-1"></i> الصفحة الرئيسية</a>
-        <a href="عروض الحكمة.html"><i class="fas fa-fire ms-1"></i> عروض الحكمة</a>
-        <a href="قسم المستعمل.html"><i class="fas fa-undo-alt ms-1"></i> قسم المستعمل</a>
-        <a href="صيانة وقطع غيار.html"><i class="fas fa-wrench ms-1"></i> طلب صيانة</a>
-        <a href="contact.html"><i class="fas fa-phone ms-1"></i> تواصل معنا</a>
-        <a href="اراء.html"><i class="fas fa-star ms-1"></i> آراء العملاء</a>
-      </div>
-    </div>
-  </nav>
-
-
-  <nav class="main-navbar navbar navbar-expand-lg">
-    <div class="container">
-      <div class="d-flex align-items-center" style="gap:10px;">
-        <a class="navbar-brand" href="index.html">
-          <img src="لوجو الحكمة.jpeg" alt="شعار الحكمة" onerror="this.style.display='none'" />
-          شركة الحكمة للتجهيزات الطبية
-        </a>
-
-        <div class="dropdown">
-          <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown">
-            <i class="fas fa-bars"></i> جميع التصنيفات
-          </button>
-
-          
-          <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
-            <li><a class="dropdown-item" href="all-products.html"><i class="fas fa-th-list"></i> عرض جميع المنتجات</a></li>
-            <li><a class="dropdown-item" href="الاكثر مبيعا.html"><i class="fas fa-crown"></i> الأكثر مبيعاً</a></li>
-            <li><a class="dropdown-item" href="عروض الحكمة.html"><i class="fas fa-fire"></i> عروض الحكمة</a></li>
-            <li><hr class="dropdown-divider"></li>
-
-            <li class="dropdown-header"><i class="fas fa-tags"></i> عروض أجهزة الحكمة</li>
-            <li><a class="dropdown-item" href="عروض اجهزة عد الدم.html"><i class="fas fa-microscope"></i> عروض اجهزة عد الدم</a></li>
-            <li><a class="dropdown-item" href="عروض اجهزة كيمياء.html"><i class="fas fa-vial"></i> عروض اجهزة الكيمياء</a></li>
-            <li><a class="dropdown-item" href="عروض اجهزة المعمل الاساسية.html"><i class="fas fa-flask"></i> عروض اجهزة المعمل الاساسية</a></li>
-            <li><a class="dropdown-item" href="قسم المستعمل.html"><i class="fas fa-undo-alt"></i> عروض اجهزة معامل مستعملة بالضمان</a></li>
-            <li><a class="dropdown-item" href="صيانة وقطع غيار.html"><i class="fas fa-tools"></i> عروض الصيانة وقطع الغيار</a></li>
-            <li><hr class="dropdown-divider"></li>
-
-            <li class="dropdown-header"><i class="fas fa-layer-group"></i> أقسام الأجهزة</li>
-            <li><a class="dropdown-item" href="املاح.html"><i class="fas fa-bolt"></i> اجهزة أملاح</a></li>
-            <li><a class="dropdown-item" href="اليزا.html"><i class="fas fa-table"></i> اجهزة إليزا</a></li>
-            <li><a class="dropdown-item" href="التنفس.html"><i class="fas fa-lungs"></i> اجهزة التنفس</a></li>
-            <li><a class="dropdown-item" href="poc.html"><i class="fas fa-bolt"></i> اجهزة POC</a></li>
-            <li><a class="dropdown-item" href="سونار.html"><i class="fas fa-wave-square"></i> اجهزة السونار</a></li>
-            <li><a class="dropdown-item" href="سنترفيوج.html"><i class="fas fa-sync-alt"></i> سنترفيوج</a></li>
-            <li><a class="dropdown-item" href="cbc-devices.html"><i class="fas fa-x-ray"></i> اجهزة أشعة</a></li>
-            <li><a class="dropdown-item" href="ميكروسكوب.html"><i class="fas fa-microscope"></i> اجهزة ميكروسكوب</a></li>
-            <li><a class="dropdown-item" href="هرمونات.html"><i class="fas fa-dna"></i> اجهزة هرمونات</a></li>
-            <li><a class="dropdown-item" href="coagulation-devices.html"><i class="fas fa-clock"></i> اجهزة تحليل سيولة</a></li>
-            <li><a class="dropdown-item" href="تقطير المياه.html"><i class="fas fa-water"></i> اجهزة تقطير المياه</a></li>
-            <li><hr class="dropdown-divider"></li>
-
-            <li class="dropdown-header"><i class="fas fa-boxes-stacked"></i> المستهلكات والمحاليل</li>
-            <li><a class="dropdown-item" href="محاليل كيمياء.html"><i class="fas fa-flask"></i> محاليل كيمياء</a></li>
-            <li><a class="dropdown-item" href="مستلزمات معملية.html"><i class="fas fa-syringe"></i> مستلزمات معملية</a></li>
-            <li><a class="dropdown-item" href="اختبارات سريعة.html"><i class="fas fa-bolt"></i> اختبارات سريعة</a></li>
-            <li><a class="dropdown-item" href="semen-analysis.html"><i class="fas fa-flask"></i> تحليل السائل المنوي</a></li>
-            <li><a class="dropdown-item" href="protein-analysis.html"><i class="fas fa-dna"></i> تحليل بروتينات</a></li>
-            <li><a class="dropdown-item" href="محاليل فاين كير.html"><i class="fas fa-heartbeat"></i> محاليل فاين كير</a></li>
-            <li><hr class="dropdown-divider"></li>
-
-            <li><a class="dropdown-item" href="اراء.html"><i class="fas fa-star"></i> آراء العملاء</a></li>
-            <li><a class="dropdown-item" href="contact.html"><i class="fas fa-phone"></i> تواصل معنا</a></li>
-          </ul>
-
-        </div>
-      </div>
-
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="mainNavbar">
-        <div class="search-box">
-          <input type="text" placeholder="ابحث عن جهاز أو مستلزم" id="searchInput" />
-          <button class="search-btn" onclick="performSearch()">
-            <i class="fas fa-search"></i> بحث
-          </button>
-        </div>
-
-        <a class="customer-service" href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9" target="_blank"><i class="fas fa-headset"></i> خدمة العملاء</a>
-
-        <button class="icon-btn" onclick="toggleDarkMode()" title="الوضع الداكن">
-          <i class="fas fa-moon" id="darkModeIcon"></i>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <section class="page-header">
-    <div class="container">
-      <h1><i class="fas fa-headset ms-2"></i> تواصل معنا</h1>
-      <p>نحن هنا لخدمتك في الأجهزة الطبية والمعملية والمستلزمات والصيانة</p>
-    </div>
-  </section>
-
-  <section class="contact-section">
-    <div class="container">
-      <div class="row g-4">
-
-        <div class="col-lg-3 col-md-6 reveal">
-          <div class="contact-card">
-            <i class="fab fa-facebook-f"></i>
-            <h5>فيسبوك</h5>
-            <p>تابع أحدث العروض والمنتجات</p>
-            <a href="https://www.facebook.com/profile.php?id=100065119627662" target="_blank" class="contact-link">
-              زر صفحتنا <i class="fas fa-arrow-left ms-1"></i>
-            </a>
-          </div>
-        </div>
-
-        <div class="col-lg-3 col-md-6 reveal">
-          <div class="contact-card">
-            <i class="fab fa-whatsapp"></i>
-            <h5>واتساب</h5>
-            <p>تواصل مباشر وسريع معنا</p>
-            <a href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D9%88%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%B4%D8%B1%D9%83%D8%A9%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9" target="_blank" class="contact-link">
-              01003432587 <i class="fas fa-arrow-left ms-1"></i>
-            </a>
-          </div>
-        </div>
-
-        <div class="col-lg-3 col-md-6 reveal">
-          <div class="contact-card">
-            <i class="fas fa-phone-alt"></i>
-            <h5>الهاتف</h5>
-            <p>اتصل بنا لأي استفسار</p>
-            <a href="tel:01021141996" class="contact-link">
-              01021141996 <i class="fas fa-arrow-left ms-1"></i>
-            </a>
-          </div>
-        </div>
-
-        <div class="col-lg-3 col-md-6 reveal">
-          <div class="contact-card">
-            <i class="fas fa-envelope"></i>
-            <h5>البريد الإلكتروني</h5>
-            <p>راسلنا على الإيميل الرسمي</p>
-            <a href="mailto:elhekm.luxor@gmail.com" class="contact-link">
-              إرسال إيميل <i class="fas fa-arrow-left ms-1"></i>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="py-4">
-    <div class="container">
-      <div class="row g-4">
-
-        <div class="col-lg-5 reveal">
-          <div class="contact-info-box">
-            <h5><i class="fas fa-info-circle ms-2"></i> معلومات التواصل</h5>
-
-            <div class="info-item">
-              <i class="fas fa-map-marker-alt"></i>
-              <p><strong>العنوان:</strong> الأقصر –المدينة المنورة  – شارع عمر بن عبد العزيز  </p>
-            </div>
-
-            <div class="info-item">
-              <i class="fas fa-phone-alt"></i>
-              <p><strong>الهاتف:</strong> 01021141996</p>
-            </div>
-
-            <div class="info-item">
-              <i class="fab fa-whatsapp"></i>
-              <p><strong>واتساب:</strong> 01003432587</p>
-            </div>
-
-            <div class="info-item">
-              <i class="fas fa-envelope"></i>
-              <p><strong>البريد الإلكتروني:</strong> elhekm.luxor@gmail.com</p>
-            </div>
-
-            <div class="info-item">
-              <i class="fab fa-facebook-f"></i>
-              <p>
-                <strong>فيسبوك:</strong>
-                <a href="https://www.facebook.com/profile.php?id=100065119627662" target="_blank" style="color:#062527;font-weight:800;">
-                  صفحة الحكمة الطبية
-                </a>
-              </p>
-            </div>
-          </div>
-        </div>
-<div class="col-lg-7 reveal">
-  <div class="location-box">
-    <h4><i class="fas fa-location-dot ms-2"></i> موقعنا على الخريطة</h4>
-
-    <iframe
-      src="https://www.google.com/maps?q=https://maps.app.goo.gl/yfeNQGF7Y8pGwuEt7&output=embed"
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
-
-    <a href="https://maps.app.goo.gl/yfeNQGF7Y8pGwuEt7" target="_blank" class="contact-link mt-3">
-      افتح الموقع على خرائط Google <i class="fas fa-location-arrow ms-1"></i>
-    </a>
-  </div>
-</div>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="counter-section">
-    <div class="container">
-      <div class="row g-4">
-
-        <div class="col-lg-3 col-md-6 reveal">
-          <div class="counter-box">
-            <i class="fas fa-user-doctor"></i>
-            <div class="counter-number" data-target="7000">0</div>
-            <div class="counter-label">عميل تعامل معنا</div>
-          </div>
-        </div>
-
-        <div class="col-lg-3 col-md-6 reveal">
-          <div class="counter-box">
-            <i class="fas fa-microscope"></i>
-            <div class="counter-number" data-target="10000">0</div>
-            <div class="counter-label">جهاز طبي ومعملي</div>
-          </div>
-        </div>
-
-        <div class="col-lg-3 col-md-6 reveal">
-          <div class="counter-box">
-            <i class="fas fa-screwdriver-wrench"></i>
-            <div class="counter-number" data-target="4800">0</div>
-            <div class="counter-label">عملية صيانة</div>
-          </div>
-        </div>
-
-        <div class="col-lg-3 col-md-6 reveal">
-          <div class="counter-box">
-            <i class="fas fa-star"></i>
-            <div class="counter-number" data-target="12">0</div>
-            <div class="counter-label">سنوات خبرة</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  
-  <footer class="footer-custom">
-    <div class="container text-center">
-      <h5>شركة الحكمة للتجهيزات الطبية</h5>
-      <p>بيع وصيانة الأجهزة الطبية والمعملية والمستلزمات الطبية</p>
-
-      <div class="footer-links mb-3">
-        <a href="index.html">الرئيسية</a>
-        <a href="عروض الحكمة.html">عروض الحكمة</a>
-        <a href="all-products.html">المنتجات</a>
-        <a href="صيانة وقطع غيار.html">الصيانة</a>
-        <a href="اراء.html">آراء العملاء</a>
-        <a href="contact.html">تواصل معنا</a>
-      </div>
-
-      <div class="social-icons mb-3">
-        <a href="https://www.facebook.com/profile.php?id=100065119627662" target="_blank"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://wa.me/201003432587" target="_blank"><i class="fab fa-whatsapp"></i></a>
-        <a href="mailto:elhekm.luxor@gmail.com"><i class="fas fa-envelope"></i></a>
-        <a href="tel:01021141996"><i class="fas fa-phone"></i></a>
-      </div>
-
-      <hr>
-      <div class="d-flex justify-content-between align-items-center flex-wrap">
-        <p class="copy mb-0">جميع الحقوق محفوظة &copy; 2026 شركة الحكمة للمستلزمات الطبية</p>
-        <p class="copy mb-0"><i class="fas fa-phone ms-1"></i> 01021141996</p>
-      </div>
-    </div>
-  </footer>
-
-
-  <a href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%B4%D8%B1%D9%83%D8%A9%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9" target="_blank" class="whatsapp-float">
-    <i class="fab fa-whatsapp"></i>
-  </a>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-  <script>
-    function performSearch() {
-      const value = document.getElementById("searchInput").value.trim().toLowerCase();
-      const sections = document.querySelectorAll(".contact-card, .contact-info-box, .location-box, .counter-box");
-
-      sections.forEach(item => {
-        const col = item.closest('[class*="col-"]') || item;
-        const text = item.innerText.toLowerCase();
-        col.style.display = !value || text.includes(value) ? "" : "none";
-      });
-    }
-
-    function toggleDarkMode() {
-      document.body.classList.toggle("dark-mode");
-      const icon = document.getElementById("darkModeIcon");
-
-      if (document.body.classList.contains("dark-mode")) {
-        icon.classList.remove("fa-moon");
-        icon.classList.add("fa-sun");
-      } else {
-        icon.classList.remove("fa-sun");
-        icon.classList.add("fa-moon");
+      .footer-custom {
+        background: #062527;
+        color: #fff;
+        padding: 45px 0 20px;
+        margin-top: 55px;
       }
-    }
 
-    const revealElements = document.querySelectorAll(".reveal");
+      .footer-custom h5 {
+        font-weight: 800;
+        margin-bottom: 15px;
+      }
 
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("active");
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.75);
+        margin: 0 10px;
+        font-size: 0.9rem;
+      }
+
+      .footer-links a:hover {
+        color: #4fc3f7;
+      }
+
+      .social-icons a {
+        display: inline-flex;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        margin: 0 5px;
+        transition: 0.3s;
+      }
+
+      .social-icons a:hover {
+        background: #4fc3f7;
+        color: #062527;
+        transform: translateY(-4px);
+      }
+
+      .copy {
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 0.85rem;
+      }
+
+      .whatsapp-float {
+        position: fixed;
+        bottom: 25px;
+        left: 25px;
+        background: #25d366;
+        color: #fff;
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.4rem;
+        box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5);
+        z-index: 999;
+        transition: 0.3s;
+      }
+
+      .whatsapp-float:hover {
+        transform: scale(1.1);
+        color: #fff;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(35px);
+        transition: 0.75s ease;
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      body.dark-mode {
+        background: #101415;
+        color: #e0e0e0;
+      }
+
+      body.dark-mode .main-navbar,
+      body.dark-mode .contact-card,
+      body.dark-mode .contact-info-box,
+      body.dark-mode .location-box,
+      body.dark-mode .counter-box {
+        background: rgba(30, 30, 30, 0.94);
+        color: #e0e0e0;
+      }
+
+      body.dark-mode h5,
+      body.dark-mode h4,
+      body.dark-mode .counter-number,
+      body.dark-mode .navbar-brand,
+      body.dark-mode .customer-service,
+      body.dark-mode .customer-service {
+        color: #4fc3f7 !important;
+      }
+
+      body.dark-mode p,
+      body.dark-mode .counter-label {
+        color: #bbb;
+      }
+
+      @media (max-width: 992px) {
+        body {
+          padding-top: 95px;
         }
-      });
-    }, {
-      threshold: 0.15
-    });
 
-    revealElements.forEach(el => revealObserver.observe(el));
+        .top-navbar {
+          display: none;
+        }
 
-    const counters = document.querySelectorAll(".counter-number");
-    let counterStarted = false;
+        .main-navbar {
+          top: 0;
+        }
 
-    function startCounters() {
-      counters.forEach(counter => {
-        const target = +counter.getAttribute("data-target");
-        let current = 0;
-        const speed = Math.max(1, Math.floor(target / 70));
+        .search-box {
+          max-width: 100%;
+          margin: 15px 0;
+        }
 
-        const update = () => {
-          current += speed;
-          if (current < target) {
-            counter.innerText = current;
-            requestAnimationFrame(update);
-          } else {
-            counter.innerText = target + "+";
-          }
-        };
+        .page-header {
+          margin-top: 55px;
+          padding: 65px 0 45px;
+        }
 
-        update();
-      });
-    }
-
-    const counterSection = document.querySelector(".counter-section");
-
-    const counterObserver = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting && !counterStarted) {
-        counterStarted = true;
-        startCounters();
+        .page-header h1 {
+          font-size: 2.2rem;
+        }
       }
-    }, {
-      threshold: 0.3
-    });
 
-    counterObserver.observe(counterSection);
-  </script>
+      @media (max-width: 768px) {
+        .navbar-brand {
+          font-size: 1.1rem;
+        }
 
-</body>
+        .navbar-brand img {
+          max-height: 34px;
+        }
+
+        .dropdown-toggle {
+          font-size: 0.75rem;
+          padding: 7px 12px;
+        }
+
+        .page-header h1 {
+          font-size: 1.8rem;
+        }
+
+        .page-header p {
+          font-size: 1rem;
+        }
+
+        .contact-card {
+          padding: 28px 18px;
+        }
+
+        .location-box iframe {
+          height: 240px;
+        }
+      }
+
+      body.dark-mode .dropdown-menu {
+        background: #252525;
+      }
+      body.dark-mode .dropdown-item {
+        color: #eee;
+      }
+      body.dark-mode .dropdown-item:hover {
+        background: #333;
+        color: #4fc3f7;
+      }
+      body.dark-mode .dropdown-header {
+        background: #1b1b1b;
+        color: #4fc3f7;
+      }
+      body.dark-mode .search-box input {
+        background: #2d2d2d;
+        border-color: #444;
+        color: #e0e0e0;
+      }
+      body.dark-mode .icon-btn {
+        color: #4fc3f7;
+        background: #2d2d2d;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="top-navbar">
+      <div
+        class="container d-flex justify-content-between align-items-center flex-wrap"
+      >
+        <div class="d-flex flex-wrap">
+          <a href="index.html"
+            ><i class="fas fa-hospital ms-1"></i> الصفحة الرئيسية</a
+          >
+          <a href="عروض الحكمة.html"
+            ><i class="fas fa-fire ms-1"></i> عروض الحكمة</a
+          >
+          <a href="قسم المستعمل.html"
+            ><i class="fas fa-undo-alt ms-1"></i> قسم المستعمل</a
+          >
+          <a href="صيانة وقطع غيار.html"
+            ><i class="fas fa-wrench ms-1"></i> طلب صيانة</a
+          >
+          <a href="contact.html"
+            ><i class="fas fa-phone ms-1"></i> تواصل معنا</a
+          >
+          <a href="اراء.html"><i class="fas fa-star ms-1"></i> آراء العملاء</a>
+        </div>
+      </div>
+    </nav>
+
+    <nav class="main-navbar navbar navbar-expand-lg">
+      <div class="container">
+        <div class="d-flex align-items-center" style="gap: 10px">
+          <a class="navbar-brand" href="index.html">
+            <img
+              src="لوجو الحكمة.jpeg"
+              alt="شعار الحكمة"
+              onerror="this.style.display = 'none'"
+            />
+            شركة الحكمة
+          </a>
+
+          <div class="dropdown">
+            <button
+              class="dropdown-toggle"
+              type="button"
+              data-bs-toggle="dropdown"
+            >
+              <i class="fas fa-bars"></i> جميع التصنيفات
+            </button>
+
+            <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+              <li>
+                <a class="dropdown-item" href="all-products.html"
+                  ><i class="fas fa-th-list"></i> عرض جميع المنتجات</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="الاكثر مبيعا.html"
+                  ><i class="fas fa-crown"></i> الأكثر مبيعاً</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="عروض الحكمة.html"
+                  ><i class="fas fa-fire"></i> عروض الحكمة</a
+                >
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+
+              <li class="dropdown-header">
+                <i class="fas fa-tags"></i> عروض أجهزة الحكمة
+              </li>
+              <li>
+                <a class="dropdown-item" href="عروض اجهزة عد الدم.html"
+                  ><i class="fas fa-microscope"></i> عروض اجهزة عد الدم</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="عروض اجهزة كيمياء.html"
+                  ><i class="fas fa-vial"></i> عروض اجهزة الكيمياء</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="عروض اجهزة المعمل الاساسية.html"
+                  ><i class="fas fa-flask"></i> عروض اجهزة المعمل الاساسية</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="قسم المستعمل.html"
+                  ><i class="fas fa-undo-alt"></i> عروض اجهزة معامل مستعملة
+                  بالضمان</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="صيانة وقطع غيار.html"
+                  ><i class="fas fa-tools"></i> عروض الصيانة وقطع الغيار</a
+                >
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+
+              <li class="dropdown-header">
+                <i class="fas fa-layer-group"></i> أقسام الأجهزة
+              </li>
+              <li>
+                <a class="dropdown-item" href="املاح.html"
+                  ><i class="fas fa-bolt"></i> اجهزة أملاح</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="اليزا.html"
+                  ><i class="fas fa-table"></i> اجهزة إليزا</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="التنفس.html"
+                  ><i class="fas fa-lungs"></i> اجهزة التنفس</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="poc.html"
+                  ><i class="fas fa-bolt"></i> اجهزة POC</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="سونار.html"
+                  ><i class="fas fa-wave-square"></i> اجهزة السونار</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="سنترفيوج.html"
+                  ><i class="fas fa-sync-alt"></i> سنترفيوج</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="cbc-devices.html"
+                  ><i class="fas fa-x-ray"></i> اجهزة أشعة</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="ميكروسكوب.html"
+                  ><i class="fas fa-microscope"></i> اجهزة ميكروسكوب</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="هرمونات.html"
+                  ><i class="fas fa-dna"></i> اجهزة هرمونات</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="coagulation-devices.html"
+                  ><i class="fas fa-clock"></i> اجهزة تحليل سيولة</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="تقطير المياه.html"
+                  ><i class="fas fa-water"></i> اجهزة تقطير المياه</a
+                >
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+
+              <li class="dropdown-header">
+                <i class="fas fa-boxes-stacked"></i> المستهلكات والمحاليل
+              </li>
+              <li>
+                <a class="dropdown-item" href="محاليل كيمياء.html"
+                  ><i class="fas fa-flask"></i> محاليل كيمياء</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="مستلزمات معملية.html"
+                  ><i class="fas fa-syringe"></i> مستلزمات معملية</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="اختبارات سريعة.html"
+                  ><i class="fas fa-bolt"></i> اختبارات سريعة</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="semen-analysis.html"
+                  ><i class="fas fa-flask"></i> تحليل السائل المنوي</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="protein-analysis.html"
+                  ><i class="fas fa-dna"></i> تحليل بروتينات</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="محاليل فاين كير.html"
+                  ><i class="fas fa-heartbeat"></i> محاليل فاين كير</a
+                >
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+
+              <li>
+                <a class="dropdown-item" href="اراء.html"
+                  ><i class="fas fa-star"></i> آراء العملاء</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="contact.html"
+                  ><i class="fas fa-phone"></i> تواصل معنا</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <div class="search-box">
+            <input
+              type="text"
+              placeholder="ابحث عن جهاز أو مستلزم"
+              id="searchInput"
+            />
+            <button class="search-btn" onclick="performSearch()">
+              <i class="fas fa-search"></i> بحث
+            </button>
+          </div>
+
+          <a
+            class="customer-service"
+            href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9"
+            target="_blank"
+            ><i class="fas fa-headset"></i> خدمة العملاء</a
+          >
+
+          <button
+            class="icon-btn"
+            onclick="toggleDarkMode()"
+            title="الوضع الداكن"
+          >
+            <i class="fas fa-moon" id="darkModeIcon"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="page-header">
+      <div class="container">
+        <h1><i class="fas fa-headset ms-2"></i> تواصل معنا</h1>
+        <p>نحن هنا لخدمتك في الأجهزة الطبية والمعملية والمستلزمات والصيانة</p>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6 reveal">
+            <div class="contact-card">
+              <i class="fab fa-facebook-f"></i>
+              <h5>فيسبوك</h5>
+              <p>تابع أحدث العروض والمنتجات</p>
+              <a
+                href="https://www.facebook.com/profile.php?id=100065119627662"
+                target="_blank"
+                class="contact-link"
+              >
+                زر صفحتنا <i class="fas fa-arrow-left ms-1"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 reveal">
+            <div class="contact-card">
+              <i class="fab fa-whatsapp"></i>
+              <h5>واتساب</h5>
+              <p>تواصل مباشر وسريع معنا</p>
+              <a
+                href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D9%88%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%B4%D8%B1%D9%83%D8%A9%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9"
+                target="_blank"
+                class="contact-link"
+              >
+                01003432587 <i class="fas fa-arrow-left ms-1"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 reveal">
+            <div class="contact-card">
+              <i class="fas fa-phone-alt"></i>
+              <h5>الهاتف</h5>
+              <p>اتصل بنا لأي استفسار</p>
+              <a href="tel:01021141996" class="contact-link">
+                01021141996 <i class="fas fa-arrow-left ms-1"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 reveal">
+            <div class="contact-card">
+              <i class="fas fa-envelope"></i>
+              <h5>البريد الإلكتروني</h5>
+              <p>راسلنا على الإيميل الرسمي</p>
+              <a href="mailto:elhekm.luxor@gmail.com" class="contact-link">
+                إرسال إيميل <i class="fas fa-arrow-left ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-4">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-5 reveal">
+            <div class="contact-info-box">
+              <h5><i class="fas fa-info-circle ms-2"></i> معلومات التواصل</h5>
+
+              <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <p>
+                  <strong>العنوان:</strong> الأقصر –المدينة المنورة – شارع عمر
+                  بن عبد العزيز
+                </p>
+              </div>
+
+              <div class="info-item">
+                <i class="fas fa-phone-alt"></i>
+                <p><strong>الهاتف:</strong> 01021141996</p>
+              </div>
+
+              <div class="info-item">
+                <i class="fab fa-whatsapp"></i>
+                <p><strong>واتساب:</strong> 01003432587</p>
+              </div>
+
+              <div class="info-item">
+                <i class="fas fa-envelope"></i>
+                <p>
+                  <strong>البريد الإلكتروني:</strong> elhekm.luxor@gmail.com
+                </p>
+              </div>
+
+              <div class="info-item">
+                <i class="fab fa-facebook-f"></i>
+                <p>
+                  <strong>فيسبوك:</strong>
+                  <a
+                    href="https://www.facebook.com/profile.php?id=100065119627662"
+                    target="_blank"
+                    style="color: #062527; font-weight: 800"
+                  >
+                    صفحة الحكمة الطبية
+                  </a>
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7 reveal">
+            <div class="location-box">
+              <h4>
+                <i class="fas fa-location-dot ms-2"></i> موقعنا على الخريطة
+              </h4>
+
+              <iframe
+                src="https://www.google.com/maps?q=https://maps.app.goo.gl/yfeNQGF7Y8pGwuEt7&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              >
+              </iframe>
+
+              <a
+                href="https://maps.app.goo.gl/yfeNQGF7Y8pGwuEt7"
+                target="_blank"
+                class="contact-link mt-3"
+              >
+                افتح الموقع على خرائط Google
+                <i class="fas fa-location-arrow ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="counter-section">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6 reveal">
+            <div class="counter-box">
+              <i class="fas fa-user-doctor"></i>
+              <div class="counter-number" data-target="7000">0</div>
+              <div class="counter-label">عميل تعامل معنا</div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 reveal">
+            <div class="counter-box">
+              <i class="fas fa-microscope"></i>
+              <div class="counter-number" data-target="10000">0</div>
+              <div class="counter-label">جهاز طبي ومعملي</div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 reveal">
+            <div class="counter-box">
+              <i class="fas fa-screwdriver-wrench"></i>
+              <div class="counter-number" data-target="4800">0</div>
+              <div class="counter-label">عملية صيانة</div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 reveal">
+            <div class="counter-box">
+              <i class="fas fa-star"></i>
+              <div class="counter-number" data-target="12">0</div>
+              <div class="counter-label">سنوات خبرة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-custom">
+      <div class="container text-center">
+        <h5>شركة الحكمة للتجهيزات الطبية</h5>
+        <p>بيع وصيانة الأجهزة الطبية والمعملية والمستلزمات الطبية</p>
+
+        <div class="footer-links mb-3">
+          <a href="index.html">الرئيسية</a>
+          <a href="عروض الحكمة.html">عروض الحكمة</a>
+          <a href="all-products.html">المنتجات</a>
+          <a href="صيانة وقطع غيار.html">الصيانة</a>
+          <a href="اراء.html">آراء العملاء</a>
+          <a href="contact.html">تواصل معنا</a>
+        </div>
+
+        <div class="social-icons mb-3">
+          <a
+            href="https://www.facebook.com/profile.php?id=100065119627662"
+            target="_blank"
+            ><i class="fab fa-facebook-f"></i
+          ></a>
+          <a href="https://wa.me/201003432587" target="_blank"
+            ><i class="fab fa-whatsapp"></i
+          ></a>
+          <a href="mailto:elhekm.luxor@gmail.com"
+            ><i class="fas fa-envelope"></i
+          ></a>
+          <a href="tel:01021141996"><i class="fas fa-phone"></i></a>
+        </div>
+
+        <hr />
+        <div
+          class="d-flex justify-content-between align-items-center flex-wrap"
+        >
+          <p class="copy mb-0">
+            جميع الحقوق محفوظة &copy; 2026 شركة الحكمة للمستلزمات الطبية
+          </p>
+          <p class="copy mb-0"><i class="fas fa-phone ms-1"></i> 01021141996</p>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%B4%D8%B1%D9%83%D8%A9%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9"
+      target="_blank"
+      class="whatsapp-float"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      function performSearch() {
+        const value = document
+          .getElementById("searchInput")
+          .value.trim()
+          .toLowerCase();
+        const sections = document.querySelectorAll(
+          ".contact-card, .contact-info-box, .location-box, .counter-box",
+        );
+
+        sections.forEach((item) => {
+          const col = item.closest('[class*="col-"]') || item;
+          const text = item.innerText.toLowerCase();
+          col.style.display = !value || text.includes(value) ? "" : "none";
+        });
+      }
+
+      function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+        const icon = document.getElementById("darkModeIcon");
+
+        if (document.body.classList.contains("dark-mode")) {
+          icon.classList.remove("fa-moon");
+          icon.classList.add("fa-sun");
+        } else {
+          icon.classList.remove("fa-sun");
+          icon.classList.add("fa-moon");
+        }
+      }
+
+      const revealElements = document.querySelectorAll(".reveal");
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+            }
+          });
+        },
+        {
+          threshold: 0.15,
+        },
+      );
+
+      revealElements.forEach((el) => revealObserver.observe(el));
+
+      const counters = document.querySelectorAll(".counter-number");
+      let counterStarted = false;
+
+      function startCounters() {
+        counters.forEach((counter) => {
+          const target = +counter.getAttribute("data-target");
+          let current = 0;
+          const speed = Math.max(1, Math.floor(target / 70));
+
+          const update = () => {
+            current += speed;
+            if (current < target) {
+              counter.innerText = current;
+              requestAnimationFrame(update);
+            } else {
+              counter.innerText = target + "+";
+            }
+          };
+
+          update();
+        });
+      }
+
+      const counterSection = document.querySelector(".counter-section");
+
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting && !counterStarted) {
+            counterStarted = true;
+            startCounters();
+          }
+        },
+        {
+          threshold: 0.3,
+        },
+      );
+
+      counterObserver.observe(counterSection);
+    </script>
+  </body>
 </html>
