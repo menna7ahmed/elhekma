@@ -550,48 +550,119 @@
         color: #062527;
         transform: translateY(-2px);
       }
+      .main-navbar .container {
+        flex-wrap: wrap;
+      }
+
+      .main-navbar .navbar-toggler {
+        border: 2px solid #062527;
+        border-radius: 10px;
+        padding: 6px 10px;
+      }
+
+      .main-navbar .navbar-toggler:focus {
+        box-shadow: 0 0 0 0.2rem rgba(6, 37, 39, 0.25);
+      }
+
+      .categories-wrapper {
+        order: 3;
+        width: 100%;
+      }
+
+      @media (min-width: 992px) {
+        .categories-wrapper {
+          width: auto;
+          order: 0;
+        }
+        .navbar-collapse {
+          flex-grow: 1;
+        }
+      }
+
+      /* موبايل: كل عنصر ياخد سطر لوحده وميعملش overflow */
+      @media (max-width: 991.98px) {
+        .navbar-collapse {
+          margin-top: 12px;
+        }
+        .categories-wrapper.dropdown {
+          position: static;
+        }
+
+        .categories-wrapper .dropdown-menu {
+          position: static !important;
+          inset: auto !important;
+          transform: none !important;
+          float: none;
+          width: 100% !important;
+          max-width: 100% !important;
+          margin-top: 8px;
+        }
+        .dropdown-menu {
+          min-width: unset;
+          width: 100%;
+          max-width: calc(100vw - 2rem);
+        }
+        .customer-service {
+          display: block;
+          text-align: center;
+          margin: 12px 0 !important;
+        }
+        .theme-icons {
+          display: flex;
+          justify-content: center;
+          gap: 10px;
+          margin-top: 8px;
+        }
+      }
     </style>
   </head>
 
   <body>
+    <!-- الشريط العلوي (يختفي على الهواتف) -->
     <nav class="top-navbar">
       <div
         class="container d-flex justify-content-between align-items-center flex-wrap"
       >
         <div class="d-flex flex-wrap">
-          <a href="index.html"
-            ><i class="fas fa-hospital ms-1"></i> الصفحة الرئيسية</a
-          >
+          <a href="index.html"><i class="fas fa-hospital ms-1"></i> الرئيسية</a>
           <a href="عروض الحكمة.html"
             ><i class="fas fa-fire ms-1"></i> عروض الحكمة</a
           >
           <a href="قسم المستعمل.html"
-            ><i class="fas fa-undo-alt ms-1"></i> قسم المستعمل</a
+            ><i class="fas fa-undo-alt ms-1"></i> المستعمل</a
           >
           <a href="صيانة وقطع غيار.html"
-            ><i class="fas fa-wrench ms-1"></i> طلب صيانة</a
+            ><i class="fas fa-wrench ms-1"></i> صيانة</a
           >
-          <a href="contact.html"
-            ><i class="fas fa-phone ms-1"></i> تواصل معنا</a
-          >
-          <a href="اراء.html"><i class="fas fa-star ms-1"></i> آراء العملاء</a>
+          <a href="contact.html"><i class="fas fa-phone ms-1"></i> تواصل</a>
+          <a href="اراء.html"><i class="fas fa-star ms-1"></i> آراء</a>
         </div>
       </div>
     </nav>
 
+    <!-- الشريط الرئيسي -->
     <nav class="main-navbar navbar navbar-expand-lg">
-      <div class="container">
-        <div class="d-flex align-items-center" style="gap: 10px">
-          <a class="navbar-brand" href="index.html">
-            <img
-              src="لوجو الحكمة.jpeg"
-              alt="شعار الحكمة"
-              onerror="this.style.display = 'none'"
-            />
-            شركة الحكمة
-          </a>
+      <div class="container d-flex align-items-center justify-content-between">
+        <a class="navbar-brand" href="index.html">
+          <img
+            src="لوجو الحكمة.jpeg"
+            alt="شعار الحكمة"
+            onerror="this.style.display = 'none'"
+          />
+          شركة الحكمة
+        </a>
 
-          <div class="dropdown">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <div class="dropdown categories-wrapper my-2 my-lg-0">
             <button
               class="dropdown-toggle"
               type="button"
@@ -758,22 +829,11 @@
               </li>
             </ul>
           </div>
-        </div>
 
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#mainNavbar"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNavbar">
           <div class="search-box">
             <input
               type="text"
-              placeholder="ابحث عن مستلزم طبي أو معملي"
+              placeholder="ابحث عن منتج أو قسم"
               id="searchInput"
               oninput="performSearch()"
             />

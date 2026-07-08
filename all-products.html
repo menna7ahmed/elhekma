@@ -675,48 +675,228 @@
           left: 18px;
         }
       }
+      /* ============================================
+   تحسينات حاسمة للهواتف (Mobile-First)
+   ============================================ */
+
+      /* إخفاء الخلفيات الثقيلة على الهواتف لتوفير الأداء */
+      @media (max-width: 576px) {
+        body::before,
+        body::after {
+          display: none !important;
+        }
+
+        body {
+          padding-top: 68px !important; /* تقليل المسافة العلوية */
+        }
+
+        .main-navbar {
+          padding: 6px 0 !important;
+          top: 0 !important;
+        }
+
+        /* الشعار والصورة */
+        .navbar-brand img {
+          max-height: 30px !important;
+        }
+
+        /* زر "جميع التصنيفات" */
+        .dropdown-toggle {
+          font-size: 0.65rem !important;
+          padding: 4px 8px !important;
+          white-space: nowrap;
+        }
+
+        /* زر الهامبرغر */
+        .navbar-toggler {
+          padding: 4px 6px !important;
+          font-size: 1.2rem !important;
+          margin-right: 0 !important; /* RTL */
+        }
+
+        /* القائمة المنسدلة (التصنيفات) - تأخذ العرض بالكامل */
+        .dropdown-menu {
+          min-width: 100vw !important;
+          width: 100vw !important;
+          left: 0 !important;
+          right: 0 !important;
+          border-radius: 0 0 18px 18px !important;
+          max-height: 65vh !important;
+          overflow-y: auto !important;
+          position: absolute !important;
+        }
+
+        /* الروابط داخل القائمة المنسدلة - سهلة اللمس */
+        .dropdown-item {
+          padding: 12px 20px !important;
+          font-size: 0.95rem !important;
+        }
+        .dropdown-header {
+          padding: 12px 20px !important;
+          font-size: 1rem !important;
+        }
+
+        /* خانة البحث - تصبح بعرض كامل */
+        .search-box {
+          max-width: 100% !important;
+          margin: 10px 0 5px !important;
+        }
+        .search-box input {
+          font-size: 0.9rem !important;
+          padding: 10px 14px !important;
+        }
+        .search-btn {
+          padding: 10px 16px !important;
+          font-size: 0.85rem !important;
+        }
+
+        /* أيقونات الخدمة والسمات */
+        .customer-service {
+          font-size: 0.85rem !important;
+          padding: 8px 0;
+        }
+        .theme-icons {
+          display: flex;
+          gap: 8px;
+          margin-right: 10px;
+        }
+        .icon-btn {
+          width: 36px;
+          height: 36px;
+          font-size: 0.9rem;
+        }
+      }
+
+      /* تحسين للشاشات المتوسطة (تابلت) */
+      @media (min-width: 577px) and (max-width: 991px) {
+        body {
+          padding-top: 85px !important;
+        }
+        .top-navbar {
+          display: none !important; /* اختياري: إخفاءه أيضاً على التابلت */
+        }
+        .main-navbar {
+          top: 0 !important;
+        }
+      }
+
+      /* جعل القائمة المنسدلة تظهر أسفل الزر مباشرة دون مشاكل في RTL */
+      .dropdown-menu {
+        transform: translateX(0) !important;
+      }
+      .main-navbar .container {
+        flex-wrap: wrap;
+      }
+
+      .main-navbar .navbar-toggler {
+        border: 2px solid #062527;
+        border-radius: 10px;
+        padding: 6px 10px;
+      }
+
+      .main-navbar .navbar-toggler:focus {
+        box-shadow: 0 0 0 0.2rem rgba(6, 37, 39, 0.25);
+      }
+
+      .categories-wrapper {
+        order: 3;
+        width: 100%;
+      }
+
+      @media (min-width: 992px) {
+        .categories-wrapper {
+          width: auto;
+          order: 0;
+        }
+        .navbar-collapse {
+          flex-grow: 1;
+        }
+      }
+
+      /* موبايل: كل عنصر ياخد سطر لوحده وميعملش overflow */
+      @media (max-width: 991.98px) {
+        .navbar-collapse {
+          margin-top: 12px;
+        }
+        .categories-wrapper.dropdown {
+          position: static;
+        }
+
+        .categories-wrapper .dropdown-menu {
+          position: static !important;
+          inset: auto !important;
+          transform: none !important;
+          float: none;
+          width: 100% !important;
+          max-width: 100% !important;
+          margin-top: 8px;
+        }
+        .dropdown-menu {
+          min-width: unset;
+          width: 100%;
+          max-width: calc(100vw - 2rem);
+        }
+        .customer-service {
+          display: block;
+          text-align: center;
+          margin: 12px 0 !important;
+        }
+        .theme-icons {
+          display: flex;
+          justify-content: center;
+          gap: 10px;
+          margin-top: 8px;
+        }
+      }
     </style>
   </head>
 
   <body>
+    <!-- الشريط العلوي (يختفي على الهواتف) -->
     <nav class="top-navbar">
       <div
         class="container d-flex justify-content-between align-items-center flex-wrap"
       >
         <div class="d-flex flex-wrap">
-          <a href="index.html"
-            ><i class="fas fa-hospital ms-1"></i> الصفحة الرئيسية</a
-          >
+          <a href="index.html"><i class="fas fa-hospital ms-1"></i> الرئيسية</a>
           <a href="عروض الحكمة.html"
             ><i class="fas fa-fire ms-1"></i> عروض الحكمة</a
           >
           <a href="قسم المستعمل.html"
-            ><i class="fas fa-undo-alt ms-1"></i> قسم المستعمل</a
+            ><i class="fas fa-undo-alt ms-1"></i> المستعمل</a
           >
           <a href="صيانة وقطع غيار.html"
-            ><i class="fas fa-wrench ms-1"></i> طلب صيانة</a
+            ><i class="fas fa-wrench ms-1"></i> صيانة</a
           >
-          <a href="contact.html"
-            ><i class="fas fa-phone ms-1"></i> تواصل معنا</a
-          >
-          <a href="اراء.html"><i class="fas fa-star ms-1"></i> آراء العملاء</a>
+          <a href="contact.html"><i class="fas fa-phone ms-1"></i> تواصل</a>
+          <a href="اراء.html"><i class="fas fa-star ms-1"></i> آراء</a>
         </div>
       </div>
     </nav>
 
+    <!-- الشريط الرئيسي -->
     <nav class="main-navbar navbar navbar-expand-lg">
-      <div class="container">
-        <div class="d-flex align-items-center" style="gap: 10px">
-          <a class="navbar-brand" href="index.html">
-            <img
-              src="لوجو الحكمة.jpeg"
-              alt="شعار الحكمة"
-              onerror="this.style.display = 'none'"
-            />
-            شركة الحكمة
-          </a>
+      <div class="container d-flex align-items-center justify-content-between">
+        <a class="navbar-brand" href="index.html">
+          <img
+            src="لوجو الحكمة.jpeg"
+            alt="شعار الحكمة"
+            onerror="this.style.display = 'none'"
+          />
+          شركة الحكمة
+        </a>
 
-          <div class="dropdown">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <div class="dropdown categories-wrapper my-2 my-lg-0">
             <button
               class="dropdown-toggle"
               type="button"
@@ -883,22 +1063,11 @@
               </li>
             </ul>
           </div>
-        </div>
 
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#mainNavbar"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNavbar">
           <div class="search-box">
             <input
               type="text"
-              placeholder="ابحث عن قسم أو منتج"
+              placeholder="ابحث عن منتج أو قسم"
               id="searchInput"
               oninput="performSearch()"
             />
@@ -916,6 +1085,13 @@
           </a>
 
           <div class="theme-icons">
+            <button
+              class="icon-btn"
+              onclick="toggleLanguage()"
+              title="تغيير اللغة"
+            >
+              <i class="fas fa-globe"></i>
+            </button>
             <button
               class="icon-btn"
               onclick="toggleDarkMode()"

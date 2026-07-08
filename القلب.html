@@ -1,467 +1,1308 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أجهزة القلب - الحكمة الطبية</title>
-  <!-- Bootstrap 5 RTL -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" />
-  <!-- Font Awesome 6 -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <!-- Google Fonts: Cairo -->
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Cairo', sans-serif; background-color: #f8f9fa; padding-top: 120px; transition: background-color 0.3s, color 0.3s; }
-    a { text-decoration: none; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>أجهزة القلب - الحكمة الطبية</title>
+    <!-- Bootstrap 5 RTL -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css"
+    />
+    <!-- Font Awesome 6 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Google Fonts: Cairo -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Cairo", sans-serif;
+        background-color: #f8f9fa;
+        padding-top: 120px;
+        transition:
+          background-color 0.3s,
+          color 0.3s;
+      }
+      a {
+        text-decoration: none;
+      }
 
-    body.dark-mode {
-      background-color: #121212; color: #e0e0e0;
-    }
-    body.dark-mode .main-navbar { background: #1e1e1e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
-    body.dark-mode .main-navbar .navbar-brand { color: #4fc3f7 !important; }
-    body.dark-mode .search-box input { background: #2d2d2d; border-color: #444; color: #e0e0e0; }
-    body.dark-mode .search-box input:focus { border-color: #4fc3f7; background: #333; }
-    body.dark-mode .customer-service { color: #4fc3f7; }
-    body.dark-mode .cart-icon { color: #4fc3f7; }
-    body.dark-mode .main-navbar .dropdown-toggle { background: #4fc3f7; color: #121212; }
-    body.dark-mode .main-navbar .dropdown-toggle:hover { background: #38b0e0; }
-    body.dark-mode .main-navbar .dropdown-menu { background: #2d2d2d; box-shadow: 0 15px 40px rgba(0,0,0,0.5); }
-    body.dark-mode .main-navbar .dropdown-item { color: #e0e0e0; }
-    body.dark-mode .main-navbar .dropdown-item:hover { background: #3d3d3d; color: #4fc3f7; border-right-color: #4fc3f7; }
-    body.dark-mode .main-navbar .dropdown-item i { color: #4fc3f7; }
-    body.dark-mode .main-navbar .dropdown-header { color: #4fc3f7 !important; }
-    body.dark-mode .page-header { background: linear-gradient(135deg, #0a1a1c 0%, #1a3a3d 100%); }
-    body.dark-mode .product-card { background: #1e1e1e; box-shadow: 0 5px 20px rgba(0,0,0,0.3); }
-    body.dark-mode .product-card h5 { color: #e0e0e0; }
-    body.dark-mode .product-card .brand-name { color: #4fc3f7; }
-    body.dark-mode .product-card .description { color: #aaa; }
-    body.dark-mode .product-card .price-text { color: #ff6b6b; background: #2d2d2d; }
-    body.dark-mode .footer-custom { background: #0a0a0a; }
-    body.dark-mode .footer-custom .footer-links a { color: rgba(255,255,255,0.6); }
-    body.dark-mode .footer-custom .footer-links a:hover { color: #4fc3f7; }
-    body.dark-mode .footer-custom .social-icons a { background: rgba(255,255,255,0.05); }
-    body.dark-mode .footer-custom .social-icons a:hover { background: #4fc3f7; color: #121212; }
+      body.dark-mode {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      body.dark-mode .main-navbar {
+        background: #1e1e1e;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      }
+      body.dark-mode .main-navbar .navbar-brand {
+        color: #4fc3f7 !important;
+      }
+      body.dark-mode .search-box input {
+        background: #2d2d2d;
+        border-color: #444;
+        color: #e0e0e0;
+      }
+      body.dark-mode .search-box input:focus {
+        border-color: #4fc3f7;
+        background: #333;
+      }
+      body.dark-mode .customer-service {
+        color: #4fc3f7;
+      }
+      body.dark-mode .cart-icon {
+        color: #4fc3f7;
+      }
+      body.dark-mode .main-navbar .dropdown-toggle {
+        background: #4fc3f7;
+        color: #121212;
+      }
+      body.dark-mode .main-navbar .dropdown-toggle:hover {
+        background: #38b0e0;
+      }
+      body.dark-mode .main-navbar .dropdown-menu {
+        background: #2d2d2d;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+      }
+      body.dark-mode .main-navbar .dropdown-item {
+        color: #e0e0e0;
+      }
+      body.dark-mode .main-navbar .dropdown-item:hover {
+        background: #3d3d3d;
+        color: #4fc3f7;
+        border-right-color: #4fc3f7;
+      }
+      body.dark-mode .main-navbar .dropdown-item i {
+        color: #4fc3f7;
+      }
+      body.dark-mode .main-navbar .dropdown-header {
+        color: #4fc3f7 !important;
+      }
+      body.dark-mode .page-header {
+        background: linear-gradient(135deg, #0a1a1c 0%, #1a3a3d 100%);
+      }
+      body.dark-mode .product-card {
+        background: #1e1e1e;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      }
+      body.dark-mode .product-card h5 {
+        color: #e0e0e0;
+      }
+      body.dark-mode .product-card .brand-name {
+        color: #4fc3f7;
+      }
+      body.dark-mode .product-card .description {
+        color: #aaa;
+      }
+      body.dark-mode .product-card .price-text {
+        color: #ff6b6b;
+        background: #2d2d2d;
+      }
+      body.dark-mode .footer-custom {
+        background: #0a0a0a;
+      }
+      body.dark-mode .footer-custom .footer-links a {
+        color: rgba(255, 255, 255, 0.6);
+      }
+      body.dark-mode .footer-custom .footer-links a:hover {
+        color: #4fc3f7;
+      }
+      body.dark-mode .footer-custom .social-icons a {
+        background: rgba(255, 255, 255, 0.05);
+      }
+      body.dark-mode .footer-custom .social-icons a:hover {
+        background: #4fc3f7;
+        color: #121212;
+      }
 
-    .top-navbar {
-      background: #062527; color: #fff; padding: 8px 0; font-size: 0.85rem;
-      position: fixed; top: 0; right: 0; left: 0; z-index: 1050; border-bottom: 2px solid #fff;
-    }
-    body.dark-mode .top-navbar { background: #0a1a1c; border-bottom-color: #333; }
-    .top-navbar a { color: rgba(255,255,255,0.9); text-decoration: none; margin: 0 8px; font-weight: 500; transition: 0.3s; font-size: 0.82rem; white-space: nowrap; }
-    .top-navbar a:hover { color: #fff; text-decoration: underline; }
-    .top-navbar .phone { font-weight: 700; color: #fff; margin-right: 15px; font-size: 0.9rem; }
-    .top-navbar .phone i { margin-left: 8px; }
+      .top-navbar {
+        background: #062527;
+        color: #fff;
+        padding: 8px 0;
+        font-size: 0.85rem;
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        z-index: 1050;
+        border-bottom: 2px solid #fff;
+      }
+      body.dark-mode .top-navbar {
+        background: #0a1a1c;
+        border-bottom-color: #333;
+      }
+      .top-navbar a {
+        color: rgba(255, 255, 255, 0.9);
+        text-decoration: none;
+        margin: 0 8px;
+        font-weight: 500;
+        transition: 0.3s;
+        font-size: 0.82rem;
+        white-space: nowrap;
+      }
+      .top-navbar a:hover {
+        color: #fff;
+        text-decoration: underline;
+      }
+      .top-navbar .phone {
+        font-weight: 700;
+        color: #fff;
+        margin-right: 15px;
+        font-size: 0.9rem;
+      }
+      .top-navbar .phone i {
+        margin-left: 8px;
+      }
 
-    .main-navbar {
-      background: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.08); padding: 12px 0;
-      position: fixed; top: 38px; right: 0; left: 0; z-index: 1040; transition: background-color 0.3s;
-    }
-    .main-navbar .navbar-brand { font-weight: 800; color: #062527 !important; font-size: 1.6rem; display: flex; align-items: center; margin-left: 10px; }
-    .main-navbar .navbar-brand img { max-height: 50px; width: auto; margin-left: 10px; }
+      .main-navbar {
+        background: #fff;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        padding: 12px 0;
+        position: fixed;
+        top: 38px;
+        right: 0;
+        left: 0;
+        z-index: 1040;
+        transition: background-color 0.3s;
+      }
+      .main-navbar .navbar-brand {
+        font-weight: 800;
+        color: #062527 !important;
+        font-size: 1.6rem;
+        display: flex;
+        align-items: center;
+        margin-left: 10px;
+      }
+      .main-navbar .navbar-brand img {
+        max-height: 50px;
+        width: auto;
+        margin-left: 10px;
+      }
 
-    .main-navbar .dropdown-toggle {
-      background: #062527; color: #fff; border: none; padding: 8px 20px; border-radius: 50px;
-      font-weight: 700; font-size: 0.95rem; transition: 0.3s; margin-right: 10px; display: inline-flex; align-items: center; gap: 8px;
-    }
-    .main-navbar .dropdown-toggle:hover { background: #041a1c; }
-    .main-navbar .dropdown-toggle i { font-size: 1rem; }
+      .main-navbar .dropdown-toggle {
+        background: #062527;
+        color: #fff;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition: 0.3s;
+        margin-right: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .main-navbar .dropdown-toggle:hover {
+        background: #041a1c;
+      }
+      .main-navbar .dropdown-toggle i {
+        font-size: 1rem;
+      }
 
-    .main-navbar .dropdown-menu {
-      padding: 10px 0; border: none; box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-      border-radius: 16px; min-width: 280px; max-height: 500px; overflow-y: auto; margin-top: 10px;
-    }
-    .main-navbar .dropdown-item { padding: 10px 25px; font-weight: 500; transition: 0.2s; border-right: 3px solid transparent; color: #333; }
-    .main-navbar .dropdown-item:hover { background: #e8f0f0; color: #062527; border-right-color: #062527; }
-    .main-navbar .dropdown-item i { margin-left: 12px; color: #062527; width: 22px; text-align: center; }
-    .main-navbar .dropdown-header { padding: 10px 25px; font-weight: 800; font-size: 1rem; color: #062527; border-right: 3px solid #062527; background: #f0f7f7; margin: 5px 0; }
-    .main-navbar .dropdown-header i { margin-left: 12px; color: #062527; width: 22px; text-align: center; }
+      .main-navbar .dropdown-menu {
+        padding: 10px 0;
+        border: none;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        border-radius: 16px;
+        min-width: 280px;
+        max-height: 500px;
+        overflow-y: auto;
+        margin-top: 10px;
+      }
+      .main-navbar .dropdown-item {
+        padding: 10px 25px;
+        font-weight: 500;
+        transition: 0.2s;
+        border-right: 3px solid transparent;
+        color: #333;
+      }
+      .main-navbar .dropdown-item:hover {
+        background: #e8f0f0;
+        color: #062527;
+        border-right-color: #062527;
+      }
+      .main-navbar .dropdown-item i {
+        margin-left: 12px;
+        color: #062527;
+        width: 22px;
+        text-align: center;
+      }
+      .main-navbar .dropdown-header {
+        padding: 10px 25px;
+        font-weight: 800;
+        font-size: 1rem;
+        color: #062527;
+        border-right: 3px solid #062527;
+        background: #f0f7f7;
+        margin: 5px 0;
+      }
+      .main-navbar .dropdown-header i {
+        margin-left: 12px;
+        color: #062527;
+        width: 22px;
+        text-align: center;
+      }
 
-    .search-box {
-      position: relative; display: flex; align-items: center; flex: 1; max-width: 450px; margin: 0 15px;
-    }
-    .search-box input {
-      border-radius: 50px 0 0 50px; padding: 9px 20px; border: 2px solid #e9ecef; border-left: none;
-      background: #f8f9fa; font-size: 0.95rem; width: 100%; transition: 0.3s;
-    }
-    .search-box input:focus { border-color: #062527; background: #fff; box-shadow: none; }
-    .search-box .search-btn {
-      border-radius: 0 50px 50px 0; background: #062527; color: #fff; border: 2px solid #062527;
-      padding: 9px 20px; font-weight: 600; transition: 0.3s; font-size: 0.95rem; height: 100%;
-      display: flex; align-items: center; gap: 8px; white-space: nowrap;
-    }
-    .search-box .search-btn:hover { background: #041a1c; border-color: #041a1c; }
-    .search-box .search-btn i { font-size: 1rem; }
+      .search-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+        flex: 1;
+        max-width: 450px;
+        margin: 0 15px;
+      }
+      .search-box input {
+        border-radius: 50px 0 0 50px;
+        padding: 9px 20px;
+        border: 2px solid #e9ecef;
+        border-left: none;
+        background: #f8f9fa;
+        font-size: 0.95rem;
+        width: 100%;
+        transition: 0.3s;
+      }
+      .search-box input:focus {
+        border-color: #062527;
+        background: #fff;
+        box-shadow: none;
+      }
+      .search-box .search-btn {
+        border-radius: 0 50px 50px 0;
+        background: #062527;
+        color: #fff;
+        border: 2px solid #062527;
+        padding: 9px 20px;
+        font-weight: 600;
+        transition: 0.3s;
+        font-size: 0.95rem;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+      }
+      .search-box .search-btn:hover {
+        background: #041a1c;
+        border-color: #041a1c;
+      }
+      .search-box .search-btn i {
+        font-size: 1rem;
+      }
 
-    .customer-service { font-weight: 600; color: #062527; margin-right: 15px; white-space: nowrap; font-size: 0.95rem; }
-    .customer-service i { margin-left: 8px; }
+      .customer-service {
+        font-weight: 600;
+        color: #062527;
+        margin-right: 15px;
+        white-space: nowrap;
+        font-size: 0.95rem;
+      }
+      .customer-service i {
+        margin-left: 8px;
+      }
 
-    .cart-icon { font-size: 1.6rem; color: #062527; position: relative; margin-right: 15px; cursor: pointer; }
-    .cart-icon .badge-cart { position: absolute; top: -10px; right: -10px; background: #062527; color: #fff; border-radius: 50%; padding: 2px 8px; font-size: 0.7rem; font-weight: 700; }
+      .cart-icon {
+        font-size: 1.6rem;
+        color: #062527;
+        position: relative;
+        margin-right: 15px;
+        cursor: pointer;
+      }
+      .cart-icon .badge-cart {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: #062527;
+        color: #fff;
+        border-radius: 50%;
+        padding: 2px 8px;
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
 
-    .theme-icons { display: flex; align-items: center; gap: 12px; margin-right: 10px; }
-    .theme-icons .icon-btn { background: none; border: none; font-size: 1.3rem; color: #062527; cursor: pointer; transition: 0.3s; padding: 5px; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
-    .theme-icons .icon-btn:hover { background: #e8f0f0; transform: scale(1.1); }
-    body.dark-mode .theme-icons .icon-btn { color: #4fc3f7; }
-    body.dark-mode .theme-icons .icon-btn:hover { background: #2d2d2d; }
+      .theme-icons {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-right: 10px;
+      }
+      .theme-icons .icon-btn {
+        background: none;
+        border: none;
+        font-size: 1.3rem;
+        color: #062527;
+        cursor: pointer;
+        transition: 0.3s;
+        padding: 5px;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .theme-icons .icon-btn:hover {
+        background: #e8f0f0;
+        transform: scale(1.1);
+      }
+      body.dark-mode .theme-icons .icon-btn {
+        color: #4fc3f7;
+      }
+      body.dark-mode .theme-icons .icon-btn:hover {
+        background: #2d2d2d;
+      }
 
-    .page-header {
-      background: linear-gradient(135deg, #062527 0%, #0a3a3d 100%);
-      color: #fff; padding: 80px 0 60px; text-align: center; margin-top: 70px; transition: background 0.3s;
-    }
-    .page-header h1 { font-weight: 800; font-size: 2.8rem; }
-    .page-header p { font-size: 1.2rem; opacity: 0.9; }
+      .page-header {
+        background: linear-gradient(135deg, #062527 0%, #0a3a3d 100%);
+        color: #fff;
+        padding: 80px 0 60px;
+        text-align: center;
+        margin-top: 70px;
+        transition: background 0.3s;
+      }
+      .page-header h1 {
+        font-weight: 800;
+        font-size: 2.8rem;
+      }
+      .page-header p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+      }
 
-    .product-card {
-      background: #fff; border: none; border-radius: 20px; padding: 25px 20px;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.06); transition: all 0.3s; height: 100%; text-align: center;
-    }
-    .product-card:hover { transform: translateY(-10px); box-shadow: 0 15px 45px rgba(6,37,39,0.15); }
-    .product-card img { max-width: 100%; height: 160px; object-fit: contain; margin-bottom: 15px; border-radius: 12px; background: #f8f9fa; padding: 10px; }
-    .product-card h5 { font-weight: 700; font-size: 0.95rem; color: #062527; margin-bottom: 5px; line-height: 1.4; }
-    .product-card .brand-name { color: #062527; font-weight: 600; font-size: 0.85rem; margin-bottom: 5px; }
-    .product-card .brand-name i { margin-left: 6px; }
-    .product-card .description { font-size: 0.8rem; color: #555; line-height: 1.6; margin-bottom: 10px; text-align: justify; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .product-card .price-text { color: #e74c3c; font-weight: 700; font-size: 1rem; margin-bottom: 15px; background: #fde8e8; padding: 8px 15px; border-radius: 50px; display: inline-block; }
-    .product-card .btn-whatsapp-offer {
-      background: #25d366; color: #fff; border: none; padding: 10px 25px; border-radius: 50px;
-      font-weight: 700; transition: 0.3s; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 10px;
-    }
-    .product-card .btn-whatsapp-offer:hover { background: #1da851; transform: scale(1.05); color: #fff; }
+      .product-card {
+        background: #fff;
+        border: none;
+        border-radius: 20px;
+        padding: 25px 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        transition: all 0.3s;
+        height: 100%;
+        text-align: center;
+      }
+      .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 45px rgba(6, 37, 39, 0.15);
+      }
+      .product-card img {
+        max-width: 100%;
+        height: 160px;
+        object-fit: contain;
+        margin-bottom: 15px;
+        border-radius: 12px;
+        background: #f8f9fa;
+        padding: 10px;
+      }
+      .product-card h5 {
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: #062527;
+        margin-bottom: 5px;
+        line-height: 1.4;
+      }
+      .product-card .brand-name {
+        color: #062527;
+        font-weight: 600;
+        font-size: 0.85rem;
+        margin-bottom: 5px;
+      }
+      .product-card .brand-name i {
+        margin-left: 6px;
+      }
+      .product-card .description {
+        font-size: 0.8rem;
+        color: #555;
+        line-height: 1.6;
+        margin-bottom: 10px;
+        text-align: justify;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .product-card .price-text {
+        color: #e74c3c;
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 15px;
+        background: #fde8e8;
+        padding: 8px 15px;
+        border-radius: 50px;
+        display: inline-block;
+      }
+      .product-card .btn-whatsapp-offer {
+        background: #25d366;
+        color: #fff;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 50px;
+        font-weight: 700;
+        transition: 0.3s;
+        font-size: 0.95rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .product-card .btn-whatsapp-offer:hover {
+        background: #1da851;
+        transform: scale(1.05);
+        color: #fff;
+      }
 
-    .footer-custom {
-      background: #062527; color: #fff; padding: 40px 0 20px; margin-top: 50px; transition: background 0.3s;
-    }
-    .footer-custom .footer-links a { color: rgba(255,255,255,0.7); transition: 0.3s; font-size: 0.9rem; margin: 0 10px; }
-    .footer-custom .footer-links a:hover { color: #fff; }
-    .footer-custom .social-icons a { display: inline-block; width: 38px; height: 38px; line-height: 38px; text-align: center; background: rgba(255,255,255,0.1); border-radius: 50%; color: #fff; margin: 0 5px; transition: 0.3s; font-size: 1rem; }
-    .footer-custom .social-icons a:hover { background: #0a3a3d; transform: translateY(-3px); }
-    .footer-custom hr { border-color: rgba(255,255,255,0.1); margin: 20px 0; }
-    .footer-custom .copy { color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+      .footer-custom {
+        background: #062527;
+        color: #fff;
+        padding: 40px 0 20px;
+        margin-top: 50px;
+        transition: background 0.3s;
+      }
+      .footer-custom .footer-links a {
+        color: rgba(255, 255, 255, 0.7);
+        transition: 0.3s;
+        font-size: 0.9rem;
+        margin: 0 10px;
+      }
+      .footer-custom .footer-links a:hover {
+        color: #fff;
+      }
+      .footer-custom .social-icons a {
+        display: inline-block;
+        width: 38px;
+        height: 38px;
+        line-height: 38px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: #fff;
+        margin: 0 5px;
+        transition: 0.3s;
+        font-size: 1rem;
+      }
+      .footer-custom .social-icons a:hover {
+        background: #0a3a3d;
+        transform: translateY(-3px);
+      }
+      .footer-custom hr {
+        border-color: rgba(255, 255, 255, 0.1);
+        margin: 20px 0;
+      }
+      .footer-custom .copy {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.85rem;
+      }
 
-    .whatsapp-float {
-      position: fixed; bottom: 25px; left: 25px; background: #25d366; color: #fff;
-      width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      font-size: 2.5rem; box-shadow: 0 5px 25px rgba(37,211,102,0.5); z-index: 999; transition: 0.3s;
-    }
-    .whatsapp-float:hover { transform: scale(1.1); color: #fff; }
+      .whatsapp-float {
+        position: fixed;
+        bottom: 25px;
+        left: 25px;
+        background: #25d366;
+        color: #fff;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5);
+        z-index: 999;
+        transition: 0.3s;
+      }
+      .whatsapp-float:hover {
+        transform: scale(1.1);
+        color: #fff;
+      }
 
-    @media (max-width: 992px) {
-      body { padding-top: 100px; }
-      .top-navbar { display: none; }
-      .main-navbar { top: 0; }
-      .search-box { max-width: 300px; }
-      .main-navbar .navbar-brand { margin-left: 5px; font-size: 1.3rem; }
-      .main-navbar .navbar-brand img { max-height: 35px; }
-      .main-navbar .dropdown-toggle { font-size: 0.85rem; padding: 6px 14px; }
-      .page-header { margin-top: 60px; padding: 60px 0 40px; }
-      .page-header h1 { font-size: 2.2rem; }
-    }
-    @media (max-width: 768px) {
-      body { padding-top: 90px; }
-      .page-header h1 { font-size: 1.8rem; }
-      .main-navbar .navbar-brand { font-size: 1.1rem; }
-      .main-navbar .navbar-brand img { max-height: 30px; }
-      .main-navbar .dropdown-toggle { font-size: 0.75rem; padding: 4px 10px; }
-      .search-box { max-width: 160px; margin: 0 5px; }
-      .search-box input { font-size: 0.75rem; padding: 5px 10px; }
-      .search-box .search-btn { padding: 5px 10px; font-size: 0.75rem; }
-      .customer-service { font-size: 0.75rem; margin-right: 5px; }
-      .cart-icon { font-size: 1.2rem; margin-right: 5px; }
-      .theme-icons .icon-btn { font-size: 0.9rem; width: 28px; height: 28px; }
-      .product-card img { height: 120px; }
-      .page-header { margin-top: 50px; padding: 50px 0 30px; }
-    }
-  </style>
-</head>
-<body>
+      @media (max-width: 992px) {
+        body {
+          padding-top: 100px;
+        }
+        .top-navbar {
+          display: none;
+        }
+        .main-navbar {
+          top: 0;
+        }
+        .search-box {
+          max-width: 300px;
+        }
+        .main-navbar .navbar-brand {
+          margin-left: 5px;
+          font-size: 1.3rem;
+        }
+        .main-navbar .navbar-brand img {
+          max-height: 35px;
+        }
+        .main-navbar .dropdown-toggle {
+          font-size: 0.85rem;
+          padding: 6px 14px;
+        }
+        .page-header {
+          margin-top: 60px;
+          padding: 60px 0 40px;
+        }
+        .page-header h1 {
+          font-size: 2.2rem;
+        }
+      }
+      @media (max-width: 768px) {
+        body {
+          padding-top: 90px;
+        }
+        .page-header h1 {
+          font-size: 1.8rem;
+        }
+        .main-navbar .navbar-brand {
+          font-size: 1.1rem;
+        }
+        .main-navbar .navbar-brand img {
+          max-height: 30px;
+        }
+        .main-navbar .dropdown-toggle {
+          font-size: 0.75rem;
+          padding: 4px 10px;
+        }
+        .search-box {
+          max-width: 160px;
+          margin: 0 5px;
+        }
+        .search-box input {
+          font-size: 0.75rem;
+          padding: 5px 10px;
+        }
+        .search-box .search-btn {
+          padding: 5px 10px;
+          font-size: 0.75rem;
+        }
+        .customer-service {
+          font-size: 0.75rem;
+          margin-right: 5px;
+        }
+        .cart-icon {
+          font-size: 1.2rem;
+          margin-right: 5px;
+        }
+        .theme-icons .icon-btn {
+          font-size: 0.9rem;
+          width: 28px;
+          height: 28px;
+        }
+        .product-card img {
+          height: 120px;
+        }
+        .page-header {
+          margin-top: 50px;
+          padding: 50px 0 30px;
+        }
+      }
+      .main-navbar .container {
+        flex-wrap: wrap;
+      }
 
-  <!-- ========================================================== -->
-  <!-- النافبار الرئيسي - جميع التصنيفات جنب اللوجو -->
-  <!-- ========================================================== -->
-  <nav class="main-navbar navbar navbar-expand-lg">
-    <div class="container">
-      <div class="d-flex align-items-center" style="gap: 10px;">
-        <!-- اللوجو -->
+      .main-navbar .navbar-toggler {
+        border: 2px solid #062527;
+        border-radius: 10px;
+        padding: 6px 10px;
+      }
+
+      .main-navbar .navbar-toggler:focus {
+        box-shadow: 0 0 0 0.2rem rgba(6, 37, 39, 0.25);
+      }
+
+      .categories-wrapper {
+        order: 3;
+        width: 100%;
+      }
+
+      @media (min-width: 992px) {
+        .categories-wrapper {
+          width: auto;
+          order: 0;
+        }
+        .navbar-collapse {
+          flex-grow: 1;
+        }
+      }
+
+      /* موبايل: كل عنصر ياخد سطر لوحده وميعملش overflow */
+      @media (max-width: 991.98px) {
+        .navbar-collapse {
+          margin-top: 12px;
+        }
+        .categories-wrapper.dropdown {
+          position: static;
+        }
+
+        .categories-wrapper .dropdown-menu {
+          position: static !important;
+          inset: auto !important;
+          transform: none !important;
+          float: none;
+          width: 100% !important;
+          max-width: 100% !important;
+          margin-top: 8px;
+        }
+        .dropdown-menu {
+          min-width: unset;
+          width: 100%;
+          max-width: calc(100vw - 2rem);
+        }
+        .customer-service {
+          display: block;
+          text-align: center;
+          margin: 12px 0 !important;
+        }
+        .theme-icons {
+          display: flex;
+          justify-content: center;
+          gap: 10px;
+          margin-top: 8px;
+        }
+      }
+      .main-navbar .container {
+        flex-wrap: wrap;
+      }
+
+      .main-navbar .navbar-toggler {
+        border: 2px solid #062527;
+        border-radius: 10px;
+        padding: 6px 10px;
+      }
+
+      .main-navbar .navbar-toggler:focus {
+        box-shadow: 0 0 0 0.2rem rgba(6, 37, 39, 0.25);
+      }
+
+      .categories-wrapper {
+        order: 3;
+        width: 100%;
+      }
+
+      @media (min-width: 992px) {
+        .categories-wrapper {
+          width: auto;
+          order: 0;
+        }
+        .navbar-collapse {
+          flex-grow: 1;
+        }
+      }
+
+      /* موبايل: كل عنصر ياخد سطر لوحده وميعملش overflow */
+      @media (max-width: 991.98px) {
+        .navbar-collapse {
+          margin-top: 12px;
+        }
+        .categories-wrapper.dropdown {
+          position: static;
+        }
+
+        .categories-wrapper .dropdown-menu {
+          position: static !important;
+          inset: auto !important;
+          transform: none !important;
+          float: none;
+          width: 100% !important;
+          max-width: 100% !important;
+          margin-top: 8px;
+        }
+        .dropdown-menu {
+          min-width: unset;
+          width: 100%;
+          max-width: calc(100vw - 2rem);
+        }
+        .customer-service {
+          display: block;
+          text-align: center;
+          margin: 12px 0 !important;
+        }
+        .theme-icons {
+          display: flex;
+          justify-content: center;
+          gap: 10px;
+          margin-top: 8px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- الشريط العلوي (يختفي على الهواتف) -->
+    <nav class="top-navbar">
+      <div
+        class="container d-flex justify-content-between align-items-center flex-wrap"
+      >
+        <div class="d-flex flex-wrap">
+          <a href="index.html"><i class="fas fa-hospital ms-1"></i> الرئيسية</a>
+          <a href="عروض الحكمة.html"
+            ><i class="fas fa-fire ms-1"></i> عروض الحكمة</a
+          >
+          <a href="قسم المستعمل.html"
+            ><i class="fas fa-undo-alt ms-1"></i> المستعمل</a
+          >
+          <a href="صيانة وقطع غيار.html"
+            ><i class="fas fa-wrench ms-1"></i> صيانة</a
+          >
+          <a href="contact.html"><i class="fas fa-phone ms-1"></i> تواصل</a>
+          <a href="اراء.html"><i class="fas fa-star ms-1"></i> آراء</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- الشريط الرئيسي -->
+    <nav class="main-navbar navbar navbar-expand-lg">
+      <div class="container d-flex align-items-center justify-content-between">
         <a class="navbar-brand" href="index.html">
-          <img src="لوجو الحكمة.jpeg" alt="شعار الحكمة" onerror="this.style.display='none'" />
-         شركة الحكمة للتجهيزات الطبية
+          <img
+            src="لوجو الحكمة.jpeg"
+            alt="شعار الحكمة"
+            onerror="this.style.display = 'none'"
+          />
+          شركة الحكمة
         </a>
 
-        <!-- زر جميع التصنيفات جنب اللوجو -->
-        <div class="dropdown">
-          <button class="dropdown-toggle" type="button" id="categoriesDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-            <i class="fas fa-bars"></i> جميع التصنيفات
-          </button>
-          <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
 
-            <!-- القسم الأول -->
-            <li><a class="dropdown-item" href="جميع المنتجات.html"><i class="fas fa-th-list"></i> عرض جميع المنتجات</a></li>
-            <li><a class="dropdown-item" href="الاكثر مبيعا.html"><i class="fas fa-crown"></i> الأكثر مبيعاً</a></li>
-            <li><hr class="dropdown-divider" /></li>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <div class="dropdown categories-wrapper my-2 my-lg-0">
+            <button
+              class="dropdown-toggle"
+              type="button"
+              id="categoriesDropdown"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="fas fa-bars"></i> جميع التصنيفات
+            </button>
 
-            <!-- ======================================== -->
-            <!-- عنوان عروض اجهزة معامل - باللون الأخضر -->
-            <!-- ======================================== -->
-            <li class="dropdown-header"><i class="fas fa-tags"></i> عروض اجهزة معامل</li>
+            <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+              <li>
+                <a class="dropdown-item" href="all-products.html"
+                  ><i class="fas fa-th-list"></i> عرض جميع المنتجات</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="الاكثر مبيعا.html"
+                  ><i class="fas fa-crown"></i> الأكثر مبيعاً</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="عروض الحكمة.html"
+                  ><i class="fas fa-fire"></i> عروض الحكمة</a
+                >
+              </li>
+              <li><hr class="dropdown-divider" /></li>
 
-            <li><a class="dropdown-item" href="عروض اجهزة عد الدم.html"><i class="fas fa-microscope"></i> عروض اجهزة عد الدم</a></li>
-            <li><a class="dropdown-item" href="عروض اجهزة كيمياء.html"><i class="fas fa-vial"></i> عروض اجهزة الكيمياء</a></li>
-            <li><a class="dropdown-item" href="عروض اجهزة المعمل الاساسية.html"><i class="fas fa-flask"></i> عروض اجهزة المعمل الاساسية</a></li>
-            <li><a class="dropdown-item" href="قسم المستعمل.html"><i class="fas fa-undo-alt"></i> عروض اجهزة معامل مستعملة بالضمان</a></li>
-            <li><a class="dropdown-item" href="صيانة وقطع غيار.html"><i class="fas fa-tools"></i> عروض الصيانة وقطع الغيار</a></li>
-            <li><hr class="dropdown-divider" /></li>
+              <li class="dropdown-header">
+                <i class="fas fa-tags"></i> عروض أجهزة الحكمة
+              </li>
+              <li>
+                <a class="dropdown-item" href="عروض اجهزة عد الدم.html"
+                  ><i class="fas fa-microscope"></i> عروض اجهزة عد الدم</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="عروض اجهزة كيمياء.html"
+                  ><i class="fas fa-vial"></i> عروض اجهزة الكيمياء</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="عروض اجهزة المعمل الاساسية.html"
+                  ><i class="fas fa-flask"></i> عروض اجهزة المعمل الاساسية</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="قسم المستعمل.html"
+                  ><i class="fas fa-undo-alt"></i> عروض اجهزة معامل مستعملة
+                  بالضمان</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="صيانة وقطع غيار.html"
+                  ><i class="fas fa-tools"></i> عروض الصيانة وقطع الغيار</a
+                >
+              </li>
+              <li><hr class="dropdown-divider" /></li>
 
-            <li><a class="dropdown-item" href="املاح.html"><i class="fas fa-bolt"></i> اجهزة أملاح</a></li>
-            <li><a class="dropdown-item" href="اليزا.html"><i class="fas fa-table"></i> اجهزة إليزا</a></li>
-           <li><a class="dropdown-item" href="التنفس.html"><i class="fas fa-tint"></i> اجهزة التنفس</a></li>
-           <li><a class="dropdown-item" href="poc.html"><i class="fas fa-bolt"></i> اجهزة POC</a></li>
-            <li><a class="dropdown-item" href="سونار.html"><i class="fas fa-bolt"></i> اجهزة السونار</a></li>
-            <li><a class="dropdown-item" href="سنترفيوج.html"><i class="fas fa-sync-alt"></i> سنترفيوج</a></li>
-             <li><hr class="dropdown-divider" /></li>
-            <!-- باقي العناصر -->
-            <li><a class="dropdown-item" href="محاليل كيمياء.html"><i class="fas fa-flask"></i> محاليل كيمياء</a></li>
-            <li><a class="dropdown-item" href="مستلزمات معملية.html"><i class="fas fa-syringe"></i> مستلزمات معملية</a></li>
-            <li><a class="dropdown-item" href="اختبارات سريعة.html"><i class="fas fa-bolt"></i> اختبارات سريعة</a></li>
-            <li><a class="dropdown-item" href="محاليل فاين كير.html"><i class="fas fa-heartbeat"></i> محاليل فاين كير</a></li>
-            <li><hr class="dropdown-divider" /></li>
-           
+              <li class="dropdown-header">
+                <i class="fas fa-layer-group"></i> أقسام الأجهزة
+              </li>
+              <li>
+                <a class="dropdown-item" href="املاح.html"
+                  ><i class="fas fa-bolt"></i> اجهزة أملاح</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="اليزا.html"
+                  ><i class="fas fa-table"></i> اجهزة إليزا</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="التنفس.html"
+                  ><i class="fas fa-lungs"></i> اجهزة التنفس</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="poc.html"
+                  ><i class="fas fa-bolt"></i> اجهزة POC</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="سونار.html"
+                  ><i class="fas fa-wave-square"></i> اجهزة السونار</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="سنترفيوج.html"
+                  ><i class="fas fa-sync-alt"></i> سنترفيوج</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="cbc-devices.html"
+                  ><i class="fas fa-x-ray"></i> اجهزة أشعة</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="ميكروسكوب.html"
+                  ><i class="fas fa-microscope"></i> اجهزة ميكروسكوب</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="هرمونات.html"
+                  ><i class="fas fa-dna"></i> اجهزة هرمونات</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="coagulation-devices.html"
+                  ><i class="fas fa-clock"></i> اجهزة تحليل سيولة</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="تقطير المياه.html"
+                  ><i class="fas fa-water"></i> اجهزة تقطير المياه</a
+                >
+              </li>
+              <li><hr class="dropdown-divider" /></li>
 
-            <li><a class="dropdown-item" href="cbc-devices.html"><i class="fas fa-microscope"></i>اجهزة اشعة</a></li>
-            <li><a class="dropdown-item" href="ميكروسكوب.html"><i class="fas fa-microscope"></i>اجهزة ميكروسكوب</a></li>
+              <li class="dropdown-header">
+                <i class="fas fa-boxes-stacked"></i> المستهلكات والمحاليل
+              </li>
+              <li>
+                <a class="dropdown-item" href="محاليل كيمياء.html"
+                  ><i class="fas fa-flask"></i> محاليل كيمياء</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="مستلزمات معملية.html"
+                  ><i class="fas fa-syringe"></i> مستلزمات معملية</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="اختبارات سريعة.html"
+                  ><i class="fas fa-bolt"></i> اختبارات سريعة</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="semen-analysis.html"
+                  ><i class="fas fa-flask"></i> تحليل السائل المنوي</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="protein-analysis.html"
+                  ><i class="fas fa-dna"></i> تحليل بروتينات</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="محاليل فاين كير.html"
+                  ><i class="fas fa-heartbeat"></i> محاليل فاين كير</a
+                >
+              </li>
+              <li><hr class="dropdown-divider" /></li>
 
-            <li><a class="dropdown-item" href="semen-analysis.html"><i class="fas fa-flask"></i> تحليل السائل المنوي</a></li>
-            <li><a class="dropdown-item" href="هرمونات.html"><i class="fas fa-dna"></i> اجهزة هرمونات</a></li>
-   
-            <li><a class="dropdown-item" href="protein-analysis.html"><i class="fas fa-dna"></i> تحليل بروتينات</a></li>
-            <li><a class="dropdown-item" href="coagulation-devices.html"><i class="fas fa-clock"></i> اجهزة تحليل سيولة</a></li>
-           
-            <li><a class="dropdown-item" href="تقطير المياه.html"><i class="fas fa-water"></i> اجهزة تقطير المياه</a></li>
-            <li><hr class="dropdown-divider" /></li>
+              <li>
+                <a class="dropdown-item" href="اراء.html"
+                  ><i class="fas fa-star"></i> آراء العملاء</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="contact.html"
+                  ><i class="fas fa-phone"></i> تواصل معنا</a
+                >
+              </li>
+            </ul>
+          </div>
 
-          </ul>
+          <div class="search-box">
+            <input
+              type="text"
+              placeholder="ابحث عن منتج أو قسم"
+              id="searchInput"
+              oninput="performSearch()"
+            />
+            <button class="search-btn" onclick="performSearch()">
+              <i class="fas fa-search"></i> بحث
+            </button>
+          </div>
+
+          <a
+            class="customer-service"
+            href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9"
+            target="_blank"
+          >
+            <i class="fas fa-headset"></i> خدمة العملاء
+          </a>
+
+          <div class="theme-icons">
+            <button
+              class="icon-btn"
+              onclick="toggleLanguage()"
+              title="تغيير اللغة"
+            >
+              <i class="fas fa-globe"></i>
+            </button>
+            <button
+              class="icon-btn"
+              onclick="toggleDarkMode()"
+              title="الوضع الداكن/الفاتح"
+            >
+              <i class="fas fa-moon" id="darkModeIcon"></i>
+            </button>
+          </div>
         </div>
       </div>
+    </nav>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+    <!-- ========================================================== -->
+    <!-- رأس الصفحة -->
+    <!-- ========================================================== -->
+    <section class="page-header">
+      <div class="container">
+        <h1><i class="fas fa-heart ms-2"></i> أجهزة القلب</h1>
+        <p>
+          أجهزة رسم القلب (ECG) وأجهزة الهولتر (Holter) من كبرى الماركات
+          العالمية
+        </p>
+      </div>
+    </section>
 
-      <div class="collapse navbar-collapse" id="mainNavbar">
-        <div class="search-box">
-          <input type="text" placeholder="ابحث عن طلبك" id="searchInput" />
-          <button class="search-btn" onclick="performSearch()">
-            <i class="fas fa-search"></i> بحث
-          </button>
-        </div>
+    <!-- ========================================================== -->
+    <!-- قائمة أجهزة القلب -->
+    <!-- ========================================================== -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row g-4">
+          <!-- 1. ECG300-GA -->
+          <div class="col-lg-3 col-md-4 col-6">
+            <div class="product-card">
+              <img src="قلب1.jpg" alt="جهاز رسم قلب 3 قنوات ECG300-GA" />
+              <h5>جهاز رسم قلب 3 قنوات ECG300-GA</h5>
+              <p class="brand-name">
+                <i class="fas fa-tag"></i> العلامة التجارية: غير محددة
+              </p>
+              <p class="description">
+                جهاز رسم قلب يجمع إشارات تخطيط القلب من 12 رصاصة في وقت واحد،
+                يتميز بطباعة حرارية وشاشة عرض، يدعم التشغيل اليدوي والآلي،
+                ويحتوي على ذاكرة داخلية لتخزين الحالات. فترة الضمان: 2 سنة.
+              </p>
+              <p class="price-text">
+                <i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد
+              </p>
+              <a
+                href="https://wa.me/201003432587?text=استفسار+عن+جهاز+ECG300-GA"
+                target="_blank"
+                class="btn-whatsapp-offer"
+                ><i class="fab fa-whatsapp"></i> تواصل مع المورد</a
+              >
+            </div>
+          </div>
 
-        <span class="customer-service">
-          <i class="fas fa-headset"></i> خدمة العملاء
-        </span>
+          <!-- 2. ECG100-G -->
+          <div class="col-lg-3 col-md-4 col-6">
+            <div class="product-card">
+              <img src="قلب2.webp" alt="جهاز رسم قلب 1 قناة ECG100-G" />
+              <h5>جهاز رسم قلب 1 قناة ECG100-G</h5>
+              <p class="brand-name">
+                <i class="fas fa-tag"></i> العلامة التجارية: غير محددة
+              </p>
+              <p class="description">
+                جهاز رسم قلب أحادي القناة، مزود بشاشة STN لعرض حالة العمل وموجات
+                ECG، يعمل بنظام الطباعة الحرارية ويسجل الموجات في الوضع التلقائي
+                أو اليدوي. فترة الضمان: 2 سنة.
+              </p>
+              <p class="price-text">
+                <i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد
+              </p>
+              <a
+                href="https://wa.me/201003432587?text=استفسار+عن+جهاز+ECG100-G"
+                target="_blank"
+                class="btn-whatsapp-offer"
+                ><i class="fab fa-whatsapp"></i> تواصل مع المورد</a
+              >
+            </div>
+          </div>
 
-        <div class="cart-icon">
-          <i class="fas fa-shopping-cart"></i>
-          <span class="badge-cart">0</span>
-        </div>
+          <!-- 3. CardiMax FX-8400 -->
+          <div class="col-lg-3 col-md-4 col-6">
+            <div class="product-card">
+              <img src="قلب3.png" alt="جهاز رسم قلب 12 قناة CardiMax FX-8400" />
+              <h5>جهاز رسم قلب 12 قناة CardiMax FX-8400</h5>
+              <p class="brand-name">
+                <i class="fas fa-tag"></i> العلامة التجارية: CardiMax
+              </p>
+              <p class="description">
+                جهاز رسم قلب خفيف الوزن (1.2 كجم) بحجم أصغر من A4، مزود بشاشة
+                LCD ملونة تعمل باللمس مقاس 8 بوصات، يجمع بين تشخيص ACS ووظيفة 18
+                خيطًا مجمعة. فترة الضمان: 1 سنة.
+              </p>
+              <p class="price-text">
+                <i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد
+              </p>
+              <a
+                href="https://wa.me/201003432587?text=استفسار+عن+جهاز+CardiMax+FX-8400"
+                target="_blank"
+                class="btn-whatsapp-offer"
+                ><i class="fab fa-whatsapp"></i> تواصل مع المورد</a
+              >
+            </div>
+          </div>
 
-        <div class="theme-icons">
-          <button class="icon-btn" onclick="toggleLanguage()" title="تغيير اللغة">
-            <i class="fas fa-globe"></i>
-          </button>
-          <button class="icon-btn" onclick="toggleDarkMode()" title="الوضع الداكن/الفاتح">
-            <i class="fas fa-moon" id="darkModeIcon"></i>
-          </button>
+          <!-- 4. CardiMax FCP-8100 / FX-8100 -->
+          <div class="col-lg-3 col-md-4 col-6">
+            <div class="product-card">
+              <img
+                src="قلب4.webp"
+                alt="جهاز رسم قلب 3 قناة CardiMax FCP-8100"
+              />
+              <h5>جهاز رسم قلب 3 قناة CardiMax FCP-8100/FX-8100</h5>
+              <p class="brand-name">
+                <i class="fas fa-tag"></i> العلامة التجارية: CardiMax
+              </p>
+              <p class="description">
+                جهاز رسم قلب 3 قنوات، مزود بشاشة LCD ملونة بدقة 800×480، يوفر
+                وظيفة التفسير / عدم انتظام ضربات القلب (في طراز FCP-8100)،
+                وذاكرة داخلية لتخزين بيانات ECG. فترة الضمان: 1 سنة.
+              </p>
+              <p class="price-text">
+                <i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد
+              </p>
+              <a
+                href="https://wa.me/201003432587?text=استفسار+عن+جهاز+CardiMax+FCP-8100"
+                target="_blank"
+                class="btn-whatsapp-offer"
+                ><i class="fab fa-whatsapp"></i> تواصل مع المورد</a
+              >
+            </div>
+          </div>
+
+          <!-- 5. Holter TLC6000 -->
+          <div class="col-lg-3 col-md-4 col-6">
+            <div class="product-card">
+              <img src="قلب5.webp" alt="جهاز هولتر رسم قلب TLC6000" />
+              <h5>جهاز هولتر رسم قلب TLC6000</h5>
+              <p class="brand-name">
+                <i class="fas fa-tag"></i> العلامة التجارية: غير محددة
+              </p>
+              <p class="description">
+                نظام هولتر لتخطيط القلب الديناميكي بـ 12 رصاصة، يسجل الموجات
+                بشكل مستمر لمدة تصل إلى 48 ساعة، يتضمن برنامج تحليل متقدم مع
+                وظائف متعددة مثل تحليل الرجفان الأذيني وأجهزة تنظيم ضربات القلب.
+                فترة الضمان: 2 سنة.
+              </p>
+              <p class="price-text">
+                <i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد
+              </p>
+              <a
+                href="https://wa.me/201003432587?text=استفسار+عن+جهاز+Holter+TLC6000"
+                target="_blank"
+                class="btn-whatsapp-offer"
+                ><i class="fab fa-whatsapp"></i> تواصل مع المورد</a
+              >
+            </div>
+          </div>
+
+          <!-- 6. Holter TLC9803 -->
+          <div class="col-lg-3 col-md-4 col-6">
+            <div class="product-card">
+              <img src="قلب6.jpg" alt="جهاز هولتر رسم قلب TLC9803" />
+              <h5>جهاز هولتر رسم قلب TLC9803</h5>
+              <p class="brand-name">
+                <i class="fas fa-tag"></i> العلامة التجارية: غير محددة
+              </p>
+              <p class="description">
+                نظام هولتر لتخطيط القلب الديناميكي بـ 3 خيوط، يسجل الموجات بشكل
+                مستمر لمدة 24 ساعة، يشمل برنامج تحليل مع أكثر من 10 قوالب للتعرف
+                على أشكال الموجات المرضية المختلفة. فترة الضمان: 2 سنة.
+              </p>
+              <p class="price-text">
+                <i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد
+              </p>
+              <a
+                href="https://wa.me/201003432587?text=استفسار+عن+جهاز+Holter+TLC9803"
+                target="_blank"
+                class="btn-whatsapp-offer"
+                ><i class="fab fa-whatsapp"></i> تواصل مع المورد</a
+              >
+            </div>
+          </div>
+
+          <!-- 7. Holter Spectrum-AM -->
+          <div class="col-lg-3 col-md-4 col-6">
+            <div class="product-card">
+              <img src="قلب7.jpg" alt="جهاز هولتر رسم قلب Spectrum-AM" />
+              <h5>جهاز هولتر رسم قلب Spectrum-AM</h5>
+              <p class="brand-name">
+                <i class="fas fa-tag"></i> العلامة التجارية: Spectrum
+              </p>
+              <p class="description">
+                جهاز هولتر لمراقبة تخطيط القلب على المدى الطويل، مزود باتصال
+                لاسلكي (بلوتوث) وذاكرة فلاش 512 ميجا بايت، يسجل لمدة تصل إلى 72
+                ساعة ويتضمن برنامج تحليل متكامل مع وظائف متعددة. فترة الضمان: 1
+                سنة.
+              </p>
+              <p class="price-text">
+                <i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد
+              </p>
+              <a
+                href="https://wa.me/201003432587?text=استفسار+عن+جهاز+Holter+Spectrum-AM"
+                target="_blank"
+                class="btn-whatsapp-offer"
+                ><i class="fab fa-whatsapp"></i> تواصل مع المورد</a
+              >
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </nav>
+    </section>
 
-
-  <!-- ========================================================== -->
-  <!-- رأس الصفحة -->
-  <!-- ========================================================== -->
-  <section class="page-header">
-    <div class="container">
-      <h1><i class="fas fa-heart ms-2"></i> أجهزة القلب</h1>
-      <p>أجهزة رسم القلب (ECG) وأجهزة الهولتر (Holter) من كبرى الماركات العالمية</p>
-    </div>
-  </section>
-
-  <!-- ========================================================== -->
-  <!-- قائمة أجهزة القلب -->
-  <!-- ========================================================== -->
-  <section class="py-5">
-    <div class="container">
-      <div class="row g-4">
-
-        <!-- 1. ECG300-GA -->
-        <div class="col-lg-3 col-md-4 col-6">
-          <div class="product-card">
-            <img src="قلب1.jpg" alt="جهاز رسم قلب 3 قنوات ECG300-GA" />
-            <h5>جهاز رسم قلب 3 قنوات ECG300-GA</h5>
-            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: غير محددة</p>
-            <p class="description">جهاز رسم قلب يجمع إشارات تخطيط القلب من 12 رصاصة في وقت واحد، يتميز بطباعة حرارية وشاشة عرض، يدعم التشغيل اليدوي والآلي، ويحتوي على ذاكرة داخلية لتخزين الحالات. فترة الضمان: 2 سنة.</p>
-            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
-            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+ECG300-GA" target="_blank" class="btn-whatsapp-offer"><i class="fab fa-whatsapp"></i> تواصل مع المورد</a>
+    <!-- ========================================================== -->
+    <!-- الفوتر -->
+    <!-- ========================================================== -->
+    <footer class="footer-custom">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6 text-md-start text-center mb-3 mb-md-0">
+            <div class="footer-links">
+              <a href="index.html">الرئيسية</a>
+              <a href="about.html">من نحن</a>
+              <a href="products.html">المنتجات</a>
+              <a href="contact.html">اتصل بنا</a>
+            </div>
+          </div>
+          <div class="col-md-6 text-md-end text-center">
+            <div class="social-icons">
+              <a
+                href="https://www.facebook.com/profile.php?id=100065119627662"
+                target="_blank"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="https://wa.me/201003432587" target="_blank"
+                ><i class="fab fa-whatsapp"></i
+              ></a>
+              <a href="mailto:elhekm.luxor@gmail.com"
+                ><i class="fas fa-envelope"></i
+              ></a>
+            </div>
           </div>
         </div>
-
-        <!-- 2. ECG100-G -->
-        <div class="col-lg-3 col-md-4 col-6">
-          <div class="product-card">
-            <img src="قلب2.webp" alt="جهاز رسم قلب 1 قناة ECG100-G" />
-            <h5>جهاز رسم قلب 1 قناة ECG100-G</h5>
-            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: غير محددة</p>
-            <p class="description">جهاز رسم قلب أحادي القناة، مزود بشاشة STN لعرض حالة العمل وموجات ECG، يعمل بنظام الطباعة الحرارية ويسجل الموجات في الوضع التلقائي أو اليدوي. فترة الضمان: 2 سنة.</p>
-            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
-            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+ECG100-G" target="_blank" class="btn-whatsapp-offer"><i class="fab fa-whatsapp"></i> تواصل مع المورد</a>
-          </div>
-        </div>
-
-        <!-- 3. CardiMax FX-8400 -->
-        <div class="col-lg-3 col-md-4 col-6">
-          <div class="product-card">
-            <img src="قلب3.png" alt="جهاز رسم قلب 12 قناة CardiMax FX-8400" />
-            <h5>جهاز رسم قلب 12 قناة CardiMax FX-8400</h5>
-            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: CardiMax</p>
-            <p class="description">جهاز رسم قلب خفيف الوزن (1.2 كجم) بحجم أصغر من A4، مزود بشاشة LCD ملونة تعمل باللمس مقاس 8 بوصات، يجمع بين تشخيص ACS ووظيفة 18 خيطًا مجمعة. فترة الضمان: 1 سنة.</p>
-            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
-            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+CardiMax+FX-8400" target="_blank" class="btn-whatsapp-offer"><i class="fab fa-whatsapp"></i> تواصل مع المورد</a>
-          </div>
-        </div>
-
-        <!-- 4. CardiMax FCP-8100 / FX-8100 -->
-        <div class="col-lg-3 col-md-4 col-6">
-          <div class="product-card">
-            <img src="قلب4.webp" alt="جهاز رسم قلب 3 قناة CardiMax FCP-8100" />
-            <h5>جهاز رسم قلب 3 قناة CardiMax FCP-8100/FX-8100</h5>
-            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: CardiMax</p>
-            <p class="description">جهاز رسم قلب 3 قنوات، مزود بشاشة LCD ملونة بدقة 800×480، يوفر وظيفة التفسير / عدم انتظام ضربات القلب (في طراز FCP-8100)، وذاكرة داخلية لتخزين بيانات ECG. فترة الضمان: 1 سنة.</p>
-            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
-            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+CardiMax+FCP-8100" target="_blank" class="btn-whatsapp-offer"><i class="fab fa-whatsapp"></i> تواصل مع المورد</a>
-          </div>
-        </div>
-
-        <!-- 5. Holter TLC6000 -->
-        <div class="col-lg-3 col-md-4 col-6">
-          <div class="product-card">
-            <img src="قلب5.webp" alt="جهاز هولتر رسم قلب TLC6000" />
-            <h5>جهاز هولتر رسم قلب TLC6000</h5>
-            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: غير محددة</p>
-            <p class="description">نظام هولتر لتخطيط القلب الديناميكي بـ 12 رصاصة، يسجل الموجات بشكل مستمر لمدة تصل إلى 48 ساعة، يتضمن برنامج تحليل متقدم مع وظائف متعددة مثل تحليل الرجفان الأذيني وأجهزة تنظيم ضربات القلب. فترة الضمان: 2 سنة.</p>
-            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
-            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+Holter+TLC6000" target="_blank" class="btn-whatsapp-offer"><i class="fab fa-whatsapp"></i> تواصل مع المورد</a>
-          </div>
-        </div>
-
-        <!-- 6. Holter TLC9803 -->
-        <div class="col-lg-3 col-md-4 col-6">
-          <div class="product-card">
-            <img src="قلب6.jpg" alt="جهاز هولتر رسم قلب TLC9803" />
-            <h5>جهاز هولتر رسم قلب TLC9803</h5>
-            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: غير محددة</p>
-            <p class="description">نظام هولتر لتخطيط القلب الديناميكي بـ 3 خيوط، يسجل الموجات بشكل مستمر لمدة 24 ساعة، يشمل برنامج تحليل مع أكثر من 10 قوالب للتعرف على أشكال الموجات المرضية المختلفة. فترة الضمان: 2 سنة.</p>
-            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
-            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+Holter+TLC9803" target="_blank" class="btn-whatsapp-offer"><i class="fab fa-whatsapp"></i> تواصل مع المورد</a>
-          </div>
-        </div>
-
-        <!-- 7. Holter Spectrum-AM -->
-        <div class="col-lg-3 col-md-4 col-6">
-          <div class="product-card">
-            <img src="قلب7.jpg" alt="جهاز هولتر رسم قلب Spectrum-AM" />
-            <h5>جهاز هولتر رسم قلب Spectrum-AM</h5>
-            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Spectrum</p>
-            <p class="description">جهاز هولتر لمراقبة تخطيط القلب على المدى الطويل، مزود باتصال لاسلكي (بلوتوث) وذاكرة فلاش 512 ميجا بايت، يسجل لمدة تصل إلى 72 ساعة ويتضمن برنامج تحليل متكامل مع وظائف متعددة. فترة الضمان: 1 سنة.</p>
-            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
-            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+Holter+Spectrum-AM" target="_blank" class="btn-whatsapp-offer"><i class="fab fa-whatsapp"></i> تواصل مع المورد</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================== -->
-  <!-- الفوتر -->
-  <!-- ========================================================== -->
-  <footer class="footer-custom">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-md-6 text-md-start text-center mb-3 mb-md-0">
-          <div class="footer-links">
-            <a href="index.html">الرئيسية</a>
-            <a href="about.html">من نحن</a>
-            <a href="products.html">المنتجات</a>
-            <a href="contact.html">اتصل بنا</a>
-          </div>
-        </div>
-        <div class="col-md-6 text-md-end text-center">
-          <div class="social-icons">
-            <a href="https://www.facebook.com/profile.php?id=100065119627662" target="_blank"><i class="fab fa-facebook-f"></i></a>
-            <a href="https://wa.me/201003432587" target="_blank"><i class="fab fa-whatsapp"></i></a>
-            <a href="mailto:elhekm.luxor@gmail.com"><i class="fas fa-envelope"></i></a>
-          </div>
+        <hr />
+        <div
+          class="d-flex justify-content-between align-items-center flex-wrap"
+        >
+          <p class="copy mb-0">
+            جميع الحقوق محفوظة &copy; 2016/2/1 شركة الحكمة للمستلزمات الطبية
+          </p>
+          <p class="copy mb-0"><i class="fas fa-phone ms-1"></i> 01021141996</p>
         </div>
       </div>
-      <hr />
-      <div class="d-flex justify-content-between align-items-center flex-wrap">
-        <p class="copy mb-0">جميع الحقوق محفوظة &copy; 2016/2/1 شركة الحكمة للمستلزمات الطبية</p>
-        <p class="copy mb-0"><i class="fas fa-phone ms-1"></i> 01021141996</p>
-      </div>
-    </div>
-  </footer>
+    </footer>
 
-  <!-- ========================================================== -->
-  <!-- واتساب عائم -->
-  <!-- ========================================================== -->
-  <a href="https://wa.me/201003432587" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+    <!-- ========================================================== -->
+    <!-- واتساب عائم -->
+    <!-- ========================================================== -->
+    <a href="https://wa.me/201003432587" target="_blank" class="whatsapp-float"
+      ><i class="fab fa-whatsapp"></i
+    ></a>
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-  <script>
-    function performSearch() {
-      const query = document.getElementById('searchInput').value.trim();
-      if (query) alert('جاري البحث عن: ' + query);
-      else alert('الرجاء إدخال كلمة للبحث');
-    }
-    document.getElementById('searchInput').addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') performSearch();
-    });
-
-    function toggleDarkMode() {
-      document.body.classList.toggle('dark-mode');
-      const icon = document.getElementById('darkModeIcon');
-      if (document.body.classList.contains('dark-mode')) icon.className = 'fas fa-sun';
-      else icon.className = 'fas fa-moon';
-    }
-
-    let isArabic = true;
-    function toggleLanguage() {
-      isArabic = !isArabic;
-      if (isArabic) {
-        document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl';
-        document.querySelector('.navbar-brand').innerHTML = '<img src="لوجو الحكمة.jpeg" alt="شعار الحكمة" onerror="this.style.display=\'none\'" /> الحكمة الطبية';
-        document.querySelector('.search-box input').placeholder = 'ابحث عن طلبك';
-        document.querySelector('.search-box .search-btn').innerHTML = '<i class="fas fa-search"></i> بحث';
-        document.querySelector('.customer-service').innerHTML = '<i class="fas fa-headset"></i> خدمة العملاء';
-        document.querySelector('.main-navbar .dropdown-toggle').innerHTML = '<i class="fas fa-bars"></i> جميع التصنيفات';
-        document.querySelector('.page-header h1').innerHTML = '<i class="fas fa-heart ms-2"></i> أجهزة القلب';
-        document.querySelector('.page-header p').textContent = 'أجهزة رسم القلب (ECG) وأجهزة الهولتر (Holter) من كبرى الماركات العالمية';
-        document.title = 'أجهزة القلب - الحكمة الطبية';
-      } else {
-        document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr';
-        document.querySelector('.navbar-brand').innerHTML = '<img src="لوجو الحكمة.jpeg" alt="Alhekma Logo" onerror="this.style.display=\'none\'" /> Alhekma Medical';
-        document.querySelector('.search-box input').placeholder = 'Search for your order';
-        document.querySelector('.search-box .search-btn').innerHTML = '<i class="fas fa-search"></i> Search';
-        document.querySelector('.customer-service').innerHTML = '<i class="fas fa-headset"></i> Customer Service';
-        document.querySelector('.main-navbar .dropdown-toggle').innerHTML = '<i class="fas fa-bars"></i> All Categories';
-        document.querySelector('.page-header h1').innerHTML = '<i class="fas fa-heart ms-2"></i> Cardiac Devices';
-        document.querySelector('.page-header p').textContent = 'ECG machines and Holter monitors from top global brands';
-        document.title = 'Cardiac Devices - Alhekma Medical';
+    <script>
+      function performSearch() {
+        const query = document.getElementById("searchInput").value.trim();
+        if (query) alert("جاري البحث عن: " + query);
+        else alert("الرجاء إدخال كلمة للبحث");
       }
-    }
-  </script>
-</body>
+      document
+        .getElementById("searchInput")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") performSearch();
+        });
+
+      function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+        const icon = document.getElementById("darkModeIcon");
+        if (document.body.classList.contains("dark-mode"))
+          icon.className = "fas fa-sun";
+        else icon.className = "fas fa-moon";
+      }
+
+      let isArabic = true;
+      function toggleLanguage() {
+        isArabic = !isArabic;
+        if (isArabic) {
+          document.documentElement.lang = "ar";
+          document.documentElement.dir = "rtl";
+          document.querySelector(".navbar-brand").innerHTML =
+            '<img src="لوجو الحكمة.jpeg" alt="شعار الحكمة" onerror="this.style.display=\'none\'" /> الحكمة الطبية';
+          document.querySelector(".search-box input").placeholder =
+            "ابحث عن طلبك";
+          document.querySelector(".search-box .search-btn").innerHTML =
+            '<i class="fas fa-search"></i> بحث';
+          document.querySelector(".customer-service").innerHTML =
+            '<i class="fas fa-headset"></i> خدمة العملاء';
+          document.querySelector(".main-navbar .dropdown-toggle").innerHTML =
+            '<i class="fas fa-bars"></i> جميع التصنيفات';
+          document.querySelector(".page-header h1").innerHTML =
+            '<i class="fas fa-heart ms-2"></i> أجهزة القلب';
+          document.querySelector(".page-header p").textContent =
+            "أجهزة رسم القلب (ECG) وأجهزة الهولتر (Holter) من كبرى الماركات العالمية";
+          document.title = "أجهزة القلب - الحكمة الطبية";
+        } else {
+          document.documentElement.lang = "en";
+          document.documentElement.dir = "ltr";
+          document.querySelector(".navbar-brand").innerHTML =
+            '<img src="لوجو الحكمة.jpeg" alt="Alhekma Logo" onerror="this.style.display=\'none\'" /> Alhekma Medical';
+          document.querySelector(".search-box input").placeholder =
+            "Search for your order";
+          document.querySelector(".search-box .search-btn").innerHTML =
+            '<i class="fas fa-search"></i> Search';
+          document.querySelector(".customer-service").innerHTML =
+            '<i class="fas fa-headset"></i> Customer Service';
+          document.querySelector(".main-navbar .dropdown-toggle").innerHTML =
+            '<i class="fas fa-bars"></i> All Categories';
+          document.querySelector(".page-header h1").innerHTML =
+            '<i class="fas fa-heart ms-2"></i> Cardiac Devices';
+          document.querySelector(".page-header p").textContent =
+            "ECG machines and Holter monitors from top global brands";
+          document.title = "Cardiac Devices - Alhekma Medical";
+        }
+      }
+    </script>
+  </body>
 </html>

@@ -1,2412 +1,3270 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>آراء العملاء -شركة الحكمة للتجهيزات الطبية</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>آراء العملاء -شركة الحكمة للتجهيزات الطبية</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Cairo', sans-serif;
-      padding-top: 120px;
-      overflow-x: hidden;
-      color: #1f2f31;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 12% 16%, rgba(79,195,247,.24), transparent 28%),
-        radial-gradient(circle at 90% 10%, rgba(6,37,39,.16), transparent 30%),
-        radial-gradient(circle at 78% 82%, rgba(37,211,102,.10), transparent 28%),
-        linear-gradient(135deg,#f8fbfc 0%,#eaf7f8 42%,#ffffff 100%);
-      transition: background-color 0.3s, color 0.3s;
-    }
-
-    a {
-      text-decoration: none;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image:
-        url("https://cdn-icons-png.flaticon.com/512/2966/2966486.png"),
-        url("https://cdn-icons-png.flaticon.com/512/4320/4320337.png"),
-        url("https://cdn-icons-png.flaticon.com/512/3022/3022567.png"),
-        url("https://cdn-icons-png.flaticon.com/512/4149/4149672.png"),
-        url("https://cdn-icons-png.flaticon.com/512/3774/3774299.png");
-      background-size: 95px,85px,90px,75px,95px;
-      background-position: 6% 24%,93% 42%,13% 83%,82% 78%,50% 18%;
-      background-repeat: no-repeat;
-      opacity: .052;
-      pointer-events: none;
-      z-index: -2;
-      animation: medicalFloat 10s ease-in-out infinite alternate;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -3;
-      background:
-        linear-gradient(90deg, rgba(6,37,39,.045) 1px, transparent 1px),
-        linear-gradient(rgba(6,37,39,.045) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(circle at center, #000 0%, transparent 75%);
-    }
-
-    @keyframes medicalFloat {
-      from { transform: translateY(0) scale(1); }
-      to { transform: translateY(-26px) scale(1.025); }
-    }
-
-    .top-navbar {
-      background: #062527;
-      color: #fff;
-      padding: 8px 0;
-      font-size: 0.85rem;
-      position: fixed;
-      top: 0;
-      right: 0;
-      left: 0;
-      z-index: 1050;
-      border-bottom: 2px solid #fff;
-    }
-
-    .top-navbar a {
-      color: rgba(255,255,255,0.9);
-      margin: 0 8px;
-      font-weight: 600;
-      font-size: 0.82rem;
-      white-space: nowrap;
-      transition: 0.3s;
-    }
-
-    .top-navbar a:hover {
-      color: #4fc3f7;
-    }
-
-    .top-navbar .phone {
-      font-weight: 800;
-      color: #fff;
-      margin-right: 15px;
-    }
-
-    .main-navbar {
-      background: rgba(255,255,255,0.94);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 8px 30px rgba(6,37,39,0.12);
-      padding: 12px 0;
-      position: fixed;
-      top: 38px;
-      right: 0;
-      left: 0;
-      z-index: 1040;
-    }
-
-    .navbar-brand {
-      font-weight: 800;
-      color: #062527 !important;
-      font-size: 1.55rem;
-      display: flex;
-      align-items: center;
-    }
-
-    .navbar-brand img {
-      max-height: 50px;
-      margin-left: 10px;
-      border-radius: 10px;
-    }
-
-    .dropdown-toggle {
-      background: linear-gradient(135deg, #062527, #0a5c61);
-      color: #fff;
-      border: none;
-      padding: 9px 20px;
-      border-radius: 50px;
-      font-weight: 800;
-      box-shadow: 0 8px 20px rgba(6,37,39,0.25);
-      transition: 0.3s;
-    }
-
-    .dropdown-toggle:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(6,37,39,0.30);
-    }
-
-    .dropdown-menu {
-      padding: 10px 0;
-      border: none;
-      box-shadow: 0 15px 45px rgba(0,0,0,0.16);
-      border-radius: 18px;
-      min-width: 290px;
-      max-height: 500px;
-      overflow-y: auto;
-    }
-
-    .dropdown-item {
-      padding: 10px 25px;
-      font-weight: 600;
-      border-right: 3px solid transparent;
-      transition: 0.25s;
-    }
-
-    .dropdown-item:hover {
-      background: #e8f4f5;
-      color: #062527;
-      border-right-color: #062527;
-    }
-
-    .dropdown-item i,
-    .dropdown-header i {
-      margin-left: 10px;
-      color: #062527;
-      width: 22px;
-      text-align: center;
-    }
-
-    .dropdown-header {
-      font-weight: 800;
-      color: #062527;
-      background: #f0f7f7;
-      padding: 10px 25px;
-    }
-
-    .search-box {
-      display: flex;
-      align-items: center;
-      flex: 1;
-      max-width: 430px;
-      margin: 0 15px;
-    }
-
-    .search-box input {
-      border-radius: 50px 0 0 50px;
-      padding: 9px 18px;
-      border: 2px solid #dce8e9;
-      border-left: none;
-      background: #f8fafa;
-      width: 100%;
-      outline: none;
-      transition: 0.3s;
-    }
-
-    .search-box input:focus {
-      border-color: #062527;
-      background: #fff;
-    }
-
-    .search-btn {
-      border-radius: 0 50px 50px 0;
-      background: #062527;
-      color: #fff;
-      border: 2px solid #062527;
-      padding: 9px 20px;
-      font-weight: 800;
-      white-space: nowrap;
-      transition: 0.3s;
-    }
-
-    .search-btn:hover {
-      background: #0a5c61;
-      border-color: #0a5c61;
-    }
-
-    .customer-service {
-      font-weight: 800;
-      color: #062527;
-      white-space: nowrap;
-      margin-right: 12px;
-      transition: 0.3s;
-    }
-
-    .customer-service:hover {
-      color:#25d366;
-      transform:translateY(-2px);
-    }
-
-    .cart-icon { display:none; } /* removed cart */
-    .old-cart-icon {
-      font-size: 1.5rem;
-      color: #062527;
-      position: relative;
-      margin-right: 15px;
-    }
-
-    .badge-cart { display:none; } /* removed cart badge */
-    .old-badge-cart {
-      position: absolute;
-      top: -10px;
-      right: -10px;
-      background: #062527;
-      color: #fff;
-      border-radius: 50%;
-      padding: 2px 8px;
-      font-size: 0.7rem;
-    }
-
-    .icon-btn {
-      background: #eef7f8;
-      border: none;
-      color: #062527;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      margin-right: 7px;
-      transition: 0.3s;
-    }
-
-    .icon-btn:hover {
-      background: #062527;
-      color: #fff;
-      transform: scale(1.1);
-    }
-
-    .page-header {
-      position: relative;
-      overflow: hidden;
-      background:
-        linear-gradient(135deg, rgba(6,37,39,0.96), rgba(10,72,76,0.93));
-      color: #fff;
-      padding: 95px 0 75px;
-      text-align: center;
-      margin-top: 70px;
-    }
-
-    .page-header::before {
-      content: "";
-      position: absolute;
-      width: 340px;
-      height: 340px;
-      background: rgba(79,195,247,0.18);
-      border-radius: 50%;
-      top: -120px;
-      left: -90px;
-      filter: blur(5px);
-      animation: glowMove 5s ease-in-out infinite alternate;
-    }
-
-    .page-header::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(45deg, rgba(255,255,255,0.055) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.055) 50%, rgba(255,255,255,0.055) 75%, transparent 75%, transparent);
-      background-size: 34px 34px;
-      opacity: 0.22;
-    }
-
-    @keyframes glowMove {
-      from { transform: scale(1); opacity: .5; }
-      to { transform: scale(1.25); opacity: 1; }
-    }
-
-    .page-header .container {
-      position: relative;
-      z-index: 2;
-    }
-
-    .page-header h1 {
-      font-size: 3rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-      text-shadow: 0 8px 25px rgba(0,0,0,0.25);
-    }
-
-    .page-header p {
-      font-size: 1.2rem;
-      opacity: 0.95;
-    }
-
-    .stats-section {
-      padding: 45px 0 15px;
-    }
-
-    .stat-box {
-      background: rgba(255,255,255,0.94);
-      border-radius: 24px;
-      padding: 28px 18px;
-      text-align: center;
-      border: 1px solid rgba(6,37,39,0.08);
-      box-shadow: 0 14px 35px rgba(6,37,39,0.10);
-      transition: 0.35s;
-      height: 100%;
-    }
-
-    .stat-box:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 24px 55px rgba(6,37,39,0.17);
-    }
-
-    .stat-box i {
-      font-size: 2.4rem;
-      color: #062527;
-      margin-bottom: 10px;
-    }
-
-    .stat-number {
-      font-size: 2.3rem;
-      font-weight: 800;
-      color: #062527;
-    }
-
-    .stat-label {
-      color: #555;
-      font-weight: 700;
-    }
-
-    .section-block {
-      padding: 55px 0 25px;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 38px;
-    }
-
-    .section-title h2 {
-      color: #062527;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .section-title p {
-      color: #666;
-      font-weight: 600;
-    }
-
-    .company-card {
-      height: 100%;
-      position: relative;
-      overflow: hidden;
-      border-radius: 28px;
-      background: rgba(255,255,255,0.96);
-      border: 1px solid rgba(6,37,39,0.08);
-      box-shadow: 0 14px 35px rgba(6,37,39,0.10);
-      transition: 0.45s cubic-bezier(.4,0,.2,1);
-      backdrop-filter: blur(10px);
-    }
-
-    .company-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(79,195,247,0.17), transparent 45%);
-      opacity: 0;
-      transition: 0.35s;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .company-card:hover::before {
-      opacity: 1;
-    }
-
-    .company-card:hover {
-      transform: translateY(-12px) scale(1.012);
-      border-color: rgba(79,195,247,0.65);
-      box-shadow:
-        0 26px 65px rgba(6,37,39,0.22),
-        0 0 30px rgba(79,195,247,0.20);
-    }
-
-    .company-logo-box {
-      height: 190px;
-      position: relative;
-      background: linear-gradient(135deg,#f9feff,#e8f4f5);
-      border-bottom: 1px solid rgba(6,37,39,0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      overflow: hidden;
-    }
-
-    .company-logo-box img {
-      max-width: 100%;
-      max-height: 150px;
-      object-fit: contain;
-      display: block;
-      filter: drop-shadow(0 10px 18px rgba(6,37,39,0.10));
-    }
-
-    .logo-placeholder {
-      display: none;
-      width: 100%;
-      height: 100%;
-      border: 2px dashed rgba(6,37,39,0.24);
-      border-radius: 22px;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      color: #062527;
-      font-weight: 800;
-      text-align: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.65);
-    }
-
-    .logo-placeholder i {
-      font-size: 2rem;
-      color: #0a5c61;
-    }
-
-    .logo-placeholder small {
-      display: block;
-      color: #777;
-      font-size: 0.75rem;
-      direction: ltr;
-    }
-
-    .company-content {
-      position: relative;
-      z-index: 2;
-      padding: 26px 22px 24px;
-      text-align: center;
-    }
-
-    .company-content h5 {
-      color: #062527;
-      font-weight: 800;
-      line-height: 1.6;
-      min-height: 58px;
-      margin-bottom: 12px;
-    }
-
-    .company-content p {
-      color: #555;
-      line-height: 1.85;
-      font-size: 0.92rem;
-      min-height: 132px;
-      margin-bottom: 16px;
-    }
-
-    .stars {
-      color: #ffc107;
-      letter-spacing: 2px;
-      font-size: 1rem;
-    }
-
-    .client-card {
-      height: 100%;
-      border-radius: 24px;
-      background: rgba(255,255,255,0.94);
-      border: 1px solid rgba(6,37,39,0.08);
-      box-shadow: 0 12px 28px rgba(6,37,39,0.09);
-      padding: 24px 18px;
-      text-align: center;
-      transition: 0.35s;
-    }
-
-    .client-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 22px 48px rgba(6,37,39,0.16);
-      border-color: rgba(79,195,247,0.45);
-    }
-
-    .client-avatar {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      margin: 0 auto 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg,#062527,#0a5c61);
-      color: #fff;
-      font-weight: 800;
-      font-size: 1.4rem;
-      box-shadow: 0 10px 22px rgba(6,37,39,0.22);
-    }
-
-    .client-card h6 {
-      color: #062527;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .client-card p {
-      color: #555;
-      line-height: 1.75;
-      font-size: 0.88rem;
-      margin-bottom: 0;
-    }
-
-    .small-stars {
-      font-size: 0.78rem;
-      margin-bottom: 10px;
-    }
-
-    .note-box {
-      background: rgba(255,255,255,0.94);
-      border-radius: 24px;
-      border: 1px solid rgba(6,37,39,0.08);
-      box-shadow: 0 12px 30px rgba(6,37,39,0.09);
-      padding: 22px;
-      color: #555;
-      line-height: 1.8;
-      margin-top: 25px;
-    }
-
-    .note-box strong {
-      color: #062527;
-    }
-
-    .footer-custom {
-      background: #062527;
-      color: #fff;
-      padding: 45px 0 20px;
-      margin-top: 55px;
-    }
-
-    .footer-links a {
-      color: rgba(255,255,255,0.75);
-      margin: 0 10px;
-      font-size: 0.9rem;
-    }
-
-    .footer-links a:hover {
-      color: #4fc3f7;
-    }
-
-    .social-icons a {
-      display: inline-flex;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      margin: 0 5px;
-      transition: 0.3s;
-    }
-
-    .social-icons a:hover {
-      background: #4fc3f7;
-      color: #062527;
-      transform: translateY(-4px);
-    }
-
-    .copy {
-      color: rgba(255,255,255,0.55);
-      font-size: 0.85rem;
-    }
-
-    .whatsapp-float {
-      position: fixed;
-      bottom: 25px;
-      left: 25px;
-      background: #25d366;
-      color: #fff;
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.4rem;
-      box-shadow: 0 5px 25px rgba(37,211,102,0.5);
-      z-index: 999;
-      transition: 0.3s;
-    }
-
-    .whatsapp-float:hover {
-      transform: scale(1.1);
-      color: #fff;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(35px);
-      transition: 0.75s ease;
-      transition-delay: var(--delay);
-    }
-
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    body.dark-mode {
-      background: #101415;
-      color: #e0e0e0;
-    }
-
-    body.dark-mode::after {
-      background:
-        linear-gradient(90deg, rgba(79,195,247,.045) 1px, transparent 1px),
-        linear-gradient(rgba(79,195,247,.045) 1px, transparent 1px);
-      background-size: 48px 48px;
-    }
-
-    body.dark-mode .main-navbar,
-    body.dark-mode .company-card,
-    body.dark-mode .client-card,
-    body.dark-mode .stat-box,
-    body.dark-mode .note-box {
-      background: rgba(30,30,30,0.94);
-      color: #e0e0e0;
-    }
-
-    body.dark-mode .navbar-brand,
-    body.dark-mode .customer-service,
-    
-    body.dark-mode .section-title h2,
-    body.dark-mode .company-content h5,
-    body.dark-mode .client-card h6,
-    body.dark-mode .stat-number,
-    body.dark-mode .stat-box i,
-    body.dark-mode .note-box strong {
-      color: #4fc3f7 !important;
-    }
-
-    body.dark-mode .company-content p,
-    body.dark-mode .client-card p,
-    body.dark-mode .section-title p,
-    body.dark-mode .stat-label,
-    body.dark-mode .note-box {
-      color: #bbb;
-    }
-
-    body.dark-mode .company-logo-box {
-      background: linear-gradient(135deg,#182426,#101415);
-      border-bottom-color: rgba(79,195,247,0.18);
-    }
-
-    body.dark-mode .logo-placeholder {
-      background: rgba(20,20,20,0.55);
-      color: #4fc3f7;
-      border-color: rgba(79,195,247,0.35);
-    }
-
-    body.dark-mode .dropdown-menu {
-      background: #252525;
-    }
-
-    body.dark-mode .dropdown-item {
-      color: #eee;
-    }
-
-    body.dark-mode .dropdown-item:hover {
-      background: #333;
-      color: #4fc3f7;
-    }
-
-    @media (max-width: 992px) {
       body {
-        padding-top: 95px;
+        font-family: "Cairo", sans-serif;
+        padding-top: 120px;
+        overflow-x: hidden;
+        color: #1f2f31;
+        min-height: 100vh;
+        background:
+          radial-gradient(
+            circle at 12% 16%,
+            rgba(79, 195, 247, 0.24),
+            transparent 28%
+          ),
+          radial-gradient(
+            circle at 90% 10%,
+            rgba(6, 37, 39, 0.16),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 78% 82%,
+            rgba(37, 211, 102, 0.1),
+            transparent 28%
+          ),
+          linear-gradient(135deg, #f8fbfc 0%, #eaf7f8 42%, #ffffff 100%);
+        transition:
+          background-color 0.3s,
+          color 0.3s;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          url("https://cdn-icons-png.flaticon.com/512/2966/2966486.png"),
+          url("https://cdn-icons-png.flaticon.com/512/4320/4320337.png"),
+          url("https://cdn-icons-png.flaticon.com/512/3022/3022567.png"),
+          url("https://cdn-icons-png.flaticon.com/512/4149/4149672.png"),
+          url("https://cdn-icons-png.flaticon.com/512/3774/3774299.png");
+        background-size: 95px, 85px, 90px, 75px, 95px;
+        background-position:
+          6% 24%,
+          93% 42%,
+          13% 83%,
+          82% 78%,
+          50% 18%;
+        background-repeat: no-repeat;
+        opacity: 0.052;
+        pointer-events: none;
+        z-index: -2;
+        animation: medicalFloat 10s ease-in-out infinite alternate;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -3;
+        background:
+          linear-gradient(90deg, rgba(6, 37, 39, 0.045) 1px, transparent 1px),
+          linear-gradient(rgba(6, 37, 39, 0.045) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: radial-gradient(circle at center, #000 0%, transparent 75%);
+      }
+
+      @keyframes medicalFloat {
+        from {
+          transform: translateY(0) scale(1);
+        }
+        to {
+          transform: translateY(-26px) scale(1.025);
+        }
       }
 
       .top-navbar {
-        display: none;
+        background: #062527;
+        color: #fff;
+        padding: 8px 0;
+        font-size: 0.85rem;
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        z-index: 1050;
+        border-bottom: 2px solid #fff;
+      }
+
+      .top-navbar a {
+        color: rgba(255, 255, 255, 0.9);
+        margin: 0 8px;
+        font-weight: 600;
+        font-size: 0.82rem;
+        white-space: nowrap;
+        transition: 0.3s;
+      }
+
+      .top-navbar a:hover {
+        color: #4fc3f7;
+      }
+
+      .top-navbar .phone {
+        font-weight: 800;
+        color: #fff;
+        margin-right: 15px;
       }
 
       .main-navbar {
-        top: 0;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 8px 30px rgba(6, 37, 39, 0.12);
+        padding: 12px 0;
+        position: fixed;
+        top: 38px;
+        right: 0;
+        left: 0;
+        z-index: 1040;
       }
 
-      .search-box {
-        max-width: 100%;
-        margin: 15px 0;
-      }
-
-      .page-header {
-        margin-top: 55px;
-        padding: 65px 0 45px;
-      }
-
-      .page-header h1 {
-        font-size: 2.2rem;
-      }
-    }
-
-    @media (max-width: 768px) {
       .navbar-brand {
-        font-size: 1.1rem;
+        font-weight: 800;
+        color: #062527 !important;
+        font-size: 1.55rem;
+        display: flex;
+        align-items: center;
       }
 
       .navbar-brand img {
-        max-height: 34px;
+        max-height: 50px;
+        margin-left: 10px;
+        border-radius: 10px;
       }
 
       .dropdown-toggle {
-        font-size: 0.75rem;
-        padding: 7px 12px;
+        background: linear-gradient(135deg, #062527, #0a5c61);
+        color: #fff;
+        border: none;
+        padding: 9px 20px;
+        border-radius: 50px;
+        font-weight: 800;
+        box-shadow: 0 8px 20px rgba(6, 37, 39, 0.25);
+        transition: 0.3s;
+      }
+
+      .dropdown-toggle:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px rgba(6, 37, 39, 0.3);
+      }
+
+      .dropdown-menu {
+        padding: 10px 0;
+        border: none;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.16);
+        border-radius: 18px;
+        min-width: 290px;
+        max-height: 500px;
+        overflow-y: auto;
+      }
+
+      .dropdown-item {
+        padding: 10px 25px;
+        font-weight: 600;
+        border-right: 3px solid transparent;
+        transition: 0.25s;
+      }
+
+      .dropdown-item:hover {
+        background: #e8f4f5;
+        color: #062527;
+        border-right-color: #062527;
+      }
+
+      .dropdown-item i,
+      .dropdown-header i {
+        margin-left: 10px;
+        color: #062527;
+        width: 22px;
+        text-align: center;
+      }
+
+      .dropdown-header {
+        font-weight: 800;
+        color: #062527;
+        background: #f0f7f7;
+        padding: 10px 25px;
+      }
+
+      .search-box {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        max-width: 430px;
+        margin: 0 15px;
+      }
+
+      .search-box input {
+        border-radius: 50px 0 0 50px;
+        padding: 9px 18px;
+        border: 2px solid #dce8e9;
+        border-left: none;
+        background: #f8fafa;
+        width: 100%;
+        outline: none;
+        transition: 0.3s;
+      }
+
+      .search-box input:focus {
+        border-color: #062527;
+        background: #fff;
+      }
+
+      .search-btn {
+        border-radius: 0 50px 50px 0;
+        background: #062527;
+        color: #fff;
+        border: 2px solid #062527;
+        padding: 9px 20px;
+        font-weight: 800;
+        white-space: nowrap;
+        transition: 0.3s;
+      }
+
+      .search-btn:hover {
+        background: #0a5c61;
+        border-color: #0a5c61;
+      }
+
+      .customer-service {
+        font-weight: 800;
+        color: #062527;
+        white-space: nowrap;
+        margin-right: 12px;
+        transition: 0.3s;
+      }
+
+      .customer-service:hover {
+        color: #25d366;
+        transform: translateY(-2px);
+      }
+
+      .cart-icon {
+        display: none;
+      } /* removed cart */
+      .old-cart-icon {
+        font-size: 1.5rem;
+        color: #062527;
+        position: relative;
+        margin-right: 15px;
+      }
+
+      .badge-cart {
+        display: none;
+      } /* removed cart badge */
+      .old-badge-cart {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: #062527;
+        color: #fff;
+        border-radius: 50%;
+        padding: 2px 8px;
+        font-size: 0.7rem;
+      }
+
+      .icon-btn {
+        background: #eef7f8;
+        border: none;
+        color: #062527;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        margin-right: 7px;
+        transition: 0.3s;
+      }
+
+      .icon-btn:hover {
+        background: #062527;
+        color: #fff;
+        transform: scale(1.1);
+      }
+
+      .page-header {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+          135deg,
+          rgba(6, 37, 39, 0.96),
+          rgba(10, 72, 76, 0.93)
+        );
+        color: #fff;
+        padding: 95px 0 75px;
+        text-align: center;
+        margin-top: 70px;
+      }
+
+      .page-header::before {
+        content: "";
+        position: absolute;
+        width: 340px;
+        height: 340px;
+        background: rgba(79, 195, 247, 0.18);
+        border-radius: 50%;
+        top: -120px;
+        left: -90px;
+        filter: blur(5px);
+        animation: glowMove 5s ease-in-out infinite alternate;
+      }
+
+      .page-header::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.055) 25%,
+          transparent 25%,
+          transparent 50%,
+          rgba(255, 255, 255, 0.055) 50%,
+          rgba(255, 255, 255, 0.055) 75%,
+          transparent 75%,
+          transparent
+        );
+        background-size: 34px 34px;
+        opacity: 0.22;
+      }
+
+      @keyframes glowMove {
+        from {
+          transform: scale(1);
+          opacity: 0.5;
+        }
+        to {
+          transform: scale(1.25);
+          opacity: 1;
+        }
+      }
+
+      .page-header .container {
+        position: relative;
+        z-index: 2;
       }
 
       .page-header h1 {
-        font-size: 1.8rem;
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 12px;
+        text-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
       }
 
       .page-header p {
+        font-size: 1.2rem;
+        opacity: 0.95;
+      }
+
+      .stats-section {
+        padding: 45px 0 15px;
+      }
+
+      .stat-box {
+        background: rgba(255, 255, 255, 0.94);
+        border-radius: 24px;
+        padding: 28px 18px;
+        text-align: center;
+        border: 1px solid rgba(6, 37, 39, 0.08);
+        box-shadow: 0 14px 35px rgba(6, 37, 39, 0.1);
+        transition: 0.35s;
+        height: 100%;
+      }
+
+      .stat-box:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 24px 55px rgba(6, 37, 39, 0.17);
+      }
+
+      .stat-box i {
+        font-size: 2.4rem;
+        color: #062527;
+        margin-bottom: 10px;
+      }
+
+      .stat-number {
+        font-size: 2.3rem;
+        font-weight: 800;
+        color: #062527;
+      }
+
+      .stat-label {
+        color: #555;
+        font-weight: 700;
+      }
+
+      .section-block {
+        padding: 55px 0 25px;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 38px;
+      }
+
+      .section-title h2 {
+        color: #062527;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+
+      .section-title p {
+        color: #666;
+        font-weight: 600;
+      }
+
+      .company-card {
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(6, 37, 39, 0.08);
+        box-shadow: 0 14px 35px rgba(6, 37, 39, 0.1);
+        transition: 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(10px);
+      }
+
+      .company-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(79, 195, 247, 0.17),
+          transparent 45%
+        );
+        opacity: 0;
+        transition: 0.35s;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .company-card:hover::before {
+        opacity: 1;
+      }
+
+      .company-card:hover {
+        transform: translateY(-12px) scale(1.012);
+        border-color: rgba(79, 195, 247, 0.65);
+        box-shadow:
+          0 26px 65px rgba(6, 37, 39, 0.22),
+          0 0 30px rgba(79, 195, 247, 0.2);
+      }
+
+      .company-logo-box {
+        height: 190px;
+        position: relative;
+        background: linear-gradient(135deg, #f9feff, #e8f4f5);
+        border-bottom: 1px solid rgba(6, 37, 39, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        overflow: hidden;
+      }
+
+      .company-logo-box img {
+        max-width: 100%;
+        max-height: 150px;
+        object-fit: contain;
+        display: block;
+        filter: drop-shadow(0 10px 18px rgba(6, 37, 39, 0.1));
+      }
+
+      .logo-placeholder {
+        display: none;
+        width: 100%;
+        height: 100%;
+        border: 2px dashed rgba(6, 37, 39, 0.24);
+        border-radius: 22px;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        color: #062527;
+        font-weight: 800;
+        text-align: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.65);
+      }
+
+      .logo-placeholder i {
+        font-size: 2rem;
+        color: #0a5c61;
+      }
+
+      .logo-placeholder small {
+        display: block;
+        color: #777;
+        font-size: 0.75rem;
+        direction: ltr;
+      }
+
+      .company-content {
+        position: relative;
+        z-index: 2;
+        padding: 26px 22px 24px;
+        text-align: center;
+      }
+
+      .company-content h5 {
+        color: #062527;
+        font-weight: 800;
+        line-height: 1.6;
+        min-height: 58px;
+        margin-bottom: 12px;
+      }
+
+      .company-content p {
+        color: #555;
+        line-height: 1.85;
+        font-size: 0.92rem;
+        min-height: 132px;
+        margin-bottom: 16px;
+      }
+
+      .stars {
+        color: #ffc107;
+        letter-spacing: 2px;
         font-size: 1rem;
       }
 
-      .company-content p,
-      .company-content h5 {
-        min-height: auto;
+      .client-card {
+        height: 100%;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid rgba(6, 37, 39, 0.08);
+        box-shadow: 0 12px 28px rgba(6, 37, 39, 0.09);
+        padding: 24px 18px;
+        text-align: center;
+        transition: 0.35s;
+      }
+
+      .client-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 22px 48px rgba(6, 37, 39, 0.16);
+        border-color: rgba(79, 195, 247, 0.45);
+      }
+
+      .client-avatar {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        margin: 0 auto 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #062527, #0a5c61);
+        color: #fff;
+        font-weight: 800;
+        font-size: 1.4rem;
+        box-shadow: 0 10px 22px rgba(6, 37, 39, 0.22);
+      }
+
+      .client-card h6 {
+        color: #062527;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+
+      .client-card p {
+        color: #555;
+        line-height: 1.75;
+        font-size: 0.88rem;
+        margin-bottom: 0;
+      }
+
+      .small-stars {
+        font-size: 0.78rem;
+        margin-bottom: 10px;
+      }
+
+      .note-box {
+        background: rgba(255, 255, 255, 0.94);
+        border-radius: 24px;
+        border: 1px solid rgba(6, 37, 39, 0.08);
+        box-shadow: 0 12px 30px rgba(6, 37, 39, 0.09);
+        padding: 22px;
+        color: #555;
+        line-height: 1.8;
+        margin-top: 25px;
+      }
+
+      .note-box strong {
+        color: #062527;
+      }
+
+      .footer-custom {
+        background: #062527;
+        color: #fff;
+        padding: 45px 0 20px;
+        margin-top: 55px;
+      }
+
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.75);
+        margin: 0 10px;
+        font-size: 0.9rem;
+      }
+
+      .footer-links a:hover {
+        color: #4fc3f7;
+      }
+
+      .social-icons a {
+        display: inline-flex;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        margin: 0 5px;
+        transition: 0.3s;
+      }
+
+      .social-icons a:hover {
+        background: #4fc3f7;
+        color: #062527;
+        transform: translateY(-4px);
+      }
+
+      .copy {
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 0.85rem;
       }
 
       .whatsapp-float {
-        width: 54px;
-        height: 54px;
-        font-size: 2rem;
-        bottom: 18px;
-        left: 18px;
+        position: fixed;
+        bottom: 25px;
+        left: 25px;
+        background: #25d366;
+        color: #fff;
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.4rem;
+        box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5);
+        z-index: 999;
+        transition: 0.3s;
       }
-    }
-  </style>
-</head>
 
-<body>
+      .whatsapp-float:hover {
+        transform: scale(1.1);
+        color: #fff;
+      }
 
-  
-  <nav class="top-navbar">
-    <div class="container d-flex justify-content-between align-items-center flex-wrap">
-      <div class="d-flex flex-wrap">
-        <a href="index.html"><i class="fas fa-hospital ms-1"></i> الصفحة الرئيسية</a>
-        <a href="عروض الحكمة.html"><i class="fas fa-fire ms-1"></i> عروض الحكمة</a>
-        <a href="قسم المستعمل.html"><i class="fas fa-undo-alt ms-1"></i> قسم المستعمل</a>
-        <a href="صيانة وقطع غيار.html"><i class="fas fa-wrench ms-1"></i> طلب صيانة</a>
-        <a href="contact.html"><i class="fas fa-phone ms-1"></i> تواصل معنا</a>
-        <a href="اراء.html"><i class="fas fa-star ms-1"></i> آراء العملاء</a>
+      .reveal {
+        opacity: 0;
+        transform: translateY(35px);
+        transition: 0.75s ease;
+        transition-delay: var(--delay);
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      body.dark-mode {
+        background: #101415;
+        color: #e0e0e0;
+      }
+
+      body.dark-mode::after {
+        background:
+          linear-gradient(
+            90deg,
+            rgba(79, 195, 247, 0.045) 1px,
+            transparent 1px
+          ),
+          linear-gradient(rgba(79, 195, 247, 0.045) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+
+      body.dark-mode .main-navbar,
+      body.dark-mode .company-card,
+      body.dark-mode .client-card,
+      body.dark-mode .stat-box,
+      body.dark-mode .note-box {
+        background: rgba(30, 30, 30, 0.94);
+        color: #e0e0e0;
+      }
+
+      body.dark-mode .navbar-brand,
+      body.dark-mode .customer-service,
+      body.dark-mode .section-title h2,
+      body.dark-mode .company-content h5,
+      body.dark-mode .client-card h6,
+      body.dark-mode .stat-number,
+      body.dark-mode .stat-box i,
+      body.dark-mode .note-box strong {
+        color: #4fc3f7 !important;
+      }
+
+      body.dark-mode .company-content p,
+      body.dark-mode .client-card p,
+      body.dark-mode .section-title p,
+      body.dark-mode .stat-label,
+      body.dark-mode .note-box {
+        color: #bbb;
+      }
+
+      body.dark-mode .company-logo-box {
+        background: linear-gradient(135deg, #182426, #101415);
+        border-bottom-color: rgba(79, 195, 247, 0.18);
+      }
+
+      body.dark-mode .logo-placeholder {
+        background: rgba(20, 20, 20, 0.55);
+        color: #4fc3f7;
+        border-color: rgba(79, 195, 247, 0.35);
+      }
+
+      body.dark-mode .dropdown-menu {
+        background: #252525;
+      }
+
+      body.dark-mode .dropdown-item {
+        color: #eee;
+      }
+
+      body.dark-mode .dropdown-item:hover {
+        background: #333;
+        color: #4fc3f7;
+      }
+
+      @media (max-width: 992px) {
+        body {
+          padding-top: 95px;
+        }
+
+        .top-navbar {
+          display: none;
+        }
+
+        .main-navbar {
+          top: 0;
+        }
+
+        .search-box {
+          max-width: 100%;
+          margin: 15px 0;
+        }
+
+        .page-header {
+          margin-top: 55px;
+          padding: 65px 0 45px;
+        }
+
+        .page-header h1 {
+          font-size: 2.2rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .navbar-brand {
+          font-size: 1.1rem;
+        }
+
+        .navbar-brand img {
+          max-height: 34px;
+        }
+
+        .dropdown-toggle {
+          font-size: 0.75rem;
+          padding: 7px 12px;
+        }
+
+        .page-header h1 {
+          font-size: 1.8rem;
+        }
+
+        .page-header p {
+          font-size: 1rem;
+        }
+
+        .company-content p,
+        .company-content h5 {
+          min-height: auto;
+        }
+
+        .whatsapp-float {
+          width: 54px;
+          height: 54px;
+          font-size: 2rem;
+          bottom: 18px;
+          left: 18px;
+        }
+      }
+      .main-navbar .container {
+        flex-wrap: wrap;
+      }
+
+      .main-navbar .navbar-toggler {
+        border: 2px solid #062527;
+        border-radius: 10px;
+        padding: 6px 10px;
+      }
+
+      .main-navbar .navbar-toggler:focus {
+        box-shadow: 0 0 0 0.2rem rgba(6, 37, 39, 0.25);
+      }
+
+      .categories-wrapper {
+        order: 3;
+        width: 100%;
+      }
+
+      @media (min-width: 992px) {
+        .categories-wrapper {
+          width: auto;
+          order: 0;
+        }
+        .navbar-collapse {
+          flex-grow: 1;
+        }
+      }
+
+      /* موبايل: كل عنصر ياخد سطر لوحده وميعملش overflow */
+      @media (max-width: 991.98px) {
+        .navbar-collapse {
+          margin-top: 12px;
+        }
+        .categories-wrapper.dropdown {
+          position: static;
+        }
+
+        .categories-wrapper .dropdown-menu {
+          position: static !important;
+          inset: auto !important;
+          transform: none !important;
+          float: none;
+          width: 100% !important;
+          max-width: 100% !important;
+          margin-top: 8px;
+        }
+        .dropdown-menu {
+          min-width: unset;
+          width: 100%;
+          max-width: calc(100vw - 2rem);
+        }
+        .customer-service {
+          display: block;
+          text-align: center;
+          margin: 12px 0 !important;
+        }
+        .theme-icons {
+          display: flex;
+          justify-content: center;
+          gap: 10px;
+          margin-top: 8px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- الشريط العلوي (يختفي على الهواتف) -->
+    <nav class="top-navbar">
+      <div
+        class="container d-flex justify-content-between align-items-center flex-wrap"
+      >
+        <div class="d-flex flex-wrap">
+          <a href="index.html"><i class="fas fa-hospital ms-1"></i> الرئيسية</a>
+          <a href="عروض الحكمة.html"
+            ><i class="fas fa-fire ms-1"></i> عروض الحكمة</a
+          >
+          <a href="قسم المستعمل.html"
+            ><i class="fas fa-undo-alt ms-1"></i> المستعمل</a
+          >
+          <a href="صيانة وقطع غيار.html"
+            ><i class="fas fa-wrench ms-1"></i> صيانة</a
+          >
+          <a href="contact.html"><i class="fas fa-phone ms-1"></i> تواصل</a>
+          <a href="اراء.html"><i class="fas fa-star ms-1"></i> آراء</a>
+        </div>
       </div>
-    </div>
-  </nav>
+    </nav>
 
-
-  <nav class="main-navbar navbar navbar-expand-lg">
-    <div class="container">
-
-      <div class="d-flex align-items-center" style="gap:10px;">
+    <!-- الشريط الرئيسي -->
+    <nav class="main-navbar navbar navbar-expand-lg">
+      <div class="container d-flex align-items-center justify-content-between">
         <a class="navbar-brand" href="index.html">
-          <img src="لوجو الحكمة.jpeg" alt="شعار الحكمة" onerror="this.style.display='none'" />
-          الحكمة الطبية
+          <img
+            src="لوجو الحكمة.jpeg"
+            alt="شعار الحكمة"
+            onerror="this.style.display = 'none'"
+          />
+          شركة الحكمة
         </a>
 
-        <div class="dropdown">
-          <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown">
-            <i class="fas fa-bars"></i> جميع التصنيفات
-          </button>
-
-          
-          <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
-            <li><a class="dropdown-item" href="all-products.html"><i class="fas fa-th-list"></i> عرض جميع المنتجات</a></li>
-            <li><a class="dropdown-item" href="الاكثر مبيعا.html"><i class="fas fa-crown"></i> الأكثر مبيعاً</a></li>
-            <li><a class="dropdown-item" href="عروض الحكمة.html"><i class="fas fa-fire"></i> عروض الحكمة</a></li>
-            <li><hr class="dropdown-divider"></li>
-
-            <li class="dropdown-header"><i class="fas fa-tags"></i> عروض أجهزة الحكمة</li>
-            <li><a class="dropdown-item" href="عروض اجهزة عد الدم.html"><i class="fas fa-microscope"></i> عروض اجهزة عد الدم</a></li>
-            <li><a class="dropdown-item" href="عروض اجهزة كيمياء.html"><i class="fas fa-vial"></i> عروض اجهزة الكيمياء</a></li>
-            <li><a class="dropdown-item" href="عروض اجهزة المعمل الاساسية.html"><i class="fas fa-flask"></i> عروض اجهزة المعمل الاساسية</a></li>
-            <li><a class="dropdown-item" href="قسم المستعمل.html"><i class="fas fa-undo-alt"></i> عروض اجهزة معامل مستعملة بالضمان</a></li>
-            <li><a class="dropdown-item" href="صيانة وقطع غيار.html"><i class="fas fa-tools"></i> عروض الصيانة وقطع الغيار</a></li>
-            <li><hr class="dropdown-divider"></li>
-
-            <li class="dropdown-header"><i class="fas fa-layer-group"></i> أقسام الأجهزة</li>
-            <li><a class="dropdown-item" href="املاح.html"><i class="fas fa-bolt"></i> اجهزة أملاح</a></li>
-            <li><a class="dropdown-item" href="اليزا.html"><i class="fas fa-table"></i> اجهزة إليزا</a></li>
-            <li><a class="dropdown-item" href="التنفس.html"><i class="fas fa-lungs"></i> اجهزة التنفس</a></li>
-            <li><a class="dropdown-item" href="poc.html"><i class="fas fa-bolt"></i> اجهزة POC</a></li>
-            <li><a class="dropdown-item" href="سونار.html"><i class="fas fa-wave-square"></i> اجهزة السونار</a></li>
-            <li><a class="dropdown-item" href="سنترفيوج.html"><i class="fas fa-sync-alt"></i> سنترفيوج</a></li>
-            <li><a class="dropdown-item" href="cbc-devices.html"><i class="fas fa-x-ray"></i> اجهزة أشعة</a></li>
-            <li><a class="dropdown-item" href="ميكروسكوب.html"><i class="fas fa-microscope"></i> اجهزة ميكروسكوب</a></li>
-            <li><a class="dropdown-item" href="هرمونات.html"><i class="fas fa-dna"></i> اجهزة هرمونات</a></li>
-            <li><a class="dropdown-item" href="coagulation-devices.html"><i class="fas fa-clock"></i> اجهزة تحليل سيولة</a></li>
-            <li><a class="dropdown-item" href="تقطير المياه.html"><i class="fas fa-water"></i> اجهزة تقطير المياه</a></li>
-            <li><hr class="dropdown-divider"></li>
-
-            <li class="dropdown-header"><i class="fas fa-boxes-stacked"></i> المستهلكات والمحاليل</li>
-            <li><a class="dropdown-item" href="محاليل كيمياء.html"><i class="fas fa-flask"></i> محاليل كيمياء</a></li>
-            <li><a class="dropdown-item" href="مستلزمات معملية.html"><i class="fas fa-syringe"></i> مستلزمات معملية</a></li>
-            <li><a class="dropdown-item" href="اختبارات سريعة.html"><i class="fas fa-bolt"></i> اختبارات سريعة</a></li>
-            <li><a class="dropdown-item" href="semen-analysis.html"><i class="fas fa-flask"></i> تحليل السائل المنوي</a></li>
-            <li><a class="dropdown-item" href="protein-analysis.html"><i class="fas fa-dna"></i> تحليل بروتينات</a></li>
-            <li><a class="dropdown-item" href="محاليل فاين كير.html"><i class="fas fa-heartbeat"></i> محاليل فاين كير</a></li>
-            <li><hr class="dropdown-divider"></li>
-
-            <li><a class="dropdown-item" href="اراء.html"><i class="fas fa-star"></i> آراء العملاء</a></li>
-            <li><a class="dropdown-item" href="contact.html"><i class="fas fa-phone"></i> تواصل معنا</a></li>
-          </ul>
-
-        </div>
-      </div>
-
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="mainNavbar">
-        <div class="search-box">
-          <input type="text" placeholder="ابحث عن شركة أو رأي" id="searchInput" oninput="performSearch()" />
-          <button class="search-btn" onclick="performSearch()">
-            <i class="fas fa-search"></i> بحث
-          </button>
-        </div>
-
-        <a class="customer-service" href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9" target="_blank"><i class="fas fa-headset"></i> خدمة العملاء</a>
-
-        <button class="icon-btn" onclick="toggleDarkMode()" title="الوضع الداكن">
-          <i class="fas fa-moon" id="darkModeIcon"></i>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
         </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <div class="dropdown categories-wrapper my-2 my-lg-0">
+            <button
+              class="dropdown-toggle"
+              type="button"
+              id="categoriesDropdown"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="fas fa-bars"></i> جميع التصنيفات
+            </button>
+
+            <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+              <li>
+                <a class="dropdown-item" href="all-products.html"
+                  ><i class="fas fa-th-list"></i> عرض جميع المنتجات</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="الاكثر مبيعا.html"
+                  ><i class="fas fa-crown"></i> الأكثر مبيعاً</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="عروض الحكمة.html"
+                  ><i class="fas fa-fire"></i> عروض الحكمة</a
+                >
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+
+              <li class="dropdown-header">
+                <i class="fas fa-tags"></i> عروض أجهزة الحكمة
+              </li>
+              <li>
+                <a class="dropdown-item" href="عروض اجهزة عد الدم.html"
+                  ><i class="fas fa-microscope"></i> عروض اجهزة عد الدم</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="عروض اجهزة كيمياء.html"
+                  ><i class="fas fa-vial"></i> عروض اجهزة الكيمياء</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="عروض اجهزة المعمل الاساسية.html"
+                  ><i class="fas fa-flask"></i> عروض اجهزة المعمل الاساسية</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="قسم المستعمل.html"
+                  ><i class="fas fa-undo-alt"></i> عروض اجهزة معامل مستعملة
+                  بالضمان</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="صيانة وقطع غيار.html"
+                  ><i class="fas fa-tools"></i> عروض الصيانة وقطع الغيار</a
+                >
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+
+              <li class="dropdown-header">
+                <i class="fas fa-layer-group"></i> أقسام الأجهزة
+              </li>
+              <li>
+                <a class="dropdown-item" href="املاح.html"
+                  ><i class="fas fa-bolt"></i> اجهزة أملاح</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="اليزا.html"
+                  ><i class="fas fa-table"></i> اجهزة إليزا</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="التنفس.html"
+                  ><i class="fas fa-lungs"></i> اجهزة التنفس</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="poc.html"
+                  ><i class="fas fa-bolt"></i> اجهزة POC</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="سونار.html"
+                  ><i class="fas fa-wave-square"></i> اجهزة السونار</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="سنترفيوج.html"
+                  ><i class="fas fa-sync-alt"></i> سنترفيوج</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="cbc-devices.html"
+                  ><i class="fas fa-x-ray"></i> اجهزة أشعة</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="ميكروسكوب.html"
+                  ><i class="fas fa-microscope"></i> اجهزة ميكروسكوب</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="هرمونات.html"
+                  ><i class="fas fa-dna"></i> اجهزة هرمونات</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="coagulation-devices.html"
+                  ><i class="fas fa-clock"></i> اجهزة تحليل سيولة</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="تقطير المياه.html"
+                  ><i class="fas fa-water"></i> اجهزة تقطير المياه</a
+                >
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+
+              <li class="dropdown-header">
+                <i class="fas fa-boxes-stacked"></i> المستهلكات والمحاليل
+              </li>
+              <li>
+                <a class="dropdown-item" href="محاليل كيمياء.html"
+                  ><i class="fas fa-flask"></i> محاليل كيمياء</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="مستلزمات معملية.html"
+                  ><i class="fas fa-syringe"></i> مستلزمات معملية</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="اختبارات سريعة.html"
+                  ><i class="fas fa-bolt"></i> اختبارات سريعة</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="semen-analysis.html"
+                  ><i class="fas fa-flask"></i> تحليل السائل المنوي</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="protein-analysis.html"
+                  ><i class="fas fa-dna"></i> تحليل بروتينات</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="محاليل فاين كير.html"
+                  ><i class="fas fa-heartbeat"></i> محاليل فاين كير</a
+                >
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+
+              <li>
+                <a class="dropdown-item" href="اراء.html"
+                  ><i class="fas fa-star"></i> آراء العملاء</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="contact.html"
+                  ><i class="fas fa-phone"></i> تواصل معنا</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="search-box">
+            <input
+              type="text"
+              placeholder="ابحث عن منتج أو قسم"
+              id="searchInput"
+              oninput="performSearch()"
+            />
+            <button class="search-btn" onclick="performSearch()">
+              <i class="fas fa-search"></i> بحث
+            </button>
+          </div>
+
+          <a
+            class="customer-service"
+            href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9"
+            target="_blank"
+          >
+            <i class="fas fa-headset"></i> خدمة العملاء
+          </a>
+
+          <div class="theme-icons">
+            <button
+              class="icon-btn"
+              onclick="toggleLanguage()"
+              title="تغيير اللغة"
+            >
+              <i class="fas fa-globe"></i>
+            </button>
+            <button
+              class="icon-btn"
+              onclick="toggleDarkMode()"
+              title="الوضع الداكن/الفاتح"
+            >
+              <i class="fas fa-moon" id="darkModeIcon"></i>
+            </button>
+          </div>
+        </div>
       </div>
+    </nav>
 
-    </div>
-  </nav>
+    <section class="page-header">
+      <div class="container">
+        <h1><i class="fas fa-star ms-2"></i> آراء العملاء</h1>
+        <p>ثقة عملائنا وشركائنا هي أساس نجاح شركة الحكمة الطبية</p>
+      </div>
+    </section>
 
-  <section class="page-header">
-    <div class="container">
-      <h1><i class="fas fa-star ms-2"></i> آراء العملاء</h1>
-      <p>ثقة عملائنا وشركائنا هي أساس نجاح شركة الحكمة الطبية</p>
-    </div>
-  </section>
-
-  <section class="stats-section">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-3 col-md-6 reveal" style="--delay:0s">
-          <div class="stat-box">
-            <i class="fas fa-building"></i>
-            <div class="stat-number">500+</div>
-            <div class="stat-label">مؤسسات طبية</div>
+    <section class="stats-section">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6 reveal" style="--delay: 0s">
+            <div class="stat-box">
+              <i class="fas fa-building"></i>
+              <div class="stat-number">500+</div>
+              <div class="stat-label">مؤسسات طبية</div>
+            </div>
           </div>
-        </div>
 
-        <div class="col-lg-3 col-md-6 reveal" style="--delay:.08s">
-          <div class="stat-box">
-            <i class="fas fa-users"></i>
-            <div class="stat-number">7000+</div>
-            <div class="stat-label">رأي عميل</div>
+          <div class="col-lg-3 col-md-6 reveal" style="--delay: 0.08s">
+            <div class="stat-box">
+              <i class="fas fa-users"></i>
+              <div class="stat-number">7000+</div>
+              <div class="stat-label">رأي عميل</div>
+            </div>
           </div>
-        </div>
 
-        <div class="col-lg-3 col-md-6 reveal" style="--delay:.16s">
-          <div class="stat-box">
-            <i class="fas fa-screwdriver-wrench"></i>
-            <div class="stat-number">4000+</div>
-            <div class="stat-label">عملية دعم وصيانة</div>
+          <div class="col-lg-3 col-md-6 reveal" style="--delay: 0.16s">
+            <div class="stat-box">
+              <i class="fas fa-screwdriver-wrench"></i>
+              <div class="stat-number">4000+</div>
+              <div class="stat-label">عملية دعم وصيانة</div>
+            </div>
           </div>
-        </div>
 
-        <div class="col-lg-3 col-md-6 reveal" style="--delay:.24s">
-          <div class="stat-box">
-            <i class="fas fa-thumbs-up"></i>
-            <div class="stat-number">98%</div>
-            <div class="stat-label">رضا العملاء</div>
+          <div class="col-lg-3 col-md-6 reveal" style="--delay: 0.24s">
+            <div class="stat-box">
+              <i class="fas fa-thumbs-up"></i>
+              <div class="stat-number">98%</div>
+              <div class="stat-label">رضا العملاء</div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section-block">
-    <div class="container">
-      <div class="section-title">
-        <h2>شركاؤنا من الشركات والمعامل</h2>
-       
+    <section class="section-block">
+      <div class="container">
+        <div class="section-title">
+          <h2>شركاؤنا من الشركات والمعامل</h2>
+        </div>
+
+        <div class="row g-4" id="companyGrid">
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.06s"
+            data-name="Pharma Star Clean Air Solutions"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="فارما.jpeg"
+                  alt="Pharma Star Clean Air Solutions"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/elgamal-medical-lab.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>Pharma Star Clean Air Solutions</h5>
+                <p>
+                  نعتز بالتعامل مع شركة الحكمة الطبية في توفير حلول وأجهزة
+                  ومستلزمات معملية باحترافية عالية. سرعة التواصل ودقة المتابعة
+                  جعلت التجربة ممتازة من البداية للنهاية.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.12s"
+            data-name="Pharma Star For Advanced Technology"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="بداية فارما.jpeg"
+                  alt="Pharma Star For Advanced Technology"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/elgaml-medical-supplies.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>Pharma Star For Advanced Technology</h5>
+                <p>
+                  الحكمة الطبية قدمت لنا تجربة توريد منظمة ومرنة، مع اهتمام واضح
+                  بالتفاصيل الفنية والالتزام بمواعيد التسليم وخدمة ما بعد البيع.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.18s"
+            data-name="DIENSTLEISTUNG للخدمات الطبية والتجارية"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="دينتل.jpeg"
+                  alt="DIENSTLEISTUNG للخدمات الطبية والتجارية"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/alharameen-lab.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>DIENSTLEISTUNG للخدمات الطبية والتجارية</h5>
+                <p>
+                  تعامل احترافي ودعم سريع في اختيار الأجهزة المناسبة. وجدنا
+                  تعاونًا ممتازًا من فريق الحكمة الطبية في كل مراحل الشراء
+                  والتشغيل.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.24s"
+            data-name="الرحمة للخدمات الطبية وتجهيزات المعامل"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="الرحمة.jpeg"
+                  alt="الرحمة للخدمات الطبية وتجهيزات المعامل"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/al-shams-lab.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>الرحمة للخدمات الطبية وتجهيزات المعامل</h5>
+                <p>
+                  من الشركات التي نثق في التعامل معها؛ جودة في الأجهزة، وضوح في
+                  الأسعار، واستجابة سريعة عند طلب أي استشارة أو دعم فني.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.3s"
+            data-name="Omega Medical / أوميجا ميديكال"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="اوميجا.jpeg"
+                  alt="Omega Medical / أوميجا ميديكال"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/al-yosr-lab.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>Omega Medical / أوميجا ميديكال</h5>
+                <p>
+                  تجربة ناجحة مع الحكمة الطبية في توريد المستلزمات والأجهزة، مع
+                  التزام بالمواعيد واهتمام حقيقي برضا العميل.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0s"
+            data-name="BeDaYa MiD / بداية للمستلزمات الطبية"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="بداية.jpeg"
+                  alt="BeDaYa MiD / بداية للمستلزمات الطبية"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/badr-medical-supplies.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>BeDaYa MiD / بداية للمستلزمات الطبية</h5>
+                <p>
+                  نقدر تعاون شركة الحكمة الطبية معنا، فقد لمسنا الجدية والمرونة
+                  في التعامل وسرعة توفير المطلوب بجودة مناسبة.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.06s"
+            data-name="ISO Lab Clinical Laboratory / أيزو لاب للتحاليل الطبية"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="ايزو.jpeg"
+                  alt="ISO Lab Clinical Laboratory / أيزو لاب للتحاليل الطبية"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/new-medica-misr.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>ISO Lab Clinical Laboratory / أيزو لاب للتحاليل الطبية</h5>
+                <p>
+                  الحكمة الطبية ساعدتنا في اختيار ما يناسب احتياجات المعمل، مع
+                  متابعة جيدة ودعم فني واضح بعد التوريد.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.12s"
+            data-name="DINAGEN LAB"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="ديناجن.jpeg"
+                  alt="DINAGEN LAB"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/al-quds-lab.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>DINAGEN LAB</h5>
+                <p>
+                  خدمة مميزة وسرعة في الرد، والأجهزة والمستلزمات وصلت بحالة جيدة
+                  مع شرح واضح لطريقة الاستخدام والمتابعة.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.18s"
+            data-name="ALMOKHTASS LAB / معمل المختص"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="مختص.jpeg"
+                  alt="ALMOKHTASS LAB / معمل المختص"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/elshafaa-lab.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>ALMOKHTASS LAB / معمل المختص</h5>
+                <p>
+                  تعاملنا مع الحكمة الطبية وكان الأداء محترفًا من حيث الالتزام،
+                  جودة المنتجات، وسهولة التواصل مع فريق المبيعات والدعم.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.24s"
+            data-name="BEDAYA PHARMA / بداية فارما"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="بداية فارما.jpeg"
+                  alt="BEDAYA PHARMA / بداية فارما"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/egyptian-medical-center.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>BEDAYA PHARMA / بداية فارما</h5>
+                <p>
+                  الحكمة الطبية شريك موثوق في تجهيز وتوريد المستلزمات الطبية،
+                  ونقدر حرصهم على تقديم حلول عملية بأسلوب محترف.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.3s"
+            data-name="معامل المختص للتحاليل الطبية"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="مختص2.jpeg"
+                  alt="معامل المختص للتحاليل الطبية"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/ortho-trade.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>معامل المختص للتحاليل الطبية</h5>
+                <p>
+                  نشكر فريق الحكمة الطبية على حسن التعاون وسرعة توفير احتياجات
+                  المعمل من الأجهزة والمستلزمات، مع متابعة ممتازة بعد البيع.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0s"
+            data-name="Elgaml Medical للتجهيزات والتوريدات الطبية"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="الجمل.jpeg"
+                  alt="Elgaml Medical للتجهيزات والتوريدات الطبية"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/alfareed-medical.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>Elgaml Medical للتجهيزات والتوريدات الطبية</h5>
+                <p>
+                  وجدنا لدى الحكمة الطبية تعاملًا منظمًا وخبرة جيدة في مجال
+                  الأجهزة المعملية، وكانت تجربة التوريد سلسة ومطمئنة.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.06s"
+            data-name="Elgaml Medical"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="الجمال.jpeg"
+                  alt="Elgaml Medical"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/chem-tech.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>Elgaml Medical</h5>
+                <p>
+                  الحكمة الطبية قدمت مستوى رائعًا من الالتزام والدعم، وكان
+                  التواصل واضحًا وسريعًا في كل مراحل التعامل.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.18s"
+            data-name="معامل الحرمين للتحاليل العربية"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="الحرمين.jpeg"
+                  alt="معامل الحرمين للتحاليل العربية"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/royal-top.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>معامل الحرمين للتحاليل العربية</h5>
+                <p>
+                  تجربة جيدة جدًا في توفير مستلزمات المعمل، مع متابعة من فريق
+                  الحكمة الطبية وحرص واضح على رضا العميل.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.24s"
+            data-name="معمل الشمس للتحاليل الطبية"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="الشمس.jpeg"
+                  alt="معمل الشمس للتحاليل الطبية"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/medical-touch.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>معمل الشمس للتحاليل الطبية</h5>
+                <p>
+                  نقدر التزام شركة الحكمة الطبية بالمواعيد وتوفير احتياجات
+                  المعمل بجودة مناسبة، مع دعم فني متعاون.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.3s"
+            data-name="Al Yosr Lab / اليسر لاب"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="يسر.jpeg"
+                  alt="Al Yosr Lab / اليسر لاب"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/lab-clinic.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>Al Yosr Lab / اليسر لاب</h5>
+                <p>
+                  تجربة شراء مريحة واحترافية، وفريق الحكمة الطبية كان متعاونًا
+                  في اختيار الجهاز المناسب وتوضيح كل التفاصيل.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0s"
+            data-name="Badr for Medical Supplies / بدر للمستلزمات الطبية"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="بدر.jpeg"
+                  alt="Badr for Medical Supplies / بدر للمستلزمات الطبية"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/my-medical-supplies.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>Badr for Medical Supplies / بدر للمستلزمات الطبية</h5>
+                <p>
+                  الحكمة الطبية من الجهات التي نثق بها في توفير المستلزمات
+                  والأجهزة، ونشكرهم على سرعة التعامل وجودة الخدمة.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.06s"
+            data-name="New Medical Misr / نيو ميديكال مصر"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="نيو.jpeg"
+                  alt="New Medical Misr / نيو ميديكال مصر"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/elshark-lab.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>New Medical Misr / نيو ميديكال مصر</h5>
+                <p>
+                  تعاون ممتاز وخدمة عملاء متجاوبة، وسعدنا بالتعامل مع الحكمة
+                  الطبية في توريد الأجهزة والمستلزمات الطبية.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.12s"
+            data-name="Al-Quds Lab / معمل القدس"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="القدس.jpeg"
+                  alt="Al-Quds Lab / معمل القدس"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/dar-alfahs.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>Al-Quds Lab / معمل القدس</h5>
+                <p>
+                  وجدنا في الحكمة الطبية شريكًا عمليًا يساعدنا في تجهيز المعمل
+                  ومتابعة الاحتياجات الفنية بطريقة منظمة.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0s"
+            data-name="الفريد للتوريدات والتجهيزات المعملية"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="الفريد.jpeg"
+                  alt="الفريد للتوريدات والتجهيزات المعملية"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/omega-medical.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>الفريد للتوريدات والتجهيزات المعملية</h5>
+                <p>
+                  كان التعامل مع شركة الحكمة الطبية سلسًا ومحترفًا، مع وضوح في
+                  التفاصيل الفنية والأسعار ومواعيد التوريد.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.12s"
+            data-name="Chem-Tech"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="كيم تك.jpeg"
+                  alt="Chem-Tech"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/bedaya-pharma.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>Chem-Tech</h5>
+                <p>
+                  نقدر احترافية فريق الحكمة الطبية في التعامل وتقديم حلول مناسبة
+                  للأجهزة والمستلزمات المعملية.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.18s"
+            data-name="معمل الحكمة للتحاليل الطبية وأبحاث الدم"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="الحكمة.jpeg"
+                  alt="معمل الحكمة للتحاليل الطبية وأبحاث الدم"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/iso-lab.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>معمل الحكمة للتحاليل الطبية وأبحاث الدم</h5>
+                <p>
+                  تعامل جيد وخدمة واضحة، والحكمة الطبية وفرت لنا دعمًا ممتازًا
+                  في التجهيز والمتابعة بعد التوريد.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.24s"
+            data-name="Royal Top for Medical Equipments and Furniture"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="رويال.jpeg"
+                  alt="Royal Top for Medical Equipments and Furniture"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/dinagen-lab.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>Royal Top for Medical Equipments and Furniture</h5>
+                <p>
+                  شركة الحكمة الطبية قدمت خدمة محترمة ومنظمة، مع التزام
+                  بالمواعيد وجودة في التواصل والمتابعة.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0s"
+            data-name="Lab Clinic للأجهزة والمستلزمات الطبية"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="لاب كلينج.jpeg"
+                  alt="Lab Clinic للأجهزة والمستلزمات الطبية"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/elrahma-lab.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>Lab Clinic للأجهزة والمستلزمات الطبية</h5>
+                <p>
+                  الحكمة الطبية قدمت لنا حلولًا مناسبة واهتمامًا جيدًا بعد
+                  البيع، ونشكرهم على جودة التعامل.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.06s"
+            data-name="Medical Supplies"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="سبلايز.jpeg"
+                  alt="Medical Supplies"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/medical-supplies-logo.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>Medical Supplies</h5>
+                <p>
+                  تعامل مهني وخدمة سريعة، ونقدر حرص شركة الحكمة الطبية على توفير
+                  المنتجات المطلوبة بجودة مناسبة.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.12s"
+            data-name="Elshark Lab / معمل الشرق د. أحمد بخاتي"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="الشرق.jpeg"
+                  alt="Elshark Lab / معمل الشرق د. أحمد بخاتي"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/company-32.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>Elshark Lab / معمل الشرق د. أحمد بخاتي</h5>
+                <p>
+                  سعدنا بالتعامل مع الحكمة الطبية، فقد قدموا لنا دعمًا فنيًا
+                  جيدًا وسرعة في التواصل وتوفير المطلوب.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 col-md-6 reveal company-item"
+            style="--delay: 0.18s"
+            data-name="دار الفحص"
+          >
+            <div class="company-card">
+              <div class="company-logo-box">
+                <img
+                  src="الفحص.jpeg"
+                  alt="دار الفحص"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="logo-placeholder">
+                  <i class="fas fa-image"></i>
+                  <span>ضع اللوجو هنا</span>
+                  <small>images/partners/company-33.png</small>
+                </div>
+              </div>
+
+              <div class="company-content">
+                <h5>دار الفحص</h5>
+                <p>
+                  خدمة ممتازة واهتمام حقيقي بالعميل. نشكر الحكمة الطبية على
+                  التعاون والالتزام في توفير احتياجات المعمل.
+                </p>
+
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="row g-4" id="companyGrid">
+    <section class="section-block">
+      <div class="container">
+        <div class="section-title">
+          <h2>آراء عملاء الحكمة الطبية</h2>
+          <p>
+            نماذج آراء عملاء عن التجهيزات، الأجهزة، المستلزمات، وخدمة ما بعد
+            البيع
+          </p>
+        </div>
 
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.06s" data-name="Pharma Star Clean Air Solutions">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="فارما.jpeg" alt="Pharma Star Clean Air Solutions" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/elgamal-medical-lab.png</small>
+        <div class="row g-4">
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.04s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">أ</div>
+              <h6>د. أحمد محمود</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
               </div>
+              <p>
+                اختيار الجهاز كان أسهل بفضل شرح فريق الحكمة الطبية، والتوريد تم
+                في وقت مناسب.
+              </p>
             </div>
+          </div>
 
-            <div class="company-content">
-              <h5>Pharma Star Clean Air Solutions</h5>
-              <p>نعتز بالتعامل مع شركة الحكمة الطبية في توفير حلول وأجهزة ومستلزمات معملية باحترافية عالية. سرعة التواصل ودقة المتابعة جعلت التجربة ممتازة من البداية للنهاية.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.08s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">م</div>
+              <h6>أ. منى خالد</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
               </div>
+              <p>
+                خدمة عملاء محترمة وسريعة، والمتابعة بعد البيع كانت مطمئنة جدًا.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.12s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">س</div>
+              <h6>د. سامح عبدالعزيز</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>
+                جودة الأجهزة جيدة جدًا، والدعم الفني كان متعاونًا في التشغيل.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.16s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ي</div>
+              <h6>أ. ياسر مصطفى</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>التعامل واضح ومنظم، والأسعار كانت مناسبة مقارنة بالخدمة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.2s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ه</div>
+              <h6>د. هبة عادل</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>الحكمة الطبية وفرت لنا المستلزمات بسرعة وبدون تعقيد.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.24s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">م</div>
+              <h6>أ. محمد فتحي</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>تجربة ممتازة في الشراء والمتابعة، وأنصح بالتعامل معهم.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.28s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ك</div>
+              <h6>د. كريم حسن</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>التزام بالمواعيد وشرح واضح لمواصفات الأجهزة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">إ</div>
+              <h6>أ. إسراء جمال</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>خدمة سريعة وردود محترمة، والتعامل كان احترافيًا.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.04s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ن</div>
+              <h6>د. نادر علي</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>الدعم الفني ساعدنا في حل المشكلة بسرعة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.08s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ب</div>
+              <h6>أ. بسمة محمود</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>كل شيء كان منظمًا من أول الاستفسار حتى الاستلام.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.12s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ع</div>
+              <h6>د. عمرو صلاح</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>أجهزة بحالة ممتازة وخدمة ما بعد البيع واضحة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.16s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ر</div>
+              <h6>أ. رانيا فوزي</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>فريق متعاون ومهتم بتفاصيل العميل.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.2s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">م</div>
+              <h6>د. مصطفى سعيد</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>التجربة كانت جيدة جدًا ونتعامل معهم مرة أخرى.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.24s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">خ</div>
+              <h6>أ. خالد إبراهيم</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>سرعة في توفير المطلوب واحترافية في التواصل.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.28s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ش</div>
+              <h6>د. شيماء حسين</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>المستلزمات وصلت في حالة ممتازة، والتغليف كان جيدًا.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ع</div>
+              <h6>أ. علي رمضان</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>شركة محترمة وملتزمة في مواعيدها.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.04s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">إ</div>
+              <h6>د. إيمان عادل</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>شرحوا لنا الفرق بين الأجهزة وساعدونا نختار الأنسب.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.08s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">و</div>
+              <h6>أ. وائل سمير</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>تجربة شراء سهلة ومنظمة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.12s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">م</div>
+              <h6>د. محمود عبدالسلام</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>الدعم الفني كان سريعًا ومفيدًا.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.16s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ن</div>
+              <h6>أ. نجلاء فتحي</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>أسلوب التعامل ممتاز والردود سريعة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.2s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ح</div>
+              <h6>د. حسام الدين</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>توريد ممتاز ومتابعة جيدة بعد البيع.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.24s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ن</div>
+              <h6>أ. نهى أشرف</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>منتجات جيدة وخدمة عملاء متعاونة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.28s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ف</div>
+              <h6>د. فادي جورج</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>الشراء من الحكمة الطبية كان تجربة مريحة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">إ</div>
+              <h6>أ. إسلام عاطف</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>الأسعار واضحة والتعامل بدون تعقيد.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.04s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">س</div>
+              <h6>د. سارة نبيل</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>متابعة محترمة قبل وبعد التوريد.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.08s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">أ</div>
+              <h6>أ. أحمد زكي</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>أنصح بالتعامل معهم بسبب الالتزام والجودة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.12s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">أ</div>
+              <h6>د. أسماء خالد</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>وفروا لنا احتياجات المعمل بسرعة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.16s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">م</div>
+              <h6>أ. محمد ناصر</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>كل التفاصيل كانت واضحة من البداية.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.2s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ه</div>
+              <h6>د. هاني مراد</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>تعامل احترافي وخدمة مرضية.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.24s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ع</div>
+              <h6>أ. عادل كمال</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>منتجات مناسبة وجودة جيدة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.28s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">و</div>
+              <h6>د. ولاء حسن</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>رد سريع واهتمام حقيقي بالعميل.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ت</div>
+              <h6>أ. تامر فاروق</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>تجربة ممتازة في توريد مستلزمات المعمل.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.04s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ن</div>
+              <h6>د. نرمين علي</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>خدمة الدعم بعد البيع كانت ممتازة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.08s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">م</div>
+              <h6>أ. مروة السيد</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>فريق متعاون وراقي في التعامل.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.12s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ي</div>
+              <h6>د. يوسف أمين</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>الأجهزة وصلت كما تم الاتفاق.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.16s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ه</div>
+              <h6>أ. هالة عبدالوهاب</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>التواصل معهم كان سهلًا وسريعًا.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.2s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ر</div>
+              <h6>د. ريم طارق</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>خدمة محترمة ومناسبة لمعامل التحاليل.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.24s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ش</div>
+              <h6>أ. شريف عادل</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>التزام واضح في المواعيد.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.28s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">م</div>
+              <h6>د. منال حسين</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>المتابعة الفنية بعد الشراء كانت مفيدة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">إ</div>
+              <h6>أ. إبراهيم فوزي</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>جودة في المنتج وسرعة في التوريد.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.04s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">م</div>
+              <h6>د. ماجد سامي</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>تعاملنا معهم أكثر من مرة وكانت التجربة جيدة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.08s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">د</div>
+              <h6>أ. دينا محمود</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>فريق المبيعات متعاون جدًا.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.12s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">أ</div>
+              <h6>د. أشرف فؤاد</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>الأسعار مناسبة والخدمة ممتازة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.16s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">م</div>
+              <h6>أ. مها جمال</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>سعداء بالتعامل مع شركة الحكمة الطبية.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.2s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ل</div>
+              <h6>د. لمياء عادل</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>توفير سريع للمستلزمات المهمة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.24s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ك</div>
+              <h6>أ. كريم عادل</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>خدمة موثوقة ورد سريع.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.28s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">م</div>
+              <h6>د. محمد عبدالقادر</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>الدعم الفني كان على مستوى جيد.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">س</div>
+              <h6>أ. سلوى حمدي</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>تجربة شراء مريحة ومنظمة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.04s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">أ</div>
+              <h6>د. أحمد ناصر</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>شركة محترفة وتستحق الثقة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.08s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ع</div>
+              <h6>أ. عبد الرحمن سامي</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>التعامل راقٍ والأسعار واضحة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.12s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ن</div>
+              <h6>د. ندى طارق</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>أنصح بالتعامل مع الحكمة الطبية.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.16s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">م</div>
+              <h6>أ. محمود عادل</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>خدمة ما بعد البيع كانت ممتازة.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.2s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">خ</div>
+              <h6>د. خالد صلاح</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>تجربة ممتازة في تجهيز المعمل.</p>
+            </div>
+          </div>
+
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 reveal client-item"
+            style="--delay: 0.24s"
+          >
+            <div class="client-card">
+              <div class="client-avatar">ن</div>
+              <h6>أ. نورهان حسن</h6>
+              <div class="stars small-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i>
+              </div>
+              <p>جودة جيدة وتواصل سريع.</p>
             </div>
           </div>
         </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.12s" data-name="Pharma Star For Advanced Technology">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="بداية فارما.jpeg" alt="Pharma Star For Advanced Technology" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/elgaml-medical-supplies.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>Pharma Star For Advanced Technology</h5>
-              <p>الحكمة الطبية قدمت لنا تجربة توريد منظمة ومرنة، مع اهتمام واضح بالتفاصيل الفنية والالتزام بمواعيد التسليم وخدمة ما بعد البيع.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.18s" data-name="DIENSTLEISTUNG للخدمات الطبية والتجارية">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="دينتل.jpeg" alt="DIENSTLEISTUNG للخدمات الطبية والتجارية" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/alharameen-lab.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>DIENSTLEISTUNG للخدمات الطبية والتجارية</h5>
-              <p>تعامل احترافي ودعم سريع في اختيار الأجهزة المناسبة. وجدنا تعاونًا ممتازًا من فريق الحكمة الطبية في كل مراحل الشراء والتشغيل.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.24s" data-name="الرحمة للخدمات الطبية وتجهيزات المعامل">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="الرحمة.jpeg" alt="الرحمة للخدمات الطبية وتجهيزات المعامل" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/al-shams-lab.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>الرحمة للخدمات الطبية وتجهيزات المعامل</h5>
-              <p>من الشركات التي نثق في التعامل معها؛ جودة في الأجهزة، وضوح في الأسعار، واستجابة سريعة عند طلب أي استشارة أو دعم فني.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.3s" data-name="Omega Medical / أوميجا ميديكال">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="اوميجا.jpeg" alt="Omega Medical / أوميجا ميديكال" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/al-yosr-lab.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>Omega Medical / أوميجا ميديكال</h5>
-              <p>تجربة ناجحة مع الحكمة الطبية في توريد المستلزمات والأجهزة، مع التزام بالمواعيد واهتمام حقيقي برضا العميل.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.0s" data-name="BeDaYa MiD / بداية للمستلزمات الطبية">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="بداية.jpeg" alt="BeDaYa MiD / بداية للمستلزمات الطبية" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/badr-medical-supplies.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>BeDaYa MiD / بداية للمستلزمات الطبية</h5>
-              <p>نقدر تعاون شركة الحكمة الطبية معنا، فقد لمسنا الجدية والمرونة في التعامل وسرعة توفير المطلوب بجودة مناسبة.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.06s" data-name="ISO Lab Clinical Laboratory / أيزو لاب للتحاليل الطبية">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="ايزو.jpeg" alt="ISO Lab Clinical Laboratory / أيزو لاب للتحاليل الطبية" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/new-medica-misr.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>ISO Lab Clinical Laboratory / أيزو لاب للتحاليل الطبية</h5>
-              <p>الحكمة الطبية ساعدتنا في اختيار ما يناسب احتياجات المعمل، مع متابعة جيدة ودعم فني واضح بعد التوريد.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.12s" data-name="DINAGEN LAB">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="ديناجن.jpeg" alt="DINAGEN LAB" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/al-quds-lab.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>DINAGEN LAB</h5>
-              <p>خدمة مميزة وسرعة في الرد، والأجهزة والمستلزمات وصلت بحالة جيدة مع شرح واضح لطريقة الاستخدام والمتابعة.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.18s" data-name="ALMOKHTASS LAB / معمل المختص">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="مختص.jpeg" alt="ALMOKHTASS LAB / معمل المختص" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/elshafaa-lab.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>ALMOKHTASS LAB / معمل المختص</h5>
-              <p>تعاملنا مع الحكمة الطبية وكان الأداء محترفًا من حيث الالتزام، جودة المنتجات، وسهولة التواصل مع فريق المبيعات والدعم.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.24s" data-name="BEDAYA PHARMA / بداية فارما">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="بداية فارما.jpeg" alt="BEDAYA PHARMA / بداية فارما" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/egyptian-medical-center.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>BEDAYA PHARMA / بداية فارما</h5>
-              <p>الحكمة الطبية شريك موثوق في تجهيز وتوريد المستلزمات الطبية، ونقدر حرصهم على تقديم حلول عملية بأسلوب محترف.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.3s" data-name="معامل المختص للتحاليل الطبية">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="مختص2.jpeg" alt="معامل المختص للتحاليل الطبية" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/ortho-trade.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>معامل المختص للتحاليل الطبية</h5>
-              <p>نشكر فريق الحكمة الطبية على حسن التعاون وسرعة توفير احتياجات المعمل من الأجهزة والمستلزمات، مع متابعة ممتازة بعد البيع.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.0s" data-name="Elgaml Medical للتجهيزات والتوريدات الطبية">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="الجمل.jpeg" alt="Elgaml Medical للتجهيزات والتوريدات الطبية" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/alfareed-medical.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>Elgaml Medical للتجهيزات والتوريدات الطبية</h5>
-              <p>وجدنا لدى الحكمة الطبية تعاملًا منظمًا وخبرة جيدة في مجال الأجهزة المعملية، وكانت تجربة التوريد سلسة ومطمئنة.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.06s" data-name="Elgaml Medical">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="الجمال.jpeg" alt="Elgaml Medical" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/chem-tech.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>Elgaml Medical</h5>
-              <p>الحكمة الطبية قدمت مستوى رائعًا من الالتزام والدعم، وكان التواصل واضحًا وسريعًا في كل مراحل التعامل.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.18s" data-name="معامل الحرمين للتحاليل العربية">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="الحرمين.jpeg" alt="معامل الحرمين للتحاليل العربية" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/royal-top.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>معامل الحرمين للتحاليل العربية</h5>
-              <p>تجربة جيدة جدًا في توفير مستلزمات المعمل، مع متابعة من فريق الحكمة الطبية وحرص واضح على رضا العميل.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.24s" data-name="معمل الشمس للتحاليل الطبية">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="الشمس.jpeg" alt="معمل الشمس للتحاليل الطبية" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/medical-touch.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>معمل الشمس للتحاليل الطبية</h5>
-              <p>نقدر التزام شركة الحكمة الطبية بالمواعيد وتوفير احتياجات المعمل بجودة مناسبة، مع دعم فني متعاون.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.3s" data-name="Al Yosr Lab / اليسر لاب">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="يسر.jpeg" alt="Al Yosr Lab / اليسر لاب" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/lab-clinic.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>Al Yosr Lab / اليسر لاب</h5>
-              <p>تجربة شراء مريحة واحترافية، وفريق الحكمة الطبية كان متعاونًا في اختيار الجهاز المناسب وتوضيح كل التفاصيل.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.0s" data-name="Badr for Medical Supplies / بدر للمستلزمات الطبية">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="بدر.jpeg" alt="Badr for Medical Supplies / بدر للمستلزمات الطبية" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/my-medical-supplies.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>Badr for Medical Supplies / بدر للمستلزمات الطبية</h5>
-              <p>الحكمة الطبية من الجهات التي نثق بها في توفير المستلزمات والأجهزة، ونشكرهم على سرعة التعامل وجودة الخدمة.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.06s" data-name="New Medical Misr / نيو ميديكال مصر">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="نيو.jpeg" alt="New Medical Misr / نيو ميديكال مصر" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/elshark-lab.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>New Medical Misr / نيو ميديكال مصر</h5>
-              <p>تعاون ممتاز وخدمة عملاء متجاوبة، وسعدنا بالتعامل مع الحكمة الطبية في توريد الأجهزة والمستلزمات الطبية.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.12s" data-name="Al-Quds Lab / معمل القدس">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="القدس.jpeg" alt="Al-Quds Lab / معمل القدس" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/dar-alfahs.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>Al-Quds Lab / معمل القدس</h5>
-              <p>وجدنا في الحكمة الطبية شريكًا عمليًا يساعدنا في تجهيز المعمل ومتابعة الاحتياجات الفنية بطريقة منظمة.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-       
-
-    
-
-
-        
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.0s" data-name="الفريد للتوريدات والتجهيزات المعملية">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="الفريد.jpeg" alt="الفريد للتوريدات والتجهيزات المعملية" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/omega-medical.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>الفريد للتوريدات والتجهيزات المعملية</h5>
-              <p>كان التعامل مع شركة الحكمة الطبية سلسًا ومحترفًا، مع وضوح في التفاصيل الفنية والأسعار ومواعيد التوريد.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.12s" data-name="Chem-Tech">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="كيم تك.jpeg" alt="Chem-Tech" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/bedaya-pharma.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>Chem-Tech</h5>
-              <p>نقدر احترافية فريق الحكمة الطبية في التعامل وتقديم حلول مناسبة للأجهزة والمستلزمات المعملية.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.18s" data-name="معمل الحكمة للتحاليل الطبية وأبحاث الدم">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="الحكمة.jpeg" alt="معمل الحكمة للتحاليل الطبية وأبحاث الدم" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/iso-lab.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>معمل الحكمة للتحاليل الطبية وأبحاث الدم</h5>
-              <p>تعامل جيد وخدمة واضحة، والحكمة الطبية وفرت لنا دعمًا ممتازًا في التجهيز والمتابعة بعد التوريد.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.24s" data-name="Royal Top for Medical Equipments and Furniture">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="رويال.jpeg" alt="Royal Top for Medical Equipments and Furniture" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/dinagen-lab.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>Royal Top for Medical Equipments and Furniture</h5>
-              <p>شركة الحكمة الطبية قدمت خدمة محترمة ومنظمة، مع التزام بالمواعيد وجودة في التواصل والمتابعة.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.0s" data-name="Lab Clinic للأجهزة والمستلزمات الطبية">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="لاب كلينج.jpeg" alt="Lab Clinic للأجهزة والمستلزمات الطبية" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/elrahma-lab.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>Lab Clinic للأجهزة والمستلزمات الطبية</h5>
-              <p>الحكمة الطبية قدمت لنا حلولًا مناسبة واهتمامًا جيدًا بعد البيع، ونشكرهم على جودة التعامل.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.06s" data-name="Medical Supplies">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="سبلايز.jpeg" alt="Medical Supplies" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/medical-supplies-logo.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>Medical Supplies</h5>
-              <p>تعامل مهني وخدمة سريعة، ونقدر حرص شركة الحكمة الطبية على توفير المنتجات المطلوبة بجودة مناسبة.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.12s" data-name="Elshark Lab / معمل الشرق د. أحمد بخاتي">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="الشرق.jpeg" alt="Elshark Lab / معمل الشرق د. أحمد بخاتي" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/company-32.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>Elshark Lab / معمل الشرق د. أحمد بخاتي</h5>
-              <p>سعدنا بالتعامل مع الحكمة الطبية، فقد قدموا لنا دعمًا فنيًا جيدًا وسرعة في التواصل وتوفير المطلوب.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-lg-4 col-md-6 reveal company-item" style="--delay:0.18s" data-name="دار الفحص">
-          <div class="company-card">
-            <div class="company-logo-box">
-              <img src="الفحص.jpeg" alt="دار الفحص" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-              <div class="logo-placeholder">
-                <i class="fas fa-image"></i>
-                <span>ضع اللوجو هنا</span>
-                <small>images/partners/company-33.png</small>
-              </div>
-            </div>
-
-            <div class="company-content">
-              <h5>دار الفحص</h5>
-              <p>خدمة ممتازة واهتمام حقيقي بالعميل. نشكر الحكمة الطبية على التعاون والالتزام في توفير احتياجات المعمل.</p>
-
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
+    </section>
 
-  
-    </div>
-  </section>
+    <footer class="footer-custom">
+      <div class="container text-center">
+        <h5>شركة الحكمة للتجهيزات الطبية</h5>
+        <p>بيع وصيانة الأجهزة الطبية والمعملية والمستلزمات الطبية</p>
 
-  <section class="section-block">
-    <div class="container">
-      <div class="section-title">
-        <h2>آراء عملاء الحكمة الطبية</h2>
-        <p>نماذج آراء عملاء عن التجهيزات، الأجهزة، المستلزمات، وخدمة ما بعد البيع</p>
+        <div class="footer-links mb-3">
+          <a href="index.html">الرئيسية</a>
+          <a href="عروض الحكمة.html">عروض الحكمة</a>
+          <a href="all-products.html">المنتجات</a>
+          <a href="صيانة وقطع غيار.html">الصيانة</a>
+          <a href="اراء.html">آراء العملاء</a>
+          <a href="contact.html">تواصل معنا</a>
+        </div>
+
+        <div class="social-icons mb-3">
+          <a
+            href="https://www.facebook.com/profile.php?id=100065119627662"
+            target="_blank"
+            ><i class="fab fa-facebook-f"></i
+          ></a>
+          <a href="https://wa.me/201003432587" target="_blank"
+            ><i class="fab fa-whatsapp"></i
+          ></a>
+          <a href="mailto:elhekm.luxor@gmail.com"
+            ><i class="fas fa-envelope"></i
+          ></a>
+          <a href="tel:01021141996"><i class="fas fa-phone"></i></a>
+        </div>
+
+        <hr />
+        <div
+          class="d-flex justify-content-between align-items-center flex-wrap"
+        >
+          <p class="copy mb-0">
+            جميع الحقوق محفوظة &copy; 2026 شركة الحكمة للمستلزمات الطبية
+          </p>
+          <p class="copy mb-0"><i class="fas fa-phone ms-1"></i> 01021141996</p>
+        </div>
       </div>
-
-      <div class="row g-4">
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.04s">
-          <div class="client-card">
-            <div class="client-avatar">أ</div>
-            <h6>د. أحمد محمود</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>اختيار الجهاز كان أسهل بفضل شرح فريق الحكمة الطبية، والتوريد تم في وقت مناسب.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.08s">
-          <div class="client-card">
-            <div class="client-avatar">م</div>
-            <h6>أ. منى خالد</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>خدمة عملاء محترمة وسريعة، والمتابعة بعد البيع كانت مطمئنة جدًا.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.12s">
-          <div class="client-card">
-            <div class="client-avatar">س</div>
-            <h6>د. سامح عبدالعزيز</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>جودة الأجهزة جيدة جدًا، والدعم الفني كان متعاونًا في التشغيل.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.16s">
-          <div class="client-card">
-            <div class="client-avatar">ي</div>
-            <h6>أ. ياسر مصطفى</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>التعامل واضح ومنظم، والأسعار كانت مناسبة مقارنة بالخدمة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.2s">
-          <div class="client-card">
-            <div class="client-avatar">ه</div>
-            <h6>د. هبة عادل</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>الحكمة الطبية وفرت لنا المستلزمات بسرعة وبدون تعقيد.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.24s">
-          <div class="client-card">
-            <div class="client-avatar">م</div>
-            <h6>أ. محمد فتحي</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>تجربة ممتازة في الشراء والمتابعة، وأنصح بالتعامل معهم.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.28s">
-          <div class="client-card">
-            <div class="client-avatar">ك</div>
-            <h6>د. كريم حسن</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>التزام بالمواعيد وشرح واضح لمواصفات الأجهزة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.0s">
-          <div class="client-card">
-            <div class="client-avatar">إ</div>
-            <h6>أ. إسراء جمال</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>خدمة سريعة وردود محترمة، والتعامل كان احترافيًا.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.04s">
-          <div class="client-card">
-            <div class="client-avatar">ن</div>
-            <h6>د. نادر علي</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>الدعم الفني ساعدنا في حل المشكلة بسرعة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.08s">
-          <div class="client-card">
-            <div class="client-avatar">ب</div>
-            <h6>أ. بسمة محمود</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>كل شيء كان منظمًا من أول الاستفسار حتى الاستلام.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.12s">
-          <div class="client-card">
-            <div class="client-avatar">ع</div>
-            <h6>د. عمرو صلاح</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>أجهزة بحالة ممتازة وخدمة ما بعد البيع واضحة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.16s">
-          <div class="client-card">
-            <div class="client-avatar">ر</div>
-            <h6>أ. رانيا فوزي</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>فريق متعاون ومهتم بتفاصيل العميل.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.2s">
-          <div class="client-card">
-            <div class="client-avatar">م</div>
-            <h6>د. مصطفى سعيد</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>التجربة كانت جيدة جدًا ونتعامل معهم مرة أخرى.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.24s">
-          <div class="client-card">
-            <div class="client-avatar">خ</div>
-            <h6>أ. خالد إبراهيم</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>سرعة في توفير المطلوب واحترافية في التواصل.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.28s">
-          <div class="client-card">
-            <div class="client-avatar">ش</div>
-            <h6>د. شيماء حسين</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>المستلزمات وصلت في حالة ممتازة، والتغليف كان جيدًا.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.0s">
-          <div class="client-card">
-            <div class="client-avatar">ع</div>
-            <h6>أ. علي رمضان</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>شركة محترمة وملتزمة في مواعيدها.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.04s">
-          <div class="client-card">
-            <div class="client-avatar">إ</div>
-            <h6>د. إيمان عادل</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>شرحوا لنا الفرق بين الأجهزة وساعدونا نختار الأنسب.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.08s">
-          <div class="client-card">
-            <div class="client-avatar">و</div>
-            <h6>أ. وائل سمير</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>تجربة شراء سهلة ومنظمة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.12s">
-          <div class="client-card">
-            <div class="client-avatar">م</div>
-            <h6>د. محمود عبدالسلام</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>الدعم الفني كان سريعًا ومفيدًا.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.16s">
-          <div class="client-card">
-            <div class="client-avatar">ن</div>
-            <h6>أ. نجلاء فتحي</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>أسلوب التعامل ممتاز والردود سريعة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.2s">
-          <div class="client-card">
-            <div class="client-avatar">ح</div>
-            <h6>د. حسام الدين</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>توريد ممتاز ومتابعة جيدة بعد البيع.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.24s">
-          <div class="client-card">
-            <div class="client-avatar">ن</div>
-            <h6>أ. نهى أشرف</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>منتجات جيدة وخدمة عملاء متعاونة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.28s">
-          <div class="client-card">
-            <div class="client-avatar">ف</div>
-            <h6>د. فادي جورج</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>الشراء من الحكمة الطبية كان تجربة مريحة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.0s">
-          <div class="client-card">
-            <div class="client-avatar">إ</div>
-            <h6>أ. إسلام عاطف</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>الأسعار واضحة والتعامل بدون تعقيد.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.04s">
-          <div class="client-card">
-            <div class="client-avatar">س</div>
-            <h6>د. سارة نبيل</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>متابعة محترمة قبل وبعد التوريد.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.08s">
-          <div class="client-card">
-            <div class="client-avatar">أ</div>
-            <h6>أ. أحمد زكي</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>أنصح بالتعامل معهم بسبب الالتزام والجودة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.12s">
-          <div class="client-card">
-            <div class="client-avatar">أ</div>
-            <h6>د. أسماء خالد</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>وفروا لنا احتياجات المعمل بسرعة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.16s">
-          <div class="client-card">
-            <div class="client-avatar">م</div>
-            <h6>أ. محمد ناصر</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>كل التفاصيل كانت واضحة من البداية.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.2s">
-          <div class="client-card">
-            <div class="client-avatar">ه</div>
-            <h6>د. هاني مراد</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>تعامل احترافي وخدمة مرضية.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.24s">
-          <div class="client-card">
-            <div class="client-avatar">ع</div>
-            <h6>أ. عادل كمال</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>منتجات مناسبة وجودة جيدة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.28s">
-          <div class="client-card">
-            <div class="client-avatar">و</div>
-            <h6>د. ولاء حسن</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>رد سريع واهتمام حقيقي بالعميل.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.0s">
-          <div class="client-card">
-            <div class="client-avatar">ت</div>
-            <h6>أ. تامر فاروق</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>تجربة ممتازة في توريد مستلزمات المعمل.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.04s">
-          <div class="client-card">
-            <div class="client-avatar">ن</div>
-            <h6>د. نرمين علي</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>خدمة الدعم بعد البيع كانت ممتازة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.08s">
-          <div class="client-card">
-            <div class="client-avatar">م</div>
-            <h6>أ. مروة السيد</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>فريق متعاون وراقي في التعامل.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.12s">
-          <div class="client-card">
-            <div class="client-avatar">ي</div>
-            <h6>د. يوسف أمين</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>الأجهزة وصلت كما تم الاتفاق.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.16s">
-          <div class="client-card">
-            <div class="client-avatar">ه</div>
-            <h6>أ. هالة عبدالوهاب</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>التواصل معهم كان سهلًا وسريعًا.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.2s">
-          <div class="client-card">
-            <div class="client-avatar">ر</div>
-            <h6>د. ريم طارق</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>خدمة محترمة ومناسبة لمعامل التحاليل.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.24s">
-          <div class="client-card">
-            <div class="client-avatar">ش</div>
-            <h6>أ. شريف عادل</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>التزام واضح في المواعيد.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.28s">
-          <div class="client-card">
-            <div class="client-avatar">م</div>
-            <h6>د. منال حسين</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>المتابعة الفنية بعد الشراء كانت مفيدة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.0s">
-          <div class="client-card">
-            <div class="client-avatar">إ</div>
-            <h6>أ. إبراهيم فوزي</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>جودة في المنتج وسرعة في التوريد.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.04s">
-          <div class="client-card">
-            <div class="client-avatar">م</div>
-            <h6>د. ماجد سامي</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>تعاملنا معهم أكثر من مرة وكانت التجربة جيدة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.08s">
-          <div class="client-card">
-            <div class="client-avatar">د</div>
-            <h6>أ. دينا محمود</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>فريق المبيعات متعاون جدًا.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.12s">
-          <div class="client-card">
-            <div class="client-avatar">أ</div>
-            <h6>د. أشرف فؤاد</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>الأسعار مناسبة والخدمة ممتازة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.16s">
-          <div class="client-card">
-            <div class="client-avatar">م</div>
-            <h6>أ. مها جمال</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>سعداء بالتعامل مع شركة الحكمة الطبية.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.2s">
-          <div class="client-card">
-            <div class="client-avatar">ل</div>
-            <h6>د. لمياء عادل</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>توفير سريع للمستلزمات المهمة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.24s">
-          <div class="client-card">
-            <div class="client-avatar">ك</div>
-            <h6>أ. كريم عادل</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>خدمة موثوقة ورد سريع.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.28s">
-          <div class="client-card">
-            <div class="client-avatar">م</div>
-            <h6>د. محمد عبدالقادر</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>الدعم الفني كان على مستوى جيد.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.0s">
-          <div class="client-card">
-            <div class="client-avatar">س</div>
-            <h6>أ. سلوى حمدي</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>تجربة شراء مريحة ومنظمة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.04s">
-          <div class="client-card">
-            <div class="client-avatar">أ</div>
-            <h6>د. أحمد ناصر</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>شركة محترفة وتستحق الثقة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.08s">
-          <div class="client-card">
-            <div class="client-avatar">ع</div>
-            <h6>أ. عبد الرحمن سامي</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>التعامل راقٍ والأسعار واضحة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.12s">
-          <div class="client-card">
-            <div class="client-avatar">ن</div>
-            <h6>د. ندى طارق</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>أنصح بالتعامل مع الحكمة الطبية.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.16s">
-          <div class="client-card">
-            <div class="client-avatar">م</div>
-            <h6>أ. محمود عادل</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>خدمة ما بعد البيع كانت ممتازة.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.2s">
-          <div class="client-card">
-            <div class="client-avatar">خ</div>
-            <h6>د. خالد صلاح</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>تجربة ممتازة في تجهيز المعمل.</p>
-          </div>
-        </div>
-
-
-        <div class="col-lg-3 col-md-4 col-sm-6 reveal client-item" style="--delay:0.24s">
-          <div class="client-card">
-            <div class="client-avatar">ن</div>
-            <h6>أ. نورهان حسن</h6>
-            <div class="stars small-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>جودة جيدة وتواصل سريع.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  
-  <footer class="footer-custom">
-    <div class="container text-center">
-      <h5>شركة الحكمة للتجهيزات الطبية</h5>
-      <p>بيع وصيانة الأجهزة الطبية والمعملية والمستلزمات الطبية</p>
-
-      <div class="footer-links mb-3">
-        <a href="index.html">الرئيسية</a>
-        <a href="عروض الحكمة.html">عروض الحكمة</a>
-        <a href="all-products.html">المنتجات</a>
-        <a href="صيانة وقطع غيار.html">الصيانة</a>
-        <a href="اراء.html">آراء العملاء</a>
-        <a href="contact.html">تواصل معنا</a>
-      </div>
-
-      <div class="social-icons mb-3">
-        <a href="https://www.facebook.com/profile.php?id=100065119627662" target="_blank"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://wa.me/201003432587" target="_blank"><i class="fab fa-whatsapp"></i></a>
-        <a href="mailto:elhekm.luxor@gmail.com"><i class="fas fa-envelope"></i></a>
-        <a href="tel:01021141996"><i class="fas fa-phone"></i></a>
-      </div>
-
-      <hr>
-      <div class="d-flex justify-content-between align-items-center flex-wrap">
-        <p class="copy mb-0">جميع الحقوق محفوظة &copy; 2026 شركة الحكمة للمستلزمات الطبية</p>
-        <p class="copy mb-0"><i class="fas fa-phone ms-1"></i> 01021141996</p>
-      </div>
-    </div>
-  </footer>
-
-
-  <a href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A2%D8%B1%D8%A7%D8%A1%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9" target="_blank" class="whatsapp-float">
-    <i class="fab fa-whatsapp"></i>
-  </a>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-  <script>
-    function performSearch() {
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      const items = document.querySelectorAll(".company-item, .client-item");
-
-      items.forEach(item => {
-        const text = item.innerText.toLowerCase();
-        item.style.display = !query || text.includes(query) ? "" : "none";
-      });
-    }
-
-    function toggleDarkMode() {
-      document.body.classList.toggle("dark-mode");
-      const icon = document.getElementById("darkModeIcon");
-
-      if (document.body.classList.contains("dark-mode")) {
-        icon.className = "fas fa-sun";
-      } else {
-        icon.className = "fas fa-moon";
+    </footer>
+
+    <a
+      href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A2%D8%B1%D8%A7%D8%A1%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9"
+      target="_blank"
+      class="whatsapp-float"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      function performSearch() {
+        const query = document
+          .getElementById("searchInput")
+          .value.trim()
+          .toLowerCase();
+        const items = document.querySelectorAll(".company-item, .client-item");
+
+        items.forEach((item) => {
+          const text = item.innerText.toLowerCase();
+          item.style.display = !query || text.includes(query) ? "" : "none";
+        });
       }
-    }
 
-    const revealElements = document.querySelectorAll(".reveal");
+      function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+        const icon = document.getElementById("darkModeIcon");
 
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("active");
+        if (document.body.classList.contains("dark-mode")) {
+          icon.className = "fas fa-sun";
+        } else {
+          icon.className = "fas fa-moon";
         }
-      });
-    }, {
-      threshold: 0.15
-    });
+      }
 
-    revealElements.forEach(el => revealObserver.observe(el));
-  </script>
+      const revealElements = document.querySelectorAll(".reveal");
 
-</body>
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+            }
+          });
+        },
+        {
+          threshold: 0.15,
+        },
+      );
+
+      revealElements.forEach((el) => revealObserver.observe(el));
+    </script>
+  </body>
 </html>
