@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>عروض الحكمة - الحكمة الطبية</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      font-family:'Cairo', sans-serif;
+      padding-top:120px;
+      overflow-x:hidden;
+      color:#222;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(79,195,247,.24), transparent 28%),
+        radial-gradient(circle at 90% 12%, rgba(6,37,39,.15), transparent 30%),
+        radial-gradient(circle at 72% 86%, rgba(37,211,102,.10), transparent 28%),
+        linear-gradient(135deg,#f8fbfc 0%,#edf7f8 45%,#fff 100%);
+      transition:.3s;
+    }
+
+    a { text-decoration:none; }
+
+    body::before {
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        url("https://cdn-icons-png.flaticon.com/512/2966/2966486.png"),
+        url("https://cdn-icons-png.flaticon.com/512/4320/4320337.png"),
+        url("https://cdn-icons-png.flaticon.com/512/3022/3022567.png"),
+        url("https://cdn-icons-png.flaticon.com/512/4149/4149672.png");
+      background-size:95px,85px,90px,75px;
+      background-position:6% 24%,93% 42%,13% 83%,82% 78%;
+      background-repeat:no-repeat;
+      opacity:.05;
+      pointer-events:none;
+      z-index:-2;
+      animation:medicalFloat 10s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-3;
+      background:
+        linear-gradient(90deg, rgba(6,37,39,.04) 1px, transparent 1px),
+        linear-gradient(rgba(6,37,39,.04) 1px, transparent 1px);
+      background-size:48px 48px;
+      mask-image:radial-gradient(circle at center,#000 0%,transparent 75%);
+    }
+
+    @keyframes medicalFloat {
+      from { transform:translateY(0) scale(1); }
+      to { transform:translateY(-25px) scale(1.02); }
+    }
+
+    .top-navbar {
+      background:#062527;
+      color:#fff;
+      padding:8px 0;
+      font-size:.85rem;
+      position:fixed;
+      top:0;
+      right:0;
+      left:0;
+      z-index:1050;
+      border-bottom:2px solid #fff;
+    }
+
+    .top-navbar a {
+      color:rgba(255,255,255,.9);
+      margin:0 8px;
+      font-weight:600;
+      font-size:.82rem;
+      white-space:nowrap;
+      transition:.3s;
+    }
+
+    .top-navbar a:hover { color:#4fc3f7; }
+    .top-navbar .phone { font-weight:800; color:#fff; margin-right:15px; }
+
+    .main-navbar {
+      background:rgba(255,255,255,.94);
+      backdrop-filter:blur(14px);
+      box-shadow:0 8px 30px rgba(6,37,39,.12);
+      padding:12px 0;
+      position:fixed;
+      top:38px;
+      right:0;
+      left:0;
+      z-index:1040;
+    }
+
+    .navbar-brand {
+      font-weight:800;
+      color:#062527!important;
+      font-size:1.45rem;
+      display:flex;
+      align-items:center;
+    }
+
+    .navbar-brand img {
+      max-height:50px;
+      margin-left:10px;
+      border-radius:10px;
+    }
+
+    .dropdown-toggle {
+      background:linear-gradient(135deg,#062527,#0a5c61);
+      color:#fff;
+      border:none;
+      padding:9px 20px;
+      border-radius:50px;
+      font-weight:800;
+      box-shadow:0 8px 20px rgba(6,37,39,.25);
+      transition:.3s;
+    }
+
+    .dropdown-toggle:hover {
+      transform:translateY(-2px);
+      box-shadow:0 12px 26px rgba(6,37,39,.30);
+    }
+
+    .dropdown-menu {
+      padding:10px 0;
+      border:none;
+      box-shadow:0 15px 45px rgba(0,0,0,.16);
+      border-radius:18px;
+      min-width:300px;
+      max-height:520px;
+      overflow-y:auto;
+    }
+
+    .dropdown-item {
+      padding:10px 25px;
+      font-weight:600;
+      border-right:3px solid transparent;
+      transition:.25s;
+    }
+
+    .dropdown-item:hover {
+      background:#e8f4f5;
+      color:#062527;
+      border-right-color:#062527;
+    }
+
+    .dropdown-item i,
+    .dropdown-header i {
+      margin-left:10px;
+      color:#062527;
+      width:22px;
+      text-align:center;
+    }
+
+    .dropdown-header {
+      font-weight:800;
+      color:#062527;
+      background:#f0f7f7;
+      padding:10px 25px;
+      border-right:3px solid #062527;
+    }
+
+    .search-box {
+      display:flex;
+      align-items:center;
+      flex:1;
+      max-width:430px;
+      margin:0 15px;
+    }
+
+    .search-box input {
+      border-radius:50px 0 0 50px;
+      padding:9px 18px;
+      border:2px solid #dce8e9;
+      border-left:none;
+      background:#f8fafa;
+      width:100%;
+      outline:none;
+      transition:.3s;
+    }
+
+    .search-box input:focus {
+      border-color:#062527;
+      background:#fff;
+    }
+
+    .search-btn {
+      border-radius:0 50px 50px 0;
+      background:#062527;
+      color:#fff;
+      border:2px solid #062527;
+      padding:9px 20px;
+      font-weight:800;
+      white-space:nowrap;
+      transition:.3s;
+    }
+
+    .search-btn:hover {
+      background:#0a5c61;
+      border-color:#0a5c61;
+    }
+
+    .customer-service {
+      font-weight:800;
+      color:#062527;
+      white-space:nowrap;
+      margin-right:12px;
+      transition:.3s;
+    }
+
+    .customer-service:hover {
+      color:#25d366;
+      transform:translateY(-2px);
+    }
+
+    .cart-icon {
+      font-size:1.5rem;
+      color:#062527;
+      position:relative;
+      margin-right:15px;
+    }
+
+    .badge-cart {
+      position:absolute;
+      top:-10px;
+      right:-10px;
+      background:#062527;
+      color:#fff;
+      border-radius:50%;
+      padding:2px 8px;
+      font-size:.7rem;
+    }
+
+    .icon-btn {
+      background:#eef7f8;
+      border:none;
+      color:#062527;
+      width:38px;
+      height:38px;
+      border-radius:50%;
+      margin-right:7px;
+      transition:.3s;
+    }
+
+    .icon-btn:hover {
+      background:#062527;
+      color:#fff;
+      transform:scale(1.1);
+    }
+
+    .hero-offers {
+      position:relative;
+      overflow:hidden;
+      background:
+        linear-gradient(135deg,rgba(6,37,39,.96),rgba(10,72,76,.93));
+      color:#fff;
+      padding:95px 0 75px;
+      text-align:center;
+      margin-top:70px;
+    }
+
+    .hero-offers::before {
+      content:"";
+      position:absolute;
+      width:360px;
+      height:360px;
+      background:rgba(79,195,247,.18);
+      border-radius:50%;
+      top:-125px;
+      left:-95px;
+      filter:blur(5px);
+      animation:glowMove 5s ease-in-out infinite alternate;
+    }
+
+    .hero-offers::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:linear-gradient(45deg,rgba(255,255,255,.055) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.055) 50%,rgba(255,255,255,.055) 75%,transparent 75%,transparent);
+      background-size:34px 34px;
+      opacity:.22;
+    }
+
+    @keyframes glowMove {
+      from { transform:scale(1); opacity:.5; }
+      to { transform:scale(1.25); opacity:1; }
+    }
+
+    .hero-offers .container { position:relative; z-index:2; }
+
+    .glow-title {
+      display:inline-block;
+      font-size:3.2rem;
+      font-weight:800;
+      padding:14px 32px;
+      border:2px solid rgba(79,195,247,.65);
+      border-radius:30px;
+      box-shadow:
+        0 0 18px rgba(79,195,247,.35),
+        inset 0 0 20px rgba(79,195,247,.15),
+        0 18px 40px rgba(0,0,0,.25);
+      animation:titleGlow 2.4s ease-in-out infinite alternate;
+      text-shadow:0 0 12px rgba(79,195,247,.75);
+    }
+
+    @keyframes titleGlow {
+      from {
+        box-shadow:0 0 14px rgba(79,195,247,.28), inset 0 0 12px rgba(79,195,247,.10), 0 14px 34px rgba(0,0,0,.22);
+        transform:translateY(0);
+      }
+      to {
+        box-shadow:0 0 32px rgba(79,195,247,.65), inset 0 0 28px rgba(79,195,247,.20), 0 24px 55px rgba(0,0,0,.32);
+        transform:translateY(-4px);
+      }
+    }
+
+    .hero-offers p {
+      font-size:1.18rem;
+      opacity:.95;
+      margin-top:18px;
+    }
+
+    .floating-dots {
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      z-index:1;
+    }
+
+    .dot {
+      position:absolute;
+      width:22px;
+      height:22px;
+      border-radius:50%;
+      background:rgba(79,195,247,.55);
+      box-shadow:0 0 22px rgba(79,195,247,.65);
+      animation:fadeDot 3.5s ease-in-out infinite;
+    }
+
+    .dot:nth-child(1) { top:22%; right:12%; animation-delay:0s; }
+    .dot:nth-child(2) { top:64%; right:24%; animation-delay:.7s; }
+    .dot:nth-child(3) { top:28%; left:18%; animation-delay:1.1s; }
+    .dot:nth-child(4) { top:72%; left:10%; animation-delay:1.7s; }
+    .dot:nth-child(5) { top:46%; left:44%; animation-delay:2.2s; }
+
+    @keyframes fadeDot {
+      0%,100% { opacity:.15; transform:scale(.75) translateY(0); }
+      50% { opacity:1; transform:scale(1.4) translateY(-18px); }
+    }
+
+    .offers-section {
+      padding:70px 0 35px;
+    }
+
+    .section-title {
+      text-align:center;
+      margin-bottom:38px;
+    }
+
+    .section-title h2 {
+      color:#062527;
+      font-weight:800;
+    }
+
+    .section-title p {
+      color:#666;
+      font-weight:600;
+    }
+
+    .offer-card {
+      display:block;
+      height:100%;
+      position:relative;
+      overflow:hidden;
+      border-radius:28px;
+      background:rgba(255,255,255,.96);
+      border:1px solid rgba(6,37,39,.08);
+      box-shadow:0 16px 42px rgba(6,37,39,.12);
+      color:#222;
+      transition:all .45s cubic-bezier(.4,0,.2,1);
+      backdrop-filter:blur(10px);
+    }
+
+    .offer-card::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg,rgba(79,195,247,.22),transparent 46%);
+      opacity:0;
+      transition:.35s;
+      pointer-events:none;
+      z-index:1;
+    }
+
+    .offer-card:hover::before { opacity:1; }
+
+    .offer-card:hover {
+      transform:translateY(-12px) scale(1.015);
+      border-color:rgba(79,195,247,.60);
+      box-shadow:0 28px 70px rgba(6,37,39,.22),0 0 32px rgba(79,195,247,.20);
+      color:#222;
+    }
+
+    .offer-badge {
+      position:absolute;
+      top:18px;
+      left:18px;
+      z-index:5;
+      background:#062527;
+      color:#fff;
+      padding:8px 14px;
+      border-radius:50px;
+      font-size:.78rem;
+      font-weight:800;
+      box-shadow:0 8px 18px rgba(6,37,39,.22);
+    }
+
+    .circle {
+      position:absolute;
+      border-radius:50%;
+      z-index:0;
+      opacity:.35;
+      animation:circlePulse 3.8s ease-in-out infinite alternate;
+    }
+
+    .circle-one {
+      width:150px;
+      height:150px;
+      background:#4fc3f7;
+      top:-55px;
+      right:-45px;
+    }
+
+    .circle-two {
+      width:95px;
+      height:95px;
+      background:#062527;
+      bottom:95px;
+      left:-35px;
+      animation-delay:.9s;
+    }
+
+    @keyframes circlePulse {
+      from { transform:scale(.9); opacity:.20; }
+      to { transform:scale(1.18); opacity:.45; }
+    }
+
+    .offer-image {
+      height:220px;
+      background:linear-gradient(135deg,#f8feff,#e8f4f5);
+      overflow:hidden;
+      position:relative;
+      z-index:2;
+    }
+
+    .offer-image img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transition:.55s ease;
+    }
+
+    .offer-card:hover .offer-image img {
+      transform:scale(1.08) rotate(1deg);
+    }
+
+    .offer-icon {
+      position:absolute;
+      bottom:-34px;
+      right:26px;
+      width:68px;
+      height:68px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#062527,#0a5c61);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.6rem;
+      box-shadow:0 12px 28px rgba(6,37,39,.30);
+      transition:.35s;
+    }
+
+    .offer-card:hover .offer-icon {
+      transform:rotate(8deg) scale(1.08);
+      box-shadow:0 0 30px rgba(79,195,247,.55);
+    }
+
+    .offer-content {
+      padding:48px 24px 28px;
+      position:relative;
+      z-index:2;
+    }
+
+    .offer-content h3 {
+      color:#062527;
+      font-weight:800;
+      font-size:1.22rem;
+      margin-bottom:5px;
+    }
+
+    .offer-content span {
+      display:block;
+      color:#0a5c61;
+      font-weight:800;
+      font-size:.86rem;
+      margin-bottom:12px;
+    }
+
+    .offer-content p {
+      color:#555;
+      line-height:1.9;
+      font-size:.93rem;
+      min-height:86px;
+    }
+
+    .open-link {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:#e8f4f5;
+      color:#062527;
+      padding:10px 18px;
+      border-radius:50px;
+      font-weight:800;
+      transition:.3s;
+    }
+
+    .offer-card:hover .open-link {
+      background:#062527;
+      color:#fff;
+    }
+
+    .carousel-section {
+      padding:45px 0 70px;
+    }
+
+    .carousel-box {
+      border-radius:34px;
+      overflow:hidden;
+      background:rgba(255,255,255,.92);
+      border:1px solid rgba(6,37,39,.08);
+      box-shadow:0 20px 55px rgba(6,37,39,.16);
+      backdrop-filter:blur(12px);
+    }
+
+    .offer-slide {
+      padding:45px;
+      min-height:360px;
+      background:
+        radial-gradient(circle at 12% 22%, rgba(79,195,247,.18), transparent 28%),
+        linear-gradient(135deg,#fff,#eaf7f8);
+    }
+
+    .slide-label {
+      display:inline-block;
+      background:#062527;
+      color:#fff;
+      padding:8px 16px;
+      border-radius:50px;
+      font-weight:800;
+      margin-bottom:15px;
+    }
+
+    .slide-text h2 {
+      color:#062527;
+      font-weight:800;
+      font-size:2rem;
+      margin-bottom:14px;
+    }
+
+    .slide-text p {
+      color:#555;
+      line-height:2;
+      font-weight:600;
+    }
+
+    .slide-btn {
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      background:#25d366;
+      color:#fff;
+      padding:12px 24px;
+      border-radius:50px;
+      font-weight:800;
+      box-shadow:0 10px 24px rgba(37,211,102,.25);
+      transition:.3s;
+    }
+
+    .slide-btn:hover {
+      background:#1da851;
+      color:#fff;
+      transform:translateY(-3px);
+    }
+
+    .slide-img {
+      width:100%;
+      max-height:300px;
+      object-fit:cover;
+      border-radius:26px;
+      box-shadow:0 18px 42px rgba(6,37,39,.18);
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+      width:48px;
+      height:48px;
+      top:50%;
+      transform:translateY(-50%);
+      background:#062527;
+      border-radius:50%;
+      opacity:1;
+      margin:0 18px;
+    }
+
+    .footer-custom {
+      background:#062527;
+      color:#fff;
+      padding:45px 0 20px;
+      margin-top:20px;
+    }
+
+    .footer-links a {
+      color:rgba(255,255,255,.75);
+      margin:0 10px;
+      font-size:.9rem;
+      transition:.3s;
+    }
+
+    .footer-links a:hover { color:#4fc3f7; }
+
+    .social-icons a {
+      display:inline-flex;
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      align-items:center;
+      justify-content:center;
+      background:rgba(255,255,255,.1);
+      color:#fff;
+      margin:0 5px;
+      transition:.3s;
+    }
+
+    .social-icons a:hover {
+      background:#4fc3f7;
+      color:#062527;
+      transform:translateY(-4px);
+    }
+
+    .copy {
+      color:rgba(255,255,255,.55);
+      font-size:.85rem;
+    }
+
+    .whatsapp-float {
+      position:fixed;
+      bottom:25px;
+      left:25px;
+      background:#25d366;
+      color:#fff;
+      width:62px;
+      height:62px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:2.4rem;
+      box-shadow:0 5px 25px rgba(37,211,102,.5);
+      z-index:999;
+      transition:.3s;
+    }
+
+    .whatsapp-float:hover {
+      transform:scale(1.1);
+      color:#fff;
+    }
+
+    .reveal {
+      opacity:0;
+      transform:translateY(35px);
+      transition:.75s ease;
+      transition-delay:var(--delay);
+    }
+
+    .reveal.active {
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    body.dark-mode {
+      background:#101415;
+      color:#e0e0e0;
+    }
+
+    body.dark-mode .top-navbar {
+      background:#0a1a1c;
+      border-bottom-color:#333;
+    }
+
+    body.dark-mode .main-navbar,
+    body.dark-mode .offer-card,
+    body.dark-mode .carousel-box {
+      background:rgba(30,30,30,.94);
+      color:#e0e0e0;
+    }
+
+    body.dark-mode .navbar-brand,
+    body.dark-mode .customer-service,
+    body.dark-mode .cart-icon,
+    body.dark-mode .section-title h2,
+    body.dark-mode .offer-content h3,
+    body.dark-mode .slide-text h2 {
+      color:#4fc3f7!important;
+    }
+
+    body.dark-mode .section-title p,
+    body.dark-mode .offer-content p,
+    body.dark-mode .slide-text p {
+      color:#bbb;
+    }
+
+    body.dark-mode .offer-image,
+    body.dark-mode .offer-slide {
+      background:linear-gradient(135deg,#182426,#101415);
+    }
+
+    body.dark-mode .dropdown-menu { background:#252525; }
+    body.dark-mode .dropdown-item { color:#eee; }
+    body.dark-mode .dropdown-item:hover { background:#333; color:#4fc3f7; }
+    body.dark-mode .search-box input { background:#2d2d2d; border-color:#444; color:#e0e0e0; }
+    body.dark-mode .icon-btn { color:#4fc3f7; background:#2d2d2d; }
+
+    @media (max-width:992px) {
+      body { padding-top:95px; }
+      .top-navbar { display:none; }
+      .main-navbar { top:0; }
+      .search-box { max-width:100%; margin:15px 0; }
+      .hero-offers { margin-top:55px; padding:65px 0 50px; }
+      .glow-title { font-size:2.1rem; }
+      .offer-slide { padding:30px; }
+    }
+
+    @media (max-width:768px) {
+      .navbar-brand { font-size:1.05rem; }
+      .navbar-brand img { max-height:34px; }
+      .dropdown-toggle { font-size:.75rem; padding:7px 12px; }
+      .glow-title { font-size:1.55rem; padding:12px 18px; border-radius:22px; }
+      .hero-offers p { font-size:1rem; }
+      .offer-image { height:180px; }
+      .offer-content p { min-height:auto; }
+      .carousel-control-prev,
+      .carousel-control-next { display:none; }
+      .slide-text h2 { font-size:1.5rem; }
+      .whatsapp-float { width:54px; height:54px; font-size:2rem; bottom:18px; left:18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="top-navbar">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap">
+      <div class="d-flex flex-wrap">
+        <a href="index.html"><i class="fas fa-hospital ms-1"></i> الصفحة الرئيسية</a>
+        <a href="عروض الحكمة.html"><i class="fas fa-fire ms-1"></i> عروض الحكمة</a>
+        <a href="قسم المستعمل.html"><i class="fas fa-undo-alt ms-1"></i> قسم المستعمل</a>
+        <a href="صيانة وقطع غيار.html"><i class="fas fa-wrench ms-1"></i> طلب صيانة</a>
+        <a href="contact.html"><i class="fas fa-phone ms-1"></i> تواصل معنا</a>
+        <a href="اراء.html"><i class="fas fa-star ms-1"></i> آراء العملاء</a>
+      </div>
+      
+    </div>
+  </nav>
+
+  <nav class="main-navbar navbar navbar-expand-lg">
+    <div class="container">
+      <div class="d-flex align-items-center" style="gap:10px;">
+        <a class="navbar-brand" href="index.html">
+          <img src="لوجو الحكمة.jpeg" alt="شعار الحكمة" onerror="this.style.display='none'" />
+          شركة الحكمة للتجهيزات الطبية
+        </a>
+
+        <div class="dropdown">
+          <button class="dropdown-toggle" type="button" id="categoriesDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-bars"></i> جميع التصنيفات
+          </button>
+
+          <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+            <li><a class="dropdown-item" href="all-products.html"><i class="fas fa-th-list"></i> عرض جميع المنتجات</a></li>
+            <li><a class="dropdown-item" href="الاكثر مبيعا.html"><i class="fas fa-crown"></i> الأكثر مبيعاً</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="عروض الحكمة.html" ></li><i class="fas fa-tags"></i> عروض أجهزة الحكمة</a></li>
+            <li><a class="dropdown-item" href="عروض اجهزة عد الدم.html"><i class="fas fa-microscope"></i> عروض اجهزة عد الدم</a></li>
+            <li><a class="dropdown-item" href="عروض اجهزة كيمياء.html"><i class="fas fa-vial"></i> عروض اجهزة الكيمياء</a></li>
+            <li><a class="dropdown-item" href="عروض اجهزة المعمل الاساسية.html"><i class="fas fa-flask"></i> عروض اجهزة المعمل الاساسية</a></li>
+            <li><a class="dropdown-item" href="قسم المستعمل.html"><i class="fas fa-undo-alt"></i> عروض اجهزة معامل مستعملة بالضمان</a></li>
+            <li><a class="dropdown-item" href="صيانة وقطع غيار.html"><i class="fas fa-tools"></i> عروض الصيانة وقطع الغيار</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li class="dropdown-header"><i class="fas fa-layer-group"></i> أقسام الأجهزة</li>
+            <li><a class="dropdown-item" href="املاح.html"><i class="fas fa-bolt"></i> اجهزة أملاح</a></li>
+            <li><a class="dropdown-item" href="اليزا.html"><i class="fas fa-table"></i> اجهزة إليزا</a></li>
+            <li><a class="dropdown-item" href="التنفس.html"><i class="fas fa-lungs"></i> اجهزة التنفس</a></li>
+            <li><a class="dropdown-item" href="poc.html"><i class="fas fa-bolt"></i> اجهزة POC</a></li>
+            <li><a class="dropdown-item" href="سونار.html"><i class="fas fa-wave-square"></i> اجهزة السونار</a></li>
+            <li><a class="dropdown-item" href="سنترفيوج.html"><i class="fas fa-sync-alt"></i> سنترفيوج</a></li>
+            <li><a class="dropdown-item" href="cbc-devices.html"><i class="fas fa-x-ray"></i> اجهزة أشعة</a></li>
+            <li><a class="dropdown-item" href="ميكروسكوب.html"><i class="fas fa-microscope"></i> اجهزة ميكروسكوب</a></li>
+            <li><a class="dropdown-item" href="هرمونات.html"><i class="fas fa-dna"></i> اجهزة هرمونات</a></li>
+            <li><a class="dropdown-item" href="coagulation-devices.html"><i class="fas fa-clock"></i> اجهزة تحليل سيولة</a></li>
+            <li><a class="dropdown-item" href="تقطير المياه.html"><i class="fas fa-water"></i> اجهزة تقطير المياه</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li class="dropdown-header"><i class="fas fa-boxes-stacked"></i> المستهلكات والمحاليل</li>
+            <li><a class="dropdown-item" href="محاليل كيمياء.html"><i class="fas fa-flask"></i> محاليل كيمياء</a></li>
+            <li><a class="dropdown-item" href="مستلزمات معملية.html"><i class="fas fa-syringe"></i> مستلزمات معملية</a></li>
+            <li><a class="dropdown-item" href="اختبارات سريعة.html"><i class="fas fa-bolt"></i> اختبارات سريعة</a></li>
+            <li><a class="dropdown-item" href="semen-analysis.html"><i class="fas fa-flask"></i> تحليل السائل المنوي</a></li>
+            <li><a class="dropdown-item" href="protein-analysis.html"><i class="fas fa-dna"></i> تحليل بروتينات</a></li>
+            <li><a class="dropdown-item" href="محاليل فاين كير.html"><i class="fas fa-heartbeat"></i> محاليل فاين كير</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li><a class="dropdown-item" href="اراء.html"><i class="fas fa-star"></i> آراء العملاء</a></li>
+            <li><a class="dropdown-item" href="contact.html"><i class="fas fa-phone"></i> تواصل معنا</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <div class="search-box">
+          <input type="text" placeholder="ابحث عن عرض" id="searchInput" oninput="performSearch()">
+          <button class="search-btn" onclick="performSearch()">
+            <i class="fas fa-search"></i> بحث
+          </button>
+        </div>
+
+        <a class="customer-service" href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9" target="_blank">
+          <i class="fas fa-headset"></i> خدمة العملاء
+        </a>
+
+
+        <div class="theme-icons">
+          <button class="icon-btn" onclick="toggleLanguage()" title="تغيير اللغة">
+            <i class="fas fa-globe"></i>
+          </button>
+          <button class="icon-btn" onclick="toggleDarkMode()" title="الوضع الداكن/الفاتح">
+            <i class="fas fa-moon" id="darkModeIcon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-offers">
+    <div class="floating-dots">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+
+    <div class="container">
+      <h1 class="glow-title"><i class="fas fa-fire ms-2"></i> عروض شركة الحكمة الطبية</h1>
+      <p>كل عروض الأجهزة الطبية والمعملية والصيانة والأجهزة المستعملة في مكان واحد</p>
+    </div>
+  </section>
+
+  <section class="offers-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>أقسام العروض</h2>
+        <p>اختاري القسم المناسب، وكل كارت مربوط بصفحته مباشرة</p>
+      </div>
+
+      <div class="row g-4" id="offersGrid">
+        
+        <div class="col-lg-4 col-md-6 reveal offer-item" style="--delay:0.0s">
+          <a href="عروض اجهزة عد الدم.html" class="offer-card">
+            <span class="offer-badge">خصومات مميزة</span>
+            <div class="circle circle-one"></div>
+            <div class="circle circle-two"></div>
+            <div class="offer-image">
+              <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22560%22%20viewBox%3D%220%200%20900%20560%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eafcff%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23e8f6f7%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffffff%22/%3E%0A%20%20%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%20%20%3Cfilter%20id%3D%22shadow%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%2218%22%20stdDeviation%3D%2216%22%20flood-color%3D%22%23062527%22%20flood-opacity%3D%22.22%22/%3E%0A%20%20%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%20%20%3C/defs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22560%22%20rx%3D%2242%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22115%22%20cy%3D%2292%22%20r%3D%2278%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.18%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22790%22%20cy%3D%22120%22%20r%3D%22110%22%20fill%3D%22%23062527%22%20opacity%3D%22.07%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22770%22%20cy%3D%22480%22%20r%3D%22125%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.13%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M70%20420%20C170%20320%20270%20500%20365%20410%20S560%20350%20655%20435%20S770%20500%20845%20430%22%20stroke%3D%22%23062527%22%20stroke-width%3D%228%22%20fill%3D%22none%22%20opacity%3D%22.10%22/%3E%0A%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22260%22%20cy%3D%22250%22%20r%3D%2275%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23shadow%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22390%22%20y%3D%22145%22%20width%3D%22190%22%20height%3D%22260%22%20rx%3D%2230%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23shadow%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22418%22%20y%3D%22185%22%20width%3D%22134%22%20height%3D%2286%22%20rx%3D%2214%22%20fill%3D%22%23dff6f8%22/%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22455%22%20cy%3D%22322%22%20r%3D%2216%22%20fill%3D%22%234fc3f7%22/%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22515%22%20cy%3D%22322%22%20r%3D%2216%22%20fill%3D%22%230a5c61%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M230%20250%20h60%20M260%20220%20v60%22%20stroke%3D%22%23062527%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%3Ctext%20x%3D%22450%22%20y%3D%22520%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%23062527%22%3E%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AF%D9%85%3C/text%3E%0A%20%20%20%20%3C/svg%3E" alt="عروض أجهزة عد الدم" loading="lazy">
+              <div class="offer-icon"><i class="fas fa-microscope"></i></div>
+            </div>
+            <div class="offer-content">
+              <h3>عروض أجهزة عد الدم</h3>
+              <span>CBC Devices Offers</span>
+              <p>أفضل عروض أجهزة تحليل صورة الدم CBC من ماركات Hemax وErba وSysmex وMedonic.</p>
+              <div class="open-link">
+                تصفح العرض <i class="fas fa-arrow-left"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-lg-4 col-md-6 reveal offer-item" style="--delay:0.08s">
+          <a href="عروض اجهزة كيمياء.html" class="offer-card">
+            <span class="offer-badge">أجهزة معملية</span>
+            <div class="circle circle-one"></div>
+            <div class="circle circle-two"></div>
+            <div class="offer-image">
+              <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22560%22%20viewBox%3D%220%200%20900%20560%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eafcff%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23e8f6f7%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffffff%22/%3E%0A%20%20%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%20%20%3Cfilter%20id%3D%22shadow%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%2218%22%20stdDeviation%3D%2216%22%20flood-color%3D%22%23062527%22%20flood-opacity%3D%22.22%22/%3E%0A%20%20%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%20%20%3C/defs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22560%22%20rx%3D%2242%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22115%22%20cy%3D%2292%22%20r%3D%2278%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.18%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22790%22%20cy%3D%22120%22%20r%3D%22110%22%20fill%3D%22%23062527%22%20opacity%3D%22.07%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22770%22%20cy%3D%22480%22%20r%3D%22125%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.13%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M70%20420%20C170%20320%20270%20500%20365%20410%20S560%20350%20655%20435%20S770%20500%20845%20430%22%20stroke%3D%22%23062527%22%20stroke-width%3D%228%22%20fill%3D%22none%22%20opacity%3D%22.10%22/%3E%0A%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M360%20140%20h180%20v55%20l-55%2095%20v110%20a70%2070%200%200%201-140%200%20V290%20l-55-95%20v-55z%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23shadow%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M348%20320%20h204%20v80%20a52%2052%200%200%201-52%2052H400a52%2052%200%200%201-52-52z%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.38%22/%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22415%22%20cy%3D%22360%22%20r%3D%2218%22%20fill%3D%22%230a5c61%22%20opacity%3D%22.5%22/%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22485%22%20cy%3D%22395%22%20r%3D%2213%22%20fill%3D%22%23062527%22%20opacity%3D%22.45%22/%3E%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%3Ctext%20x%3D%22450%22%20y%3D%22520%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%23062527%22%3E%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1%3C/text%3E%0A%20%20%20%20%3C/svg%3E" alt="عروض أجهزة الكيمياء" loading="lazy">
+              <div class="offer-icon"><i class="fas fa-vial"></i></div>
+            </div>
+            <div class="offer-content">
+              <h3>عروض أجهزة الكيمياء</h3>
+              <span>Chemistry Devices Offers</span>
+              <p>عروض خاصة على أجهزة الكيمياء نصف أوتوماتيك وفولي أوتوماتيك لمعامل التحاليل.</p>
+              <div class="open-link">
+                تصفح العرض <i class="fas fa-arrow-left"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-lg-4 col-md-6 reveal offer-item" style="--delay:0.16s">
+          <a href="صيانة وقطع غيار.html" class="offer-card">
+            <span class="offer-badge">دعم فني</span>
+            <div class="circle circle-one"></div>
+            <div class="circle circle-two"></div>
+            <div class="offer-image">
+              <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22560%22%20viewBox%3D%220%200%20900%20560%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eafcff%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23e8f6f7%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffffff%22/%3E%0A%20%20%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%20%20%3Cfilter%20id%3D%22shadow%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%2218%22%20stdDeviation%3D%2216%22%20flood-color%3D%22%23062527%22%20flood-opacity%3D%22.22%22/%3E%0A%20%20%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%20%20%3C/defs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22560%22%20rx%3D%2242%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22115%22%20cy%3D%2292%22%20r%3D%2278%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.18%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22790%22%20cy%3D%22120%22%20r%3D%22110%22%20fill%3D%22%23062527%22%20opacity%3D%22.07%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22770%22%20cy%3D%22480%22%20r%3D%22125%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.13%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M70%20420%20C170%20320%20270%20500%20365%20410%20S560%20350%20655%20435%20S770%20500%20845%20430%22%20stroke%3D%22%23062527%22%20stroke-width%3D%228%22%20fill%3D%22none%22%20opacity%3D%22.10%22/%3E%0A%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22450%22%20cy%3D%22290%22%20r%3D%22130%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23shadow%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M390%20230%20l60%2060%20l-90%2090%20a34%2034%200%200%201-48-48z%22%20fill%3D%22%230a5c61%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M500%20190%20l45%2045%20l-150%20150%20l-45-45z%22%20fill%3D%22%234fc3f7%22/%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22450%22%20cy%3D%22290%22%20r%3D%2255%22%20fill%3D%22%23e8f4f5%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M450%20245%20v90%20M405%20290%20h90%22%20stroke%3D%22%23062527%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%3Ctext%20x%3D%22450%22%20y%3D%22520%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%23062527%22%3E%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D9%88%D9%82%D8%B7%D8%B9%20%D8%A7%D9%84%D8%BA%D9%8A%D8%A7%D8%B1%3C/text%3E%0A%20%20%20%20%3C/svg%3E" alt="عروض الصيانة وقطع الغيار" loading="lazy">
+              <div class="offer-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+            </div>
+            <div class="offer-content">
+              <h3>عروض الصيانة وقطع الغيار</h3>
+              <span>Maintenance & Spare Parts</span>
+              <p>خدمة صيانة وقطع غيار لأجهزة المعامل الطبية مع دعم فني سريع ومتابعة احترافية.</p>
+              <div class="open-link">
+                تصفح العرض <i class="fas fa-arrow-left"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-lg-4 col-md-6 reveal offer-item" style="--delay:0.24s">
+          <a href="قسم المستعمل.html" class="offer-card">
+            <span class="offer-badge">بالضمان</span>
+            <div class="circle circle-one"></div>
+            <div class="circle circle-two"></div>
+            <div class="offer-image">
+              <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22560%22%20viewBox%3D%220%200%20900%20560%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eafcff%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23e8f6f7%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffffff%22/%3E%0A%20%20%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%20%20%3Cfilter%20id%3D%22shadow%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%2218%22%20stdDeviation%3D%2216%22%20flood-color%3D%22%23062527%22%20flood-opacity%3D%22.22%22/%3E%0A%20%20%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%20%20%3C/defs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22560%22%20rx%3D%2242%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22115%22%20cy%3D%2292%22%20r%3D%2278%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.18%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22790%22%20cy%3D%22120%22%20r%3D%22110%22%20fill%3D%22%23062527%22%20opacity%3D%22.07%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22770%22%20cy%3D%22480%22%20r%3D%22125%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.13%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M70%20420%20C170%20320%20270%20500%20365%20410%20S560%20350%20655%20435%20S770%20500%20845%20430%22%20stroke%3D%22%23062527%22%20stroke-width%3D%228%22%20fill%3D%22none%22%20opacity%3D%22.10%22/%3E%0A%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22320%22%20y%3D%22165%22%20width%3D%22260%22%20height%3D%22245%22%20rx%3D%2235%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23shadow%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22360%22%20y%3D%22205%22%20width%3D%22180%22%20height%3D%2295%22%20rx%3D%2218%22%20fill%3D%22%23dff6f8%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M355%20370%20h190%22%20stroke%3D%22%23062527%22%20stroke-width%3D%2220%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.18%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M620%20240%20a150%20150%200%201%201-45-105%22%20fill%3D%22none%22%20stroke%3D%22%234fc3f7%22%20stroke-width%3D%2225%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M575%20135%20h70%20v70%22%20fill%3D%22none%22%20stroke%3D%22%234fc3f7%22%20stroke-width%3D%2225%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%3Ctext%20x%3D%22450%22%20y%3D%22520%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%23062527%22%3E%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84%D8%A9%3C/text%3E%0A%20%20%20%20%3C/svg%3E" alt="عروض الأجهزة المستعملة" loading="lazy">
+              <div class="offer-icon"><i class="fas fa-rotate-left"></i></div>
+            </div>
+            <div class="offer-content">
+              <h3>عروض الأجهزة المستعملة</h3>
+              <span>Used Lab Devices</span>
+              <p>أجهزة معامل مستعملة بحالة ممتازة وبالضمان، مناسبة للتجهيز الاقتصادي للمعامل.</p>
+              <div class="open-link">
+                تصفح العرض <i class="fas fa-arrow-left"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-lg-4 col-md-6 reveal offer-item" style="--delay:0.32s">
+          <a href="عروض اجهزة المعمل الاساسية.html" class="offer-card">
+            <span class="offer-badge">تجهيز معمل</span>
+            <div class="circle circle-one"></div>
+            <div class="circle circle-two"></div>
+            <div class="offer-image">
+              <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22560%22%20viewBox%3D%220%200%20900%20560%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eafcff%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23e8f6f7%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffffff%22/%3E%0A%20%20%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%20%20%3Cfilter%20id%3D%22shadow%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%2218%22%20stdDeviation%3D%2216%22%20flood-color%3D%22%23062527%22%20flood-opacity%3D%22.22%22/%3E%0A%20%20%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%20%20%3C/defs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22560%22%20rx%3D%2242%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22115%22%20cy%3D%2292%22%20r%3D%2278%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.18%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22790%22%20cy%3D%22120%22%20r%3D%22110%22%20fill%3D%22%23062527%22%20opacity%3D%22.07%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22770%22%20cy%3D%22480%22%20r%3D%22125%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.13%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M70%20420%20C170%20320%20270%20500%20365%20410%20S560%20350%20655%20435%20S770%20500%20845%20430%22%20stroke%3D%22%23062527%22%20stroke-width%3D%228%22%20fill%3D%22none%22%20opacity%3D%22.10%22/%3E%0A%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22300%22%20y%3D%22190%22%20width%3D%22300%22%20height%3D%22230%22%20rx%3D%2236%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23shadow%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22405%22%20cy%3D%22295%22%20r%3D%2258%22%20fill%3D%22%23dff6f8%22/%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22405%22%20cy%3D%22295%22%20r%3D%2228%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.65%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22240%22%20width%3D%2270%22%20height%3D%22110%22%20rx%3D%2218%22%20fill%3D%22%230a5c61%22%20opacity%3D%22.88%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M350%20430%20h200%22%20stroke%3D%22%23062527%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.16%22/%3E%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%3Ctext%20x%3D%22450%22%20y%3D%22520%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%23062527%22%3E%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D9%85%D9%84%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%3C/text%3E%0A%20%20%20%20%3C/svg%3E" alt="عروض أجهزة المعمل الأساسية" loading="lazy">
+              <div class="offer-icon"><i class="fas fa-flask"></i></div>
+            </div>
+            <div class="offer-content">
+              <h3>عروض أجهزة المعمل الأساسية</h3>
+              <span>Basic Lab Devices</span>
+              <p>سنترفيوج، ميكروسكوب، حضانات، حمامات مائية، وأساسيات تشغيل المعمل بجودة عالية.</p>
+              <div class="open-link">
+                تصفح العرض <i class="fas fa-arrow-left"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="carousel-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>أبرز عروض الحكمة</h2>
+        <p>كروسيل متحرك للعروض المهمة داخل الموقع</p>
+      </div>
+
+      <div id="offersCarousel" class="carousel slide carousel-box" data-bs-ride="carousel" data-bs-interval="3500">
+        <div class="carousel-inner">
+          
+        <div class="carousel-item active">
+          <div class="offer-slide">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-6">
+                <div class="slide-text">
+                  <span class="slide-label">خصومات مميزة</span>
+                  <h2>عروض أجهزة عد الدم</h2>
+                  <p>أفضل عروض أجهزة تحليل صورة الدم CBC من ماركات Hemax وErba وSysmex وMedonic.</p>
+                  <a href="عروض اجهزة عد الدم.html" class="slide-btn">افتح الصفحة <i class="fas fa-arrow-left"></i></a>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22560%22%20viewBox%3D%220%200%20900%20560%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eafcff%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23e8f6f7%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffffff%22/%3E%0A%20%20%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%20%20%3Cfilter%20id%3D%22shadow%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%2218%22%20stdDeviation%3D%2216%22%20flood-color%3D%22%23062527%22%20flood-opacity%3D%22.22%22/%3E%0A%20%20%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%20%20%3C/defs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22560%22%20rx%3D%2242%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22115%22%20cy%3D%2292%22%20r%3D%2278%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.18%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22790%22%20cy%3D%22120%22%20r%3D%22110%22%20fill%3D%22%23062527%22%20opacity%3D%22.07%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22770%22%20cy%3D%22480%22%20r%3D%22125%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.13%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M70%20420%20C170%20320%20270%20500%20365%20410%20S560%20350%20655%20435%20S770%20500%20845%20430%22%20stroke%3D%22%23062527%22%20stroke-width%3D%228%22%20fill%3D%22none%22%20opacity%3D%22.10%22/%3E%0A%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22260%22%20cy%3D%22250%22%20r%3D%2275%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23shadow%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22390%22%20y%3D%22145%22%20width%3D%22190%22%20height%3D%22260%22%20rx%3D%2230%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23shadow%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22418%22%20y%3D%22185%22%20width%3D%22134%22%20height%3D%2286%22%20rx%3D%2214%22%20fill%3D%22%23dff6f8%22/%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22455%22%20cy%3D%22322%22%20r%3D%2216%22%20fill%3D%22%234fc3f7%22/%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22515%22%20cy%3D%22322%22%20r%3D%2216%22%20fill%3D%22%230a5c61%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M230%20250%20h60%20M260%20220%20v60%22%20stroke%3D%22%23062527%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%3Ctext%20x%3D%22450%22%20y%3D%22520%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%23062527%22%3E%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AF%D9%85%3C/text%3E%0A%20%20%20%20%3C/svg%3E" alt="عروض أجهزة عد الدم" class="slide-img">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="offer-slide">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-6">
+                <div class="slide-text">
+                  <span class="slide-label">أجهزة معملية</span>
+                  <h2>عروض أجهزة الكيمياء</h2>
+                  <p>عروض خاصة على أجهزة الكيمياء نصف أوتوماتيك وفولي أوتوماتيك لمعامل التحاليل.</p>
+                  <a href="عروض اجهزة كيمياء.html" class="slide-btn">افتح الصفحة <i class="fas fa-arrow-left"></i></a>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22560%22%20viewBox%3D%220%200%20900%20560%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eafcff%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23e8f6f7%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffffff%22/%3E%0A%20%20%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%20%20%3Cfilter%20id%3D%22shadow%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%2218%22%20stdDeviation%3D%2216%22%20flood-color%3D%22%23062527%22%20flood-opacity%3D%22.22%22/%3E%0A%20%20%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%20%20%3C/defs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22560%22%20rx%3D%2242%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22115%22%20cy%3D%2292%22%20r%3D%2278%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.18%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22790%22%20cy%3D%22120%22%20r%3D%22110%22%20fill%3D%22%23062527%22%20opacity%3D%22.07%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22770%22%20cy%3D%22480%22%20r%3D%22125%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.13%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M70%20420%20C170%20320%20270%20500%20365%20410%20S560%20350%20655%20435%20S770%20500%20845%20430%22%20stroke%3D%22%23062527%22%20stroke-width%3D%228%22%20fill%3D%22none%22%20opacity%3D%22.10%22/%3E%0A%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M360%20140%20h180%20v55%20l-55%2095%20v110%20a70%2070%200%200%201-140%200%20V290%20l-55-95%20v-55z%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23shadow%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M348%20320%20h204%20v80%20a52%2052%200%200%201-52%2052H400a52%2052%200%200%201-52-52z%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.38%22/%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22415%22%20cy%3D%22360%22%20r%3D%2218%22%20fill%3D%22%230a5c61%22%20opacity%3D%22.5%22/%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22485%22%20cy%3D%22395%22%20r%3D%2213%22%20fill%3D%22%23062527%22%20opacity%3D%22.45%22/%3E%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%3Ctext%20x%3D%22450%22%20y%3D%22520%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%23062527%22%3E%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A1%3C/text%3E%0A%20%20%20%20%3C/svg%3E" alt="عروض أجهزة الكيمياء" class="slide-img">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="offer-slide">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-6">
+                <div class="slide-text">
+                  <span class="slide-label">دعم فني</span>
+                  <h2>عروض الصيانة وقطع الغيار</h2>
+                  <p>خدمة صيانة وقطع غيار لأجهزة المعامل الطبية مع دعم فني سريع ومتابعة احترافية.</p>
+                  <a href="صيانة وقطع غيار.html" class="slide-btn">افتح الصفحة <i class="fas fa-arrow-left"></i></a>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22560%22%20viewBox%3D%220%200%20900%20560%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eafcff%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23e8f6f7%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffffff%22/%3E%0A%20%20%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%20%20%3Cfilter%20id%3D%22shadow%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%2218%22%20stdDeviation%3D%2216%22%20flood-color%3D%22%23062527%22%20flood-opacity%3D%22.22%22/%3E%0A%20%20%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%20%20%3C/defs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22560%22%20rx%3D%2242%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22115%22%20cy%3D%2292%22%20r%3D%2278%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.18%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22790%22%20cy%3D%22120%22%20r%3D%22110%22%20fill%3D%22%23062527%22%20opacity%3D%22.07%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22770%22%20cy%3D%22480%22%20r%3D%22125%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.13%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M70%20420%20C170%20320%20270%20500%20365%20410%20S560%20350%20655%20435%20S770%20500%20845%20430%22%20stroke%3D%22%23062527%22%20stroke-width%3D%228%22%20fill%3D%22none%22%20opacity%3D%22.10%22/%3E%0A%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22450%22%20cy%3D%22290%22%20r%3D%22130%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23shadow%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M390%20230%20l60%2060%20l-90%2090%20a34%2034%200%200%201-48-48z%22%20fill%3D%22%230a5c61%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M500%20190%20l45%2045%20l-150%20150%20l-45-45z%22%20fill%3D%22%234fc3f7%22/%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22450%22%20cy%3D%22290%22%20r%3D%2255%22%20fill%3D%22%23e8f4f5%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M450%20245%20v90%20M405%20290%20h90%22%20stroke%3D%22%23062527%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%3Ctext%20x%3D%22450%22%20y%3D%22520%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%23062527%22%3E%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D9%88%D9%82%D8%B7%D8%B9%20%D8%A7%D9%84%D8%BA%D9%8A%D8%A7%D8%B1%3C/text%3E%0A%20%20%20%20%3C/svg%3E" alt="عروض الصيانة وقطع الغيار" class="slide-img">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="offer-slide">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-6">
+                <div class="slide-text">
+                  <span class="slide-label">بالضمان</span>
+                  <h2>عروض الأجهزة المستعملة</h2>
+                  <p>أجهزة معامل مستعملة بحالة ممتازة وبالضمان، مناسبة للتجهيز الاقتصادي للمعامل.</p>
+                  <a href="قسم المستعمل.html" class="slide-btn">افتح الصفحة <i class="fas fa-arrow-left"></i></a>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22560%22%20viewBox%3D%220%200%20900%20560%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eafcff%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23e8f6f7%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffffff%22/%3E%0A%20%20%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%20%20%3Cfilter%20id%3D%22shadow%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%2218%22%20stdDeviation%3D%2216%22%20flood-color%3D%22%23062527%22%20flood-opacity%3D%22.22%22/%3E%0A%20%20%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%20%20%3C/defs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22560%22%20rx%3D%2242%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22115%22%20cy%3D%2292%22%20r%3D%2278%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.18%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22790%22%20cy%3D%22120%22%20r%3D%22110%22%20fill%3D%22%23062527%22%20opacity%3D%22.07%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22770%22%20cy%3D%22480%22%20r%3D%22125%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.13%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M70%20420%20C170%20320%20270%20500%20365%20410%20S560%20350%20655%20435%20S770%20500%20845%20430%22%20stroke%3D%22%23062527%22%20stroke-width%3D%228%22%20fill%3D%22none%22%20opacity%3D%22.10%22/%3E%0A%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22320%22%20y%3D%22165%22%20width%3D%22260%22%20height%3D%22245%22%20rx%3D%2235%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23shadow%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22360%22%20y%3D%22205%22%20width%3D%22180%22%20height%3D%2295%22%20rx%3D%2218%22%20fill%3D%22%23dff6f8%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M355%20370%20h190%22%20stroke%3D%22%23062527%22%20stroke-width%3D%2220%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.18%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M620%20240%20a150%20150%200%201%201-45-105%22%20fill%3D%22none%22%20stroke%3D%22%234fc3f7%22%20stroke-width%3D%2225%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M575%20135%20h70%20v70%22%20fill%3D%22none%22%20stroke%3D%22%234fc3f7%22%20stroke-width%3D%2225%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%3Ctext%20x%3D%22450%22%20y%3D%22520%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%23062527%22%3E%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84%D8%A9%3C/text%3E%0A%20%20%20%20%3C/svg%3E" alt="عروض الأجهزة المستعملة" class="slide-img">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="offer-slide">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-6">
+                <div class="slide-text">
+                  <span class="slide-label">تجهيز معمل</span>
+                  <h2>عروض أجهزة المعمل الأساسية</h2>
+                  <p>سنترفيوج، ميكروسكوب، حضانات، حمامات مائية، وأساسيات تشغيل المعمل بجودة عالية.</p>
+                  <a href="عروض اجهزة المعمل الاساسية.html" class="slide-btn">افتح الصفحة <i class="fas fa-arrow-left"></i></a>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22560%22%20viewBox%3D%220%200%20900%20560%22%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eafcff%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23e8f6f7%22/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffffff%22/%3E%0A%20%20%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%20%20%3Cfilter%20id%3D%22shadow%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3CfeDropShadow%20dx%3D%220%22%20dy%3D%2218%22%20stdDeviation%3D%2216%22%20flood-color%3D%22%23062527%22%20flood-opacity%3D%22.22%22/%3E%0A%20%20%20%20%20%20%20%20%3C/filter%3E%0A%20%20%20%20%20%20%3C/defs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22900%22%20height%3D%22560%22%20rx%3D%2242%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22115%22%20cy%3D%2292%22%20r%3D%2278%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.18%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22790%22%20cy%3D%22120%22%20r%3D%22110%22%20fill%3D%22%23062527%22%20opacity%3D%22.07%22/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%22770%22%20cy%3D%22480%22%20r%3D%22125%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.13%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M70%20420%20C170%20320%20270%20500%20365%20410%20S560%20350%20655%20435%20S770%20500%20845%20430%22%20stroke%3D%22%23062527%22%20stroke-width%3D%228%22%20fill%3D%22none%22%20opacity%3D%22.10%22/%3E%0A%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22300%22%20y%3D%22190%22%20width%3D%22300%22%20height%3D%22230%22%20rx%3D%2236%22%20fill%3D%22%23fff%22%20filter%3D%22url%28%23shadow%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22405%22%20cy%3D%22295%22%20r%3D%2258%22%20fill%3D%22%23dff6f8%22/%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22405%22%20cy%3D%22295%22%20r%3D%2228%22%20fill%3D%22%234fc3f7%22%20opacity%3D%22.65%22/%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22490%22%20y%3D%22240%22%20width%3D%2270%22%20height%3D%22110%22%20rx%3D%2218%22%20fill%3D%22%230a5c61%22%20opacity%3D%22.88%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M350%20430%20h200%22%20stroke%3D%22%23062527%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.16%22/%3E%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%3Ctext%20x%3D%22450%22%20y%3D%22520%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%23062527%22%3E%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D9%85%D9%84%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%3C/text%3E%0A%20%20%20%20%3C/svg%3E" alt="عروض أجهزة المعمل الأساسية" class="slide-img">
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#offersCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#offersCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-custom">
+    <div class="container text-center">
+      <h5>شركة الحكمة للتجهيزات الطبية</h5>
+      <p>بيع وصيانة الأجهزة الطبية والمعملية والمستلزمات الطبية</p>
+
+      <div class="footer-links mb-3">
+        <a href="index.html">الرئيسية</a>
+        <a href="عروض الحكمة.html">عروض الحكمة</a>
+        <a href="all-products.html">المنتجات</a>
+        <a href="صيانة وقطع غيار.html">الصيانة</a>
+        <a href="اراء.html">آراء العملاء</a>
+        <a href="contact.html">تواصل معنا</a>
+      </div>
+
+      <div class="social-icons mb-3">
+        <a href="https://www.facebook.com/profile.php?id=100065119627662" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/201003432587" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:elhekm.luxor@gmail.com"><i class="fas fa-envelope"></i></a>
+        <a href="tel:01021141996"><i class="fas fa-phone"></i></a>
+      </div>
+
+      <hr>
+      <div class="d-flex justify-content-between align-items-center flex-wrap">
+        <p class="copy mb-0">جميع الحقوق محفوظة &copy; 2026 شركة الحكمة للمستلزمات الطبية</p>
+        <p class="copy mb-0"><i class="fas fa-phone ms-1"></i> 01021141996</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9" target="_blank" class="whatsapp-float">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    function performSearch() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.querySelectorAll('.offer-item').forEach(item => {
+        item.style.display = item.innerText.toLowerCase().includes(query) ? '' : 'none';
+      });
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const icon = document.getElementById('darkModeIcon');
+      icon.className = document.body.classList.contains('dark-mode') ? 'fas fa-sun' : 'fas fa-moon';
+    }
+
+    let isArabic = true;
+    function toggleLanguage() {
+      isArabic = !isArabic;
+
+      if (isArabic) {
+        document.documentElement.lang = 'ar';
+        document.documentElement.dir = 'rtl';
+        document.querySelector('.search-box input').placeholder = 'ابحث عن عرض';
+        document.querySelector('.search-box .search-btn').innerHTML = '<i class="fas fa-search"></i> بحث';
+        document.querySelector('.customer-service').innerHTML = '<i class="fas fa-headset"></i> خدمة العملاء';
+        document.querySelector('.main-navbar .dropdown-toggle').innerHTML = '<i class="fas fa-bars"></i> جميع التصنيفات';
+        document.querySelector('.glow-title').innerHTML = '<i class="fas fa-fire ms-2"></i> عروض الحكمة الطبية';
+        document.title = 'عروض الحكمة - الحكمة الطبية';
+      } else {
+        document.documentElement.lang = 'en';
+        document.documentElement.dir = 'ltr';
+        document.querySelector('.search-box input').placeholder = 'Search offers';
+        document.querySelector('.search-box .search-btn').innerHTML = '<i class="fas fa-search"></i> Search';
+        document.querySelector('.customer-service').innerHTML = '<i class="fas fa-headset"></i> Customer Service';
+        document.querySelector('.main-navbar .dropdown-toggle').innerHTML = '<i class="fas fa-bars"></i> All Categories';
+        document.querySelector('.glow-title').innerHTML = '<i class="fas fa-fire ms-2"></i> Alhekma Medical Offers';
+        document.title = 'Alhekma Offers - Alhekma Medical';
+      }
+    }
+
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.15 });
+    revealElements.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>

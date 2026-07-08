@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>أجهزة الأشعة - شركة الحكمة للتجهيزات الطبية</title>
+
+  <!-- Bootstrap 5 RTL -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Google Font Cairo -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      padding-top: 120px;
+      overflow-x: hidden;
+      color: #1f2f31;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(79,195,247,.28), transparent 28%),
+        radial-gradient(circle at 90% 10%, rgba(6,37,39,.18), transparent 30%),
+        radial-gradient(circle at 75% 82%, rgba(37,211,102,.10), transparent 28%),
+        linear-gradient(135deg,#f8fbfc 0%,#eaf7f8 42%,#ffffff 100%);
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        url("https://cdn-icons-png.flaticon.com/512/2966/2966486.png"),
+        url("https://cdn-icons-png.flaticon.com/512/4320/4320337.png"),
+        url("https://cdn-icons-png.flaticon.com/512/3022/3022567.png"),
+        url("https://cdn-icons-png.flaticon.com/512/4149/4149672.png"),
+        url("https://cdn-icons-png.flaticon.com/512/3774/3774299.png");
+      background-size: 95px, 85px, 90px, 75px, 95px;
+      background-position: 6% 24%, 93% 42%, 13% 83%, 82% 78%, 50% 18%;
+      background-repeat: no-repeat;
+      opacity: .055;
+      pointer-events: none;
+      z-index: -2;
+      animation: medicalFloat 10s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -3;
+      background:
+        linear-gradient(90deg, rgba(6,37,39,.045) 1px, transparent 1px),
+        linear-gradient(rgba(6,37,39,.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, #000 0%, transparent 75%);
+    }
+
+    @keyframes medicalFloat {
+      from {
+        transform: translateY(0) scale(1);
+      }
+      to {
+        transform: translateY(-26px) scale(1.025);
+      }
+    }
+
+    /* ========================= */
+    /* Top Navbar */
+    /* ========================= */
+
+    .top-navbar {
+      background: #062527;
+      color: #fff;
+      padding: 8px 0;
+      font-size: 0.85rem;
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 1050;
+      border-bottom: 2px solid #fff;
+    }
+
+    .top-navbar a {
+      color: rgba(255,255,255,0.9);
+      margin: 0 8px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      transition: 0.3s;
+    }
+
+    .top-navbar a:hover {
+      color: #4fc3f7;
+    }
+
+    .top-navbar .phone {
+      font-weight: 800;
+      color: #fff;
+      margin-right: 15px;
+    }
+
+    /* ========================= */
+    /* Main Navbar */
+    /* ========================= */
+
+    .main-navbar {
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 30px rgba(6,37,39,0.12);
+      padding: 12px 0;
+      position: fixed;
+      top: 38px;
+      right: 0;
+      left: 0;
+      z-index: 1040;
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      color: #062527 !important;
+      font-size: 1.55rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-brand img {
+      max-height: 50px;
+      margin-left: 10px;
+      border-radius: 10px;
+    }
+
+    .dropdown-toggle {
+      background: linear-gradient(135deg, #062527, #0a5c61);
+      color: #fff;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 50px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(6,37,39,0.25);
+      transition: 0.3s;
+    }
+
+    .dropdown-toggle:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(6,37,39,0.30);
+    }
+
+    .dropdown-menu {
+      padding: 10px 0;
+      border: none;
+      box-shadow: 0 15px 45px rgba(0,0,0,0.16);
+      border-radius: 18px;
+      min-width: 290px;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+
+    .dropdown-item {
+      padding: 10px 25px;
+      font-weight: 600;
+      border-right: 3px solid transparent;
+      transition: 0.25s;
+    }
+
+    .dropdown-item:hover {
+      background: #e8f4f5;
+      color: #062527;
+      border-right-color: #062527;
+    }
+
+    .dropdown-item i,
+    .dropdown-header i {
+      margin-left: 10px;
+      color: #062527;
+      width: 22px;
+      text-align: center;
+    }
+
+    .dropdown-header {
+      font-weight: 800;
+      color: #062527;
+      background: #f0f7f7;
+      padding: 10px 25px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      max-width: 430px;
+      margin: 0 15px;
+    }
+
+    .search-box input {
+      border-radius: 50px 0 0 50px;
+      padding: 9px 18px;
+      border: 2px solid #dce8e9;
+      border-left: none;
+      background: #f8fafa;
+      width: 100%;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .search-box input:focus {
+      border-color: #062527;
+      background: #fff;
+    }
+
+    .search-btn {
+      border-radius: 0 50px 50px 0;
+      background: #062527;
+      color: #fff;
+      border: 2px solid #062527;
+      padding: 9px 20px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: 0.3s;
+    }
+
+    .search-btn:hover {
+      background: #0a5c61;
+      border-color: #0a5c61;
+    }
+
+    .customer-service {
+      font-weight: 800;
+      color: #062527;
+      white-space: nowrap;
+      margin-right: 12px;
+      transition: 0.3s;
+    }
+
+    .customer-service:hover {
+      color: #25d366;
+      transform: translateY(-2px);
+    }
+
+    .cart-icon {
+      font-size: 1.5rem;
+      color: #062527;
+      position: relative;
+      margin-right: 15px;
+    }
+
+    .badge-cart {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: #062527;
+      color: #fff;
+      border-radius: 50%;
+      padding: 2px 8px;
+      font-size: 0.7rem;
+    }
+
+    .icon-btn {
+      background: #eef7f8;
+      border: none;
+      color: #062527;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      margin-right: 7px;
+      transition: 0.3s;
+    }
+
+    .icon-btn:hover {
+      background: #062527;
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    /* ========================= */
+    /* Page Header */
+    /* ========================= */
+
+    .page-header {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(6,37,39,0.96), rgba(10,72,76,0.93));
+      color: #fff;
+      padding: 95px 0 75px;
+      text-align: center;
+      margin-top: 70px;
+    }
+
+    .page-header::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      background: rgba(79,195,247,0.18);
+      border-radius: 50%;
+      top: -120px;
+      left: -90px;
+      filter: blur(5px);
+      animation: glowMove 5s ease-in-out infinite alternate;
+    }
+
+    .page-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,0.055) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.055) 50%, rgba(255,255,255,0.055) 75%, transparent 75%, transparent);
+      background-size: 34px 34px;
+      opacity: 0.22;
+    }
+
+    @keyframes glowMove {
+      from {
+        transform: scale(1);
+        opacity: .5;
+      }
+      to {
+        transform: scale(1.25);
+        opacity: 1;
+      }
+    }
+
+    .page-header .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .page-header h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      text-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    }
+
+    .page-header p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+    }
+
+    /* ========================= */
+    /* Products */
+    /* ========================= */
+
+    .products-section {
+      padding: 65px 0 35px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-title h2 {
+      color: #062527;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: #666;
+      font-weight: 600;
+    }
+
+    .category-card {
+      border: 1px solid rgba(6,37,39,0.08);
+      border-radius: 26px;
+      transition: all 0.45s cubic-bezier(.4,0,.2,1);
+      background: rgba(255,255,255,0.96);
+      box-shadow: 0 14px 35px rgba(6,37,39,0.10);
+      text-align: center;
+      height: 100%;
+      cursor: default;
+      overflow: hidden;
+      position: relative;
+      backdrop-filter: blur(10px);
+    }
+
+    .category-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(79,195,247,0.18), transparent 45%);
+      opacity: 0;
+      transition: 0.35s;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .category-card:hover::before {
+      opacity: 1;
+    }
+
+    .category-card:hover {
+      transform: translateY(-12px) scale(1.015);
+      border-color: rgba(79,195,247,0.65);
+      box-shadow:
+        0 26px 65px rgba(6,37,39,0.22),
+        0 0 30px rgba(79,195,247,0.22);
+    }
+
+    .device-img {
+      height: 210px;
+      overflow: hidden;
+      position: relative;
+      background: #e8f4f5;
+    }
+
+    .device-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 12px;
+      display: block;
+      transition: 0.55s ease;
+      background: linear-gradient(135deg, #f8feff, #e8f4f5);
+    }
+
+    .category-card:hover .device-img img {
+      transform: scale(1.10) rotate(1deg);
+    }
+
+    .device-img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6,37,39,0.48), transparent 72%);
+      pointer-events: none;
+    }
+
+    .device-icon {
+      position: absolute;
+      bottom: -31px;
+      right: 24px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #062527, #0a5c61);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      box-shadow: 0 10px 25px rgba(6,37,39,0.28);
+      z-index: 3;
+      transition: 0.4s;
+    }
+
+    .category-card:hover .device-icon {
+      transform: rotate(8deg) scale(1.08);
+      box-shadow: 0 0 30px rgba(79,195,247,0.55);
+    }
+
+    .image-source-link {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      z-index: 4;
+      background: rgba(6,37,39,0.82);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      transition: 0.3s;
+    }
+
+    .image-source-link:hover {
+      background: #4fc3f7;
+      color: #062527;
+      transform: translateY(-2px);
+    }
+
+    .device-content {
+      padding: 46px 22px 25px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .category-card h5 {
+      font-weight: 800;
+      font-size: 1.12rem;
+      color: #062527;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .category-card p {
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.8;
+      min-height: 112px;
+      margin-bottom: 15px;
+    }
+
+    .btn-whatsapp-offer {
+      background: #25d366;
+      color: #fff;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      transition: 0.3s;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      box-shadow: 0 8px 20px rgba(37,211,102,0.22);
+    }
+
+    .btn-whatsapp-offer:hover {
+      background: #1da851;
+      transform: scale(1.05);
+      color: #fff;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      background: rgba(255,255,255,0.92);
+      border-radius: 24px;
+      padding: 35px 20px;
+      box-shadow: 0 14px 35px rgba(6,37,39,0.10);
+      color: #062527;
+      font-weight: 800;
+      margin-top: 25px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: 0.75s ease;
+      transition-delay: var(--delay);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========================= */
+    /* Footer */
+    /* ========================= */
+
+    .footer-custom {
+      background: #062527;
+      color: #fff;
+      padding: 45px 0 20px;
+      margin-top: 55px;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.75);
+      margin: 0 10px;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: #4fc3f7;
+    }
+
+    .social-icons a {
+      display: inline-flex;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      margin: 0 5px;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      background: #4fc3f7;
+      color: #062527;
+      transform: translateY(-4px);
+    }
+
+    .copy {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.85rem;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      left: 25px;
+      background: #25d366;
+      color: #fff;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      box-shadow: 0 5px 25px rgba(37,211,102,0.5);
+      z-index: 999;
+      transition: 0.3s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      color: #fff;
+    }
+
+    /* ========================= */
+    /* Dark Mode */
+    /* ========================= */
+
+    body.dark-mode {
+      background: #101415;
+      color: #e0e0e0;
+    }
+
+    body.dark-mode::after {
+      background:
+        linear-gradient(90deg, rgba(79,195,247,.045) 1px, transparent 1px),
+        linear-gradient(rgba(79,195,247,.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    body.dark-mode .main-navbar,
+    body.dark-mode .category-card {
+      background: rgba(30,30,30,0.94);
+      color: #e0e0e0;
+    }
+
+    body.dark-mode .navbar-brand,
+    body.dark-mode .customer-service,
+    body.dark-mode .cart-icon,
+    body.dark-mode .section-title h2,
+    body.dark-mode .category-card h5 {
+      color: #4fc3f7 !important;
+    }
+
+    body.dark-mode .category-card p,
+    body.dark-mode .section-title p {
+      color: #bbb;
+    }
+
+    body.dark-mode .dropdown-menu {
+      background: #252525;
+    }
+
+    body.dark-mode .dropdown-item {
+      color: #eee;
+    }
+
+    body.dark-mode .dropdown-item:hover {
+      background: #333;
+      color: #4fc3f7;
+    }
+
+    body.dark-mode .device-img img {
+      background: linear-gradient(135deg, #182426, #101415);
+    }
+
+    body.dark-mode .empty-state {
+      background: rgba(30,30,30,0.94);
+      color: #4fc3f7;
+    }
+
+    /* ========================= */
+    /* Responsive */
+    /* ========================= */
+
+    @media (max-width: 992px) {
+      body {
+        padding-top: 95px;
+      }
+
+      .top-navbar {
+        display: none;
+      }
+
+      .main-navbar {
+        top: 0;
+      }
+
+      .search-box {
+        max-width: 100%;
+        margin: 15px 0;
+      }
+
+      .page-header {
+        margin-top: 55px;
+        padding: 65px 0 45px;
+      }
+
+      .page-header h1 {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar-brand {
+        font-size: 1.1rem;
+      }
+
+      .navbar-brand img {
+        max-height: 34px;
+      }
+
+      .dropdown-toggle {
+        font-size: 0.75rem;
+        padding: 7px 12px;
+      }
+
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+
+      .page-header p {
+        font-size: 1rem;
+      }
+
+      .device-img {
+        height: 185px;
+      }
+
+      .device-content {
+        padding: 42px 18px 24px;
+      }
+
+      .category-card p {
+        min-height: auto;
+      }
+
+      .whatsapp-float {
+        width: 54px;
+        height: 54px;
+        font-size: 2rem;
+        bottom: 18px;
+        left: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================= -->
+  <!-- Top Navbar -->
+  <!-- ========================= -->
+
+  
+  <nav class="top-navbar">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap">
+      <div class="d-flex flex-wrap">
+        <a href="index.html"><i class="fas fa-hospital ms-1"></i> الصفحة الرئيسية</a>
+        <a href="عروض الحكمة.html"><i class="fas fa-fire ms-1"></i> عروض الحكمة</a>
+        <a href="قسم المستعمل.html"><i class="fas fa-undo-alt ms-1"></i> قسم المستعمل</a>
+        <a href="صيانة وقطع غيار.html"><i class="fas fa-wrench ms-1"></i> طلب صيانة</a>
+        <a href="contact.html"><i class="fas fa-phone ms-1"></i> تواصل معنا</a>
+        <a href="اراء.html"><i class="fas fa-star ms-1"></i> آراء العملاء</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ========================= -->
+  <!-- Main Navbar -->
+  <!-- ========================= -->
+
+  <nav class="main-navbar navbar navbar-expand-lg">
+    <div class="container">
+
+      <div class="d-flex align-items-center" style="gap:10px;">
+        <a class="navbar-brand" href="index.html">
+          <img src="لوجو الحكمة.jpeg" alt="شعار الحكمة" onerror="this.style.display='none'" />
+         شركة الحكمة الطبية
+        </a>
+
+        <div class="dropdown">
+          <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown">
+            <i class="fas fa-bars"></i> جميع التصنيفات
+          </button>
+
+          
+          <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+            <li><a class="dropdown-item" href="all-products.html"><i class="fas fa-th-list"></i> عرض جميع المنتجات</a></li>
+            <li><a class="dropdown-item" href="الاكثر مبيعا.html"><i class="fas fa-crown"></i> الأكثر مبيعاً</a></li>
+            <li><a class="dropdown-item" href="عروض الحكمة.html"><i class="fas fa-fire"></i> عروض الحكمة</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li class="dropdown-header"><i class="fas fa-tags"></i> عروض أجهزة الحكمة</li>
+            <li><a class="dropdown-item" href="عروض اجهزة عد الدم.html"><i class="fas fa-microscope"></i> عروض اجهزة عد الدم</a></li>
+            <li><a class="dropdown-item" href="عروض اجهزة كيمياء.html"><i class="fas fa-vial"></i> عروض اجهزة الكيمياء</a></li>
+            <li><a class="dropdown-item" href="عروض اجهزة المعمل الاساسية.html"><i class="fas fa-flask"></i> عروض اجهزة المعمل الاساسية</a></li>
+            <li><a class="dropdown-item" href="قسم المستعمل.html"><i class="fas fa-undo-alt"></i> عروض اجهزة معامل مستعملة بالضمان</a></li>
+            <li><a class="dropdown-item" href="صيانة وقطع غيار.html"><i class="fas fa-tools"></i> عروض الصيانة وقطع الغيار</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li class="dropdown-header"><i class="fas fa-layer-group"></i> أقسام الأجهزة</li>
+            <li><a class="dropdown-item" href="املاح.html"><i class="fas fa-bolt"></i> اجهزة أملاح</a></li>
+            <li><a class="dropdown-item" href="اليزا.html"><i class="fas fa-table"></i> اجهزة إليزا</a></li>
+            <li><a class="dropdown-item" href="التنفس.html"><i class="fas fa-lungs"></i> اجهزة التنفس</a></li>
+            <li><a class="dropdown-item" href="poc.html"><i class="fas fa-bolt"></i> اجهزة POC</a></li>
+            <li><a class="dropdown-item" href="سونار.html"><i class="fas fa-wave-square"></i> اجهزة السونار</a></li>
+            <li><a class="dropdown-item" href="سنترفيوج.html"><i class="fas fa-sync-alt"></i> سنترفيوج</a></li>
+            <li><a class="dropdown-item" href="cbc-devices.html"><i class="fas fa-x-ray"></i> اجهزة أشعة</a></li>
+            <li><a class="dropdown-item" href="ميكروسكوب.html"><i class="fas fa-microscope"></i> اجهزة ميكروسكوب</a></li>
+            <li><a class="dropdown-item" href="هرمونات.html"><i class="fas fa-dna"></i> اجهزة هرمونات</a></li>
+            <li><a class="dropdown-item" href="coagulation-devices.html"><i class="fas fa-clock"></i> اجهزة تحليل سيولة</a></li>
+            <li><a class="dropdown-item" href="تقطير المياه.html"><i class="fas fa-water"></i> اجهزة تقطير المياه</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li class="dropdown-header"><i class="fas fa-boxes-stacked"></i> المستهلكات والمحاليل</li>
+            <li><a class="dropdown-item" href="محاليل كيمياء.html"><i class="fas fa-flask"></i> محاليل كيمياء</a></li>
+            <li><a class="dropdown-item" href="مستلزمات معملية.html"><i class="fas fa-syringe"></i> مستلزمات معملية</a></li>
+            <li><a class="dropdown-item" href="اختبارات سريعة.html"><i class="fas fa-bolt"></i> اختبارات سريعة</a></li>
+            <li><a class="dropdown-item" href="semen-analysis.html"><i class="fas fa-flask"></i> تحليل السائل المنوي</a></li>
+            <li><a class="dropdown-item" href="protein-analysis.html"><i class="fas fa-dna"></i> تحليل بروتينات</a></li>
+            <li><a class="dropdown-item" href="محاليل فاين كير.html"><i class="fas fa-heartbeat"></i> محاليل فاين كير</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li><a class="dropdown-item" href="اراء.html"><i class="fas fa-star"></i> آراء العملاء</a></li>
+            <li><a class="dropdown-item" href="contact.html"><i class="fas fa-phone"></i> تواصل معنا</a></li>
+          </ul>
+
+        </div>
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <div class="search-box">
+          <input type="text" placeholder="ابحث عن جهاز أشعة" id="searchInput" oninput="performSearch()" />
+          <button class="search-btn" onclick="performSearch()">
+            <i class="fas fa-search"></i> بحث
+          </button>
+        </div>
+
+        <a class="customer-service" href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9" target="_blank"><i class="fas fa-headset"></i> خدمة العملاء</a>
+
+        <button class="icon-btn" onclick="toggleDarkMode()" title="الوضع الداكن">
+          <i class="fas fa-moon" id="darkModeIcon"></i>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ========================= -->
+  <!-- Header -->
+  <!-- ========================= -->
+
+  <section class="page-header">
+    <div class="container">
+      <h1><i class="fas fa-x-ray ms-2"></i> أجهزة الأشعة</h1>
+      <p>أحدث أنظمة التصوير الشعاعي من كبرى الماركات العالمية</p>
+    </div>
+  </section>
+
+  <!-- ========================= -->
+  <!-- Products -->
+  <!-- ========================= -->
+
+  <section class="products-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>منتجات أجهزة الأشعة</h2>
+        <p>اختاري الجهاز المناسب واطلبي تفاصيل السعر والتوريد عبر واتساب</p>
+      </div>
+
+      <div class="row g-4" id="devicesGrid"></div>
+
+      <div class="empty-state" id="emptyState">
+        لم يتم العثور على جهاز مطابق للبحث.
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= -->
+  <!-- Footer -->
+  <!-- ========================= -->
+
+  
+  <footer class="footer-custom">
+    <div class="container text-center">
+      <h5>شركة الحكمة للتجهيزات الطبية</h5>
+      <p>بيع وصيانة الأجهزة الطبية والمعملية والمستلزمات الطبية</p>
+
+      <div class="footer-links mb-3">
+        <a href="index.html">الرئيسية</a>
+        <a href="عروض الحكمة.html">عروض الحكمة</a>
+        <a href="all-products.html">المنتجات</a>
+        <a href="صيانة وقطع غيار.html">الصيانة</a>
+        <a href="اراء.html">آراء العملاء</a>
+        <a href="contact.html">تواصل معنا</a>
+      </div>
+
+      <div class="social-icons mb-3">
+        <a href="https://www.facebook.com/profile.php?id=100065119627662" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/201003432587" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:elhekm.luxor@gmail.com"><i class="fas fa-envelope"></i></a>
+        <a href="tel:01021141996"><i class="fas fa-phone"></i></a>
+      </div>
+
+      <hr>
+      <div class="d-flex justify-content-between align-items-center flex-wrap">
+        <p class="copy mb-0">جميع الحقوق محفوظة &copy; 2026 شركة الحكمة للمستلزمات الطبية</p>
+        <p class="copy mb-0"><i class="fas fa-phone ms-1"></i> 01021141996</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B4%D8%B9%D8%A9" target="_blank" class="whatsapp-float">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const devices = [
+      {
+        title: "جهاز الأشعة الرقمي",
+        desc: "يستخدم تقنية التصوير الرقمي عالية الدقة لتحسين دقة التشخيص، مناسب للمستشفيات ومراكز التصوير المتخصصة.",
+        img: "https://www.hawmed.com/Uploads/6709e83999513.png",
+        icon: "fa-x-ray"
+      },
+      {
+        title: "جهاز الأشعة المحمول",
+        desc: "خفيف الوزن وسهل الحمل، مثالي لحالات الطوارئ والطب الميداني والطب البيطري والاستخدام في العيادات المتنقلة.",
+        img: "https://firstmedicalint.com/cdn/shop/files/GEAMX4plus.png?v=1705949200&width=1445",
+        icon: "fa-briefcase-medical"
+      },
+      {
+        title: "جهاز الأشعة C-arm",
+        desc: "مثالي للتصوير الفلوروسكوبي في الوقت الفعلي، يستخدم في العمليات الجراحية وجراحة العظام والتدخلات الجراحية.",
+        img: "https://www.hawmed.com/Uploads/image/20241011/1728640396482042.jpg",
+        icon: "fa-arrows-alt-h"
+      },
+      {
+        title: "جهاز الأشعة المتحرك",
+        desc: "سهل الحركة والتنقل، مناسب للاستخدام في أجنحة المرضى وغرف الطوارئ، يوفر مرونة عالية في التصوير الشعاعي.",
+        img: "https://firstmedicalint.com/cdn/shop/files/GEAMX4plus.png?v=1705949200&width=1445",
+        icon: "fa-truck-medical"
+      },
+      {
+        title: "جهاز الأشعة الأرضي",
+        desc: "مثالي للمؤسسات الطبية الكبيرة، يوفر جودة تصوير عالية واستقرارًا ممتازًا للاستخدام اليومي المكثف.",
+        img: "https://www.wee-med.com/pic/big/17_0.jpg",
+        icon: "fa-building"
+      },
+      {
+        title: "جهاز الماموجرام (تصوير الثدي)",
+        desc: "جهاز متخصص في فحص الثدي للكشف المبكر عن الأورام وأمراض الثدي، يستخدم تقنيات تصوير دقيقة وعالية الجودة.",
+        img: "https://www.hawmed.com/Uploads/image/20241012/1728699521629878.jpg",
+        icon: "fa-ribbon"
+      },
+      {
+        title: "جهاز التنظير الفلوروسكوبي",
+        desc: "يستخدم للتشخيص الفوري في أقسام العظام وجراحة الأطراف وطب الأطفال وطب الأسنان وغرف الطوارئ، مثالي للتثبيت المغلق للكسور.",
+        img: "https://www.hawmed.com/Uploads/image/20241011/1728640396482042.jpg",
+        icon: "fa-video"
+      },
+      {
+        title: "جهاز التصوير المقطعي CT",
+        desc: "تقنية تصوير ثلاثي الأبعاد متقدمة، تساعد في تحسين القدرة على تحديد الآفات والأورام، تستخدم في تشخيص الحالات المعقدة.",
+        img: "https://png.pngtree.com/png-vector/20250929/ourmid/pngtree-modern-medical-ct-scanner-machine-equipment-png-image_17617182.webp",
+        icon: "fa-circle-notch"
+      },
+      {
+        title: "جهاز الرنين المغناطيسي MRI",
+        desc: "مثالي لتصوير الأنسجة الرخوة، يساعد في التشخيص الدقيق للأعصاب والعضلات والأربطة والأعضاء الداخلية بدقة عالية.",
+        img: "https://commons.wikimedia.org/wiki/Special:FilePath/Modern_3T_MRI.JPG",
+        icon: "fa-magnet"
+      },
+      {
+        title: "كاشف اللوح المسطح",
+        desc: "يحسن جودة تصوير الأشعة السينية ويقلل من جرعة الإشعاع، يستخدم مع أنظمة الأشعة الرقمية للحصول على صور عالية الدقة.",
+        img: "https://www.wee-med.com/pic/small/13_0.jpg",
+        icon: "fa-tablet-screen-button"
+      },
+      {
+        title: "جهاز تصوير الأوعية DSA",
+        desc: "يستخدم للتصوير الدقيق للأوعية الدموية وتحليل أمراض القلب والأوعية الدموية، يساعد في تشخيص الانسدادات والتضيقات.",
+        img: "https://www.hawmed.com/Uploads/image/20241011/1728640396482042.jpg",
+        icon: "fa-heart-pulse"
+      },
+      {
+        title: "جهاز أشعة الأسنان Intraoral",
+        desc: "جهاز أشعة صغير مخصص لتصوير الأسنان داخل الفم، مناسب لعيادات الأسنان ويتميز بسهولة التشغيل وسرعة الحصول على الصورة.",
+        img: "https://commons.wikimedia.org/wiki/Special:FilePath/X-Mind_Unity_dental_X-ray_generator_for_Intraoral_Imaging_(cropped).jpg",
+        icon: "fa-tooth"
+      },
+      {
+        title: "جهاز بانوراما الأسنان OPG",
+        desc: "يستخدم لتصوير الفك بالكامل والأسنان في صورة بانورامية واضحة، مناسب لمراكز وعيادات الأسنان المتخصصة.",
+        img: "https://commons.wikimedia.org/wiki/Special:FilePath/Dornbirn-Dental_X-ray_unit_Orthophos_SL_3D-01ASD.jpg",
+        icon: "fa-teeth-open"
+      },
+      {
+        title: "جهاز CBCT للأسنان",
+        desc: "تصوير ثلاثي الأبعاد للأسنان والفكين، مناسب لزراعة الأسنان وتقويم الأسنان وجراحات الوجه والفكين.",
+        img: "https://commons.wikimedia.org/wiki/Special:FilePath/Cone_Beam_CT_Scanner.png",
+        icon: "fa-cube"
+      },
+      {
+        title: "جهاز قياس كثافة العظام DEXA",
+        desc: "يستخدم لقياس كثافة العظام والكشف المبكر عن هشاشة العظام، مناسب للمراكز الطبية والعيادات المتخصصة.",
+        img: "https://commons.wikimedia.org/wiki/Special:FilePath/DEXA_scanner_in_use_ALSPAC.jpg",
+        icon: "fa-bone"
+      },
+      {
+        title: "جهاز CR لتحويل الأشعة",
+        desc: "نظام Computed Radiography لتحويل أفلام الأشعة التقليدية إلى صور رقمية، مناسب لتطوير غرف الأشعة القديمة.",
+        img: "https://agfaradiologysolutions.com/content/uploads/2023/08/Computed-radiography_tabletop_CR15x_agfa.jpg",
+        icon: "fa-layer-group"
+      },
+      {
+        title: "غرفة أشعة DR كاملة",
+        desc: "حل متكامل لغرف الأشعة الرقمية يشمل الجهاز والكاشف ومحطة العمل، مناسب للمستشفيات ومراكز الأشعة.",
+        img: "https://www.wee-med.com/pic/big/17_0.jpg",
+        icon: "fa-hospital"
+      },
+      {
+        title: "جهاز U-Arm DR",
+        desc: "نظام أشعة رقمي بتصميم U-Arm يوفر مرونة عالية في التصوير، مناسب للمراكز التي تحتاج سرعة وكفاءة في العمل.",
+        img: "https://www.hawmed.com/Uploads/6709e83999513.png",
+        icon: "fa-arrows-rotate"
+      },
+      {
+        title: "طابعة أفلام طبية",
+        desc: "طابعة مخصصة لطباعة صور الأشعة والرنين والمقطعية بجودة عالية، مناسبة لمراكز الأشعة والمستشفيات.",
+        img: "https://www.wee-med.com/pic/small/16_0.jpg",
+        icon: "fa-print"
+      },
+      {
+        title: "جهاز تحميض أفلام الأشعة",
+        desc: "جهاز لتحميض أفلام الأشعة التقليدية بشكل سريع ومنتظم، مناسب للعيادات والمراكز التي ما زالت تستخدم الأفلام.",
+        img: "https://www.wee-med.com/pic/small/18_0.jpg",
+        icon: "fa-photo-film"
+      },
+      {
+        title: "نظام PACS للأرشفة",
+        desc: "نظام أرشفة وإدارة صور الأشعة يساعد في حفظ الصور واستعراضها ومشاركتها داخل المركز أو المستشفى.",
+        img: "https://www.wee-med.com/pic/small/15_0.jpg",
+        icon: "fa-server"
+      }
+    ];
+
+    function safeFallback(title) {
+      return "https://placehold.co/900x560/e8f4f5/062527?text=" + encodeURIComponent(title);
+    }
+
+    function renderDevices(list = devices) {
+      const grid = document.getElementById("devicesGrid");
+      const emptyState = document.getElementById("emptyState");
+
+      if (!list.length) {
+        grid.innerHTML = "";
+        emptyState.style.display = "block";
+        return;
+      }
+
+      emptyState.style.display = "none";
+
+      grid.innerHTML = list.map((device, index) => `
+        <div class="col-lg-4 col-md-6 reveal" style="--delay:${(index % 6) * 0.08}s">
+          <div class="category-card">
+            <div class="device-img">
+              <img
+                src="${device.img}"
+                alt="${device.title}"
+                loading="lazy"
+                data-fallback="${safeFallback(device.title)}"
+                onerror="this.onerror=null;this.src=this.dataset.fallback;"
+              >
+
+              <div class="device-icon">
+                <i class="fas ${device.icon}"></i>
+              </div>
+
+              <a class="image-source-link" href="${device.img}" target="_blank">
+                عرض الصورة
+              </a>
+            </div>
+
+            <div class="device-content">
+              <h5>${device.title}</h5>
+              <p>${device.desc}</p>
+
+              <a
+                href="https://wa.me/201003432587?text=${encodeURIComponent('استفسار عن ' + device.title)}"
+                target="_blank"
+                class="btn-whatsapp-offer"
+              >
+                <i class="fab fa-whatsapp"></i> تواصل مع المورد
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      observeReveal();
+    }
+
+    function performSearch() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = devices.filter(device =>
+        device.title.toLowerCase().includes(query) ||
+        device.desc.toLowerCase().includes(query)
+      );
+
+      renderDevices(filtered);
+    }
+
+    let revealObserver;
+
+    function observeReveal() {
+      if (revealObserver) {
+        revealObserver.disconnect();
+      }
+
+      const revealElements = document.querySelectorAll(".reveal");
+
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+          }
+        });
+      }, {
+        threshold: 0.15
+      });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+
+      const icon = document.getElementById("darkModeIcon");
+
+      if (document.body.classList.contains("dark-mode")) {
+        icon.className = "fas fa-sun";
+      } else {
+        icon.className = "fas fa-moon";
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      renderDevices();
+    });
+  </script>
+
+</body>
+</html>

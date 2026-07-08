@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مستلزمات معملية - الحكمة الطبية</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family:'Cairo', sans-serif;
+      padding-top:120px;
+      overflow-x:hidden;
+      color:#222;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(79,195,247,.22), transparent 28%),
+        radial-gradient(circle at 90% 12%, rgba(6,37,39,.14), transparent 30%),
+        radial-gradient(circle at 75% 86%, rgba(37,211,102,.09), transparent 28%),
+        linear-gradient(135deg,#f8fbfc 0%,#edf7f8 45%,#fff 100%);
+      transition:.3s;
+    }
+    a { text-decoration:none; }
+    body::before {
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        url("https://cdn-icons-png.flaticon.com/512/2966/2966486.png"),
+        url("https://cdn-icons-png.flaticon.com/512/4320/4320337.png"),
+        url("https://cdn-icons-png.flaticon.com/512/3022/3022567.png"),
+        url("https://cdn-icons-png.flaticon.com/512/4149/4149672.png");
+      background-size:95px,85px,90px,75px;
+      background-position:6% 24%,93% 42%,13% 83%,82% 78%;
+      background-repeat:no-repeat;
+      opacity:.05;
+      pointer-events:none;
+      z-index:-2;
+      animation:medicalFloat 10s ease-in-out infinite alternate;
+    }
+    @keyframes medicalFloat {
+      from { transform:translateY(0) scale(1); }
+      to { transform:translateY(-25px) scale(1.02); }
+    }
+
+    .top-navbar {
+      background:#062527; color:#fff; padding:8px 0; font-size:.85rem;
+      position:fixed; top:0; right:0; left:0; z-index:1050; border-bottom:2px solid #fff;
+    }
+    .top-navbar a {
+      color:rgba(255,255,255,.9); margin:0 8px; font-weight:600; font-size:.82rem; white-space:nowrap; transition:.3s;
+    }
+    .top-navbar a:hover { color:#4fc3f7; }
+
+    .main-navbar {
+      background:rgba(255,255,255,.94); backdrop-filter:blur(14px);
+      box-shadow:0 8px 30px rgba(6,37,39,.12);
+      padding:12px 0; position:fixed; top:38px; right:0; left:0; z-index:1040;
+    }
+    .navbar-brand { font-weight:800; color:#062527!important; font-size:1.45rem; display:flex; align-items:center; }
+    .navbar-brand img { max-height:50px; margin-left:10px; border-radius:10px; }
+    .dropdown-toggle {
+      background:linear-gradient(135deg,#062527,#0a5c61); color:#fff; border:none;
+      padding:9px 20px; border-radius:50px; font-weight:800; box-shadow:0 8px 20px rgba(6,37,39,.25); transition:.3s;
+    }
+    .dropdown-toggle:hover { transform:translateY(-2px); box-shadow:0 12px 26px rgba(6,37,39,.30); }
+    .dropdown-menu { padding:10px 0; border:none; box-shadow:0 15px 45px rgba(0,0,0,.16); border-radius:18px; min-width:300px; max-height:520px; overflow-y:auto; }
+    .dropdown-item { padding:10px 25px; font-weight:600; border-right:3px solid transparent; transition:.25s; }
+    .dropdown-item:hover { background:#e8f4f5; color:#062527; border-right-color:#062527; }
+    .dropdown-item i, .dropdown-header i { margin-left:10px; color:#062527; width:22px; text-align:center; }
+    .dropdown-header { font-weight:800; color:#062527; background:#f0f7f7; padding:10px 25px; border-right:3px solid #062527; }
+
+    .search-box { display:flex; align-items:center; flex:1; max-width:430px; margin:0 15px; }
+    .search-box input { border-radius:50px 0 0 50px; padding:9px 18px; border:2px solid #dce8e9; border-left:none; background:#f8fafa; width:100%; outline:none; }
+    .search-btn { border-radius:0 50px 50px 0; background:#062527; color:#fff; border:2px solid #062527; padding:9px 20px; font-weight:800; white-space:nowrap; }
+    .customer-service { font-weight:800; color:#062527; white-space:nowrap; margin-right:12px; transition:.3s; }
+    .customer-service:hover { color:#25d366; transform:translateY(-2px); }
+    .icon-btn { background:#eef7f8; border:none; color:#062527; width:38px; height:38px; border-radius:50%; margin-right:7px; transition:.3s; }
+    .icon-btn:hover { background:#062527; color:#fff; transform:scale(1.1); }
+
+    .page-header {
+      position:relative; overflow:hidden;
+      background:linear-gradient(135deg,rgba(6,37,39,.96),rgba(10,72,76,.93));
+      color:#fff; padding:90px 0 70px; text-align:center; margin-top:70px;
+    }
+    .page-header::before {
+      content:""; position:absolute; width:330px; height:330px; background:rgba(79,195,247,.18);
+      border-radius:50%; top:-115px; left:-90px; filter:blur(5px); animation:glowMove 5s ease-in-out infinite alternate;
+    }
+    @keyframes glowMove { from { transform:scale(1); opacity:.5; } to { transform:scale(1.25); opacity:1; } }
+    .page-header .container { position:relative; z-index:2; }
+    .page-header h1 { font-weight:800; font-size:2.8rem; text-shadow:0 8px 25px rgba(0,0,0,.25); }
+    .page-header p { font-size:1.2rem; opacity:.95; }
+
+    .section-title { text-align:center; margin-bottom:35px; }
+    .section-title h2 { color:#062527; font-weight:800; }
+    .section-title p { color:#666; font-weight:600; }
+
+    .product-card {
+      background:rgba(255,255,255,.96); border:1px solid rgba(6,37,39,.08);
+      border-radius:24px; padding:0 0 24px;
+      box-shadow:0 14px 35px rgba(6,37,39,.10);
+      transition:all .45s cubic-bezier(.4,0,.2,1);
+      height:100%; text-align:center; overflow:hidden; position:relative; backdrop-filter:blur(10px);
+    }
+    .product-card::before {
+      content:""; position:absolute; inset:0; background:linear-gradient(135deg,rgba(79,195,247,.18),transparent 45%);
+      opacity:0; transition:.35s; pointer-events:none; z-index:1;
+    }
+    .product-card:hover::before { opacity:1; }
+    .product-card:hover {
+      transform:translateY(-10px) scale(1.015);
+      border-color:rgba(79,195,247,.55);
+      box-shadow:0 24px 60px rgba(6,37,39,.20),0 0 28px rgba(79,195,247,.18);
+    }
+    .product-card img {
+      width:100%; height:185px; object-fit:cover; margin-bottom:18px;
+      background:linear-gradient(135deg,#f8feff,#e8f4f5);
+      border-bottom:1px solid rgba(6,37,39,.06); transition:.55s ease;
+    }
+    .product-card:hover img { transform:scale(1.08) rotate(1deg); }
+    .product-card h5, .product-card p, .product-card a { position:relative; z-index:2; }
+    .product-card h5 { font-weight:800; font-size:.95rem; color:#062527; margin:0 16px 8px; line-height:1.6; }
+    .brand-name { color:#062527; font-weight:700; font-size:.86rem; margin-bottom:10px; }
+    .description {
+      font-size:.78rem; color:#555; margin:0 16px 12px; line-height:1.7;
+      min-height:45px;
+    }
+    .price-text {
+      color:#e74c3c; font-weight:800; font-size:.86rem; margin-bottom:15px;
+      background:#fde8e8; padding:8px 12px; border-radius:50px; display:inline-block;
+    }
+    .btn-whatsapp-offer {
+      background:#25d366; color:#fff; border:none; padding:10px 18px; border-radius:50px;
+      font-weight:800; transition:.3s; font-size:.86rem; display:inline-flex; align-items:center; gap:8px;
+      box-shadow:0 8px 20px rgba(37,211,102,.22);
+    }
+    .btn-whatsapp-offer:hover { background:#1da851; transform:scale(1.05); color:#fff; }
+
+    .footer-custom { background:#062527; color:#fff; padding:45px 0 20px; margin-top:55px; }
+    .footer-links a { color:rgba(255,255,255,.75); margin:0 10px; font-size:.9rem; transition:.3s; }
+    .footer-links a:hover { color:#4fc3f7; }
+    .social-icons a {
+      display:inline-flex; width:40px; height:40px; border-radius:50%; align-items:center; justify-content:center;
+      background:rgba(255,255,255,.1); color:#fff; margin:0 5px; transition:.3s;
+    }
+    .social-icons a:hover { background:#4fc3f7; color:#062527; transform:translateY(-4px); }
+    .copy { color:rgba(255,255,255,.55); font-size:.85rem; }
+    .whatsapp-float {
+      position:fixed; bottom:25px; left:25px; background:#25d366; color:#fff;
+      width:62px; height:62px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+      font-size:2.4rem; box-shadow:0 5px 25px rgba(37,211,102,.5); z-index:999; transition:.3s;
+    }
+    .whatsapp-float:hover { transform:scale(1.1); color:#fff; }
+    .reveal { opacity:0; transform:translateY(35px); transition:.75s ease; }
+    .reveal.active { opacity:1; transform:translateY(0); }
+
+    body.dark-mode { background:#101415; color:#e0e0e0; }
+    body.dark-mode .main-navbar, body.dark-mode .product-card { background:rgba(30,30,30,.94); color:#e0e0e0; }
+    body.dark-mode .navbar-brand, body.dark-mode .customer-service, body.dark-mode .section-title h2, body.dark-mode .product-card h5, body.dark-mode .brand-name { color:#4fc3f7!important; }
+    body.dark-mode .section-title p, body.dark-mode .description { color:#bbb; }
+
+    @media (max-width:992px) {
+      body { padding-top:95px; }
+      .top-navbar { display:none; }
+      .main-navbar { top:0; }
+      .search-box { max-width:100%; margin:15px 0; }
+      .page-header { margin-top:55px; padding:65px 0 45px; }
+    }
+    @media (max-width:768px) {
+      .navbar-brand { font-size:1.05rem; }
+      .navbar-brand img { max-height:34px; }
+      .dropdown-toggle { font-size:.75rem; padding:7px 12px; }
+      .page-header h1 { font-size:1.8rem; }
+      .product-card img { height:150px; }
+    }
+  
+    .image-link {
+      display:block;
+      position:relative;
+      overflow:hidden;
+    }
+    .image-link::after {
+      content:"عرض صور Google";
+      position:absolute;
+      top:12px;
+      left:12px;
+      background:rgba(6,37,39,.82);
+      color:#fff;
+      font-size:.72rem;
+      font-weight:800;
+      padding:6px 10px;
+      border-radius:50px;
+      opacity:.9;
+      z-index:4;
+      transition:.3s;
+    }
+    .image-link:hover::after {
+      background:#4fc3f7;
+      color:#062527;
+      transform:translateY(-2px);
+    }
+
+  </style>
+</head>
+
+<body>
+  <nav class="top-navbar">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap">
+      <div class="d-flex flex-wrap">
+        <a href="index.html"><i class="fas fa-hospital ms-1"></i> الصفحة الرئيسية</a>
+        <a href="عروض الحكمة.html"><i class="fas fa-fire ms-1"></i> عروض الحكمة</a>
+        <a href="قسم المستعمل.html"><i class="fas fa-undo-alt ms-1"></i> قسم المستعمل</a>
+        <a href="صيانة وقطع غيار.html"><i class="fas fa-wrench ms-1"></i> طلب صيانة</a>
+        <a href="contact.html"><i class="fas fa-phone ms-1"></i> تواصل معنا</a>
+        <a href="اراء.html"><i class="fas fa-star ms-1"></i> آراء العملاء</a>
+      </div>
+    </div>
+  </nav>
+
+  <nav class="main-navbar navbar navbar-expand-lg">
+    <div class="container">
+      <div class="d-flex align-items-center" style="gap:10px;">
+        <a class="navbar-brand" href="index.html">
+          <img src="لوجو الحكمة.jpeg" alt="شعار الحكمة" onerror="this.style.display='none'" />
+          شركة الحكمة للتجهيزات الطبية
+        </a>
+
+        <div class="dropdown">
+          <button class="dropdown-toggle" type="button" id="categoriesDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-bars"></i> جميع التصنيفات
+          </button>
+
+          <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+            <li><a class="dropdown-item" href="all-products.html"><i class="fas fa-th-list"></i> عرض جميع المنتجات</a></li>
+            <li><a class="dropdown-item" href="الاكثر مبيعا.html"><i class="fas fa-crown"></i> الأكثر مبيعاً</a></li>
+            <li><a class="dropdown-item" href="عروض الحكمة.html"><i class="fas fa-fire"></i> عروض الحكمة</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li class="dropdown-header"><i class="fas fa-tags"></i> عروض أجهزة الحكمة</li>
+            <li><a class="dropdown-item" href="عروض اجهزة عد الدم.html"><i class="fas fa-microscope"></i> عروض اجهزة عد الدم</a></li>
+            <li><a class="dropdown-item" href="عروض اجهزة كيمياء.html"><i class="fas fa-vial"></i> عروض اجهزة الكيمياء</a></li>
+            <li><a class="dropdown-item" href="عروض اجهزة المعمل الاساسية.html"><i class="fas fa-flask"></i> عروض اجهزة المعمل الاساسية</a></li>
+            <li><a class="dropdown-item" href="قسم المستعمل.html"><i class="fas fa-undo-alt"></i> عروض اجهزة معامل مستعملة بالضمان</a></li>
+            <li><a class="dropdown-item" href="صيانة وقطع غيار.html"><i class="fas fa-tools"></i> عروض الصيانة وقطع الغيار</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li class="dropdown-header"><i class="fas fa-layer-group"></i> أقسام الأجهزة</li>
+            <li><a class="dropdown-item" href="املاح.html"><i class="fas fa-bolt"></i> اجهزة أملاح</a></li>
+            <li><a class="dropdown-item" href="اليزا.html"><i class="fas fa-table"></i> اجهزة إليزا</a></li>
+            <li><a class="dropdown-item" href="التنفس.html"><i class="fas fa-lungs"></i> اجهزة التنفس</a></li>
+            <li><a class="dropdown-item" href="poc.html"><i class="fas fa-bolt"></i> اجهزة POC</a></li>
+            <li><a class="dropdown-item" href="سونار.html"><i class="fas fa-wave-square"></i> اجهزة السونار</a></li>
+            <li><a class="dropdown-item" href="سنترفيوج.html"><i class="fas fa-sync-alt"></i> سنترفيوج</a></li>
+            <li><a class="dropdown-item" href="cbc-devices.html"><i class="fas fa-x-ray"></i> اجهزة أشعة</a></li>
+            <li><a class="dropdown-item" href="ميكروسكوب.html"><i class="fas fa-microscope"></i> اجهزة ميكروسكوب</a></li>
+            <li><a class="dropdown-item" href="هرمونات.html"><i class="fas fa-dna"></i> اجهزة هرمونات</a></li>
+            <li><a class="dropdown-item" href="coagulation-devices.html"><i class="fas fa-clock"></i> اجهزة تحليل سيولة</a></li>
+            <li><a class="dropdown-item" href="تقطير المياه.html"><i class="fas fa-water"></i> اجهزة تقطير المياه</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li class="dropdown-header"><i class="fas fa-boxes-stacked"></i> المستهلكات والمحاليل</li>
+            <li><a class="dropdown-item" href="محاليل كيمياء.html"><i class="fas fa-flask"></i> محاليل كيمياء</a></li>
+            <li><a class="dropdown-item" href="مستلزمات معملية.html"><i class="fas fa-syringe"></i> مستلزمات معملية</a></li>
+            <li><a class="dropdown-item" href="اختبارات سريعة.html"><i class="fas fa-bolt"></i> اختبارات سريعة</a></li>
+            <li><a class="dropdown-item" href="semen-analysis.html"><i class="fas fa-flask"></i> تحليل السائل المنوي</a></li>
+            <li><a class="dropdown-item" href="protein-analysis.html"><i class="fas fa-dna"></i> تحليل بروتينات</a></li>
+            <li><a class="dropdown-item" href="محاليل فاين كير.html"><i class="fas fa-heartbeat"></i> محاليل فاين كير</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li><a class="dropdown-item" href="اراء.html"><i class="fas fa-star"></i> آراء العملاء</a></li>
+            <li><a class="dropdown-item" href="contact.html"><i class="fas fa-phone"></i> تواصل معنا</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <div class="search-box">
+          <input type="text" placeholder="ابحث عن مستلزم طبي أو معملي" id="searchInput" oninput="performSearch()">
+          <button class="search-btn" onclick="performSearch()">
+            <i class="fas fa-search"></i> بحث
+          </button>
+        </div>
+
+        <a class="customer-service" href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9" target="_blank">
+          <i class="fas fa-headset"></i> خدمة العملاء
+        </a>
+
+        <div class="theme-icons">
+          <button class="icon-btn" onclick="toggleLanguage()" title="تغيير اللغة">
+            <i class="fas fa-globe"></i>
+          </button>
+          <button class="icon-btn" onclick="toggleDarkMode()" title="الوضع الداكن/الفاتح">
+            <i class="fas fa-moon" id="darkModeIcon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1><i class="fas fa-syringe ms-2"></i> مستلزمات طبية ومعملية</h1>
+      <p>صور مخصصة ومناسبة لكل منتج من المستلزمات الطبية والمعملية</p>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="section-title">
+        <h2>منتجات المستلزمات الطبية والمعملية</h2>
+        <p>اختاري المنتج المناسب واطلبي تفاصيل السعر والتوريد عبر واتساب</p>
+      </div>
+
+      <div class="row g-4" id="productsGrid">
+        
+        
+
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <a href="https://www.google.com/search?tbm=isch&q=Alcohol+Swab+medical+sterile+pad" target="_blank" class="image-link" title="فتح صور Google">
+              <img src="https://tse4.mm.bing.net/th?q=Alcohol+Swab+medical+sterile+pad&w=900&h=650&c=7&rs=1&p=0&o=5&pid=1.7" alt="Alcohol swap" loading="lazy"
+                   onerror="this.src='https://placehold.co/900x650/e8f4f5/062527?text=Alcohol+swap';" />
+            </a>
+            <h5>Alcohol swap</h5>
+            <p class="brand-name"><i class="fas fa-syringe"></i> مستلزمات طبية ومعملية</p>
+            <p class="description">صورة مخصصة للمنتج — اضغطي على الصورة لفتح نتائج Google Images الخاصة به.</p>
+            <p class="price-text">اطلبي السعر عبر واتساب</p>
+            <a href="https://wa.me/201003432587?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Alcohol%20swap" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <a href="https://www.google.com/search?tbm=isch&q=microscope+cover+glass+slides+laboratory" target="_blank" class="image-link" title="فتح صور Google">
+              <img src="https://tse4.mm.bing.net/th?q=microscope+cover+glass+slides+laboratory&w=900&h=650&c=7&rs=1&p=0&o=5&pid=1.7" alt="Cover slide" loading="lazy"
+                   onerror="this.src='https://placehold.co/900x650/e8f4f5/062527?text=Cover+slide';" />
+            </a>
+            <h5>Cover slide</h5>
+            <p class="brand-name"><i class="fas fa-syringe"></i> مستلزمات طبية ومعملية</p>
+            <p class="description">صورة مخصصة للمنتج — اضغطي على الصورة لفتح نتائج Google Images الخاصة به.</p>
+            <p class="price-text">اطلبي السعر عبر واتساب</p>
+            <a href="https://wa.me/201003432587?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Cover%20slide" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <a href="https://www.google.com/search?tbm=isch&q=Behring+cuvette+laboratory+analyzer" target="_blank" class="image-link" title="فتح صور Google">
+              <img src="https://tse4.mm.bing.net/th?q=Behring+cuvette+laboratory+analyzer&w=900&h=650&c=7&rs=1&p=0&o=5&pid=1.7" alt="Cuvette Behring" loading="lazy"
+                   onerror="this.src='https://placehold.co/900x650/e8f4f5/062527?text=Cuvette+Behring';" />
+            </a>
+            <h5>Cuvette Behring</h5>
+            <p class="brand-name"><i class="fas fa-syringe"></i> مستلزمات طبية ومعملية</p>
+            <p class="description">صورة مخصصة للمنتج — اضغطي على الصورة لفتح نتائج Google Images الخاصة به.</p>
+            <p class="price-text">اطلبي السعر عبر واتساب</p>
+            <a href="https://wa.me/201003432587?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Cuvette%20Behring" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <a href="https://www.google.com/search?tbm=isch&q=Hitachi+analyzer+cuvette+laboratory" target="_blank" class="image-link" title="فتح صور Google">
+              <img src="https://tse4.mm.bing.net/th?q=Hitachi+analyzer+cuvette+laboratory&w=900&h=650&c=7&rs=1&p=0&o=5&pid=1.7" alt="Cuvette Hitachi" loading="lazy"
+                   onerror="this.src='https://placehold.co/900x650/e8f4f5/062527?text=Cuvette+Hitachi';" />
+            </a>
+            <h5>Cuvette Hitachi</h5>
+            <p class="brand-name"><i class="fas fa-syringe"></i> مستلزمات طبية ومعملية</p>
+            <p class="description">صورة مخصصة للمنتج — اضغطي على الصورة لفتح نتائج Google Images الخاصة به.</p>
+            <p class="price-text">اطلبي السعر عبر واتساب</p>
+            <a href="https://wa.me/201003432587?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Cuvette%20Hitachi" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <a href="https://www.google.com/search?tbm=isch&q=laboratory+cuvette+Italy+analyzer" target="_blank" class="image-link" title="فتح صور Google">
+              <img src="https://tse4.mm.bing.net/th?q=laboratory+cuvette+Italy+analyzer&w=900&h=650&c=7&rs=1&p=0&o=5&pid=1.7" alt="Cuvette Italy" loading="lazy"
+                   onerror="this.src='https://placehold.co/900x650/e8f4f5/062527?text=Cuvette+Italy';" />
+            </a>
+            <h5>Cuvette Italy</h5>
+            <p class="brand-name"><i class="fas fa-syringe"></i> مستلزمات طبية ومعملية</p>
+            <p class="description">صورة مخصصة للمنتج — اضغطي على الصورة لفتح نتائج Google Images الخاصة به.</p>
+            <p class="price-text">اطلبي السعر عبر واتساب</p>
+            <a href="https://wa.me/201003432587?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Cuvette%20Italy" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <a href="https://www.google.com/search?tbm=isch&q=Eppendorf+tube+1.5+ml+microcentrifuge" target="_blank" class="image-link" title="فتح صور Google">
+              <img src="https://tse4.mm.bing.net/th?q=Eppendorf+tube+1.5+ml+microcentrifuge&w=900&h=650&c=7&rs=1&p=0&o=5&pid=1.7" alt="Eppendorf 1.5 ml" loading="lazy"
+                   onerror="this.src='https://placehold.co/900x650/e8f4f5/062527?text=Eppendorf+1.5+ml';" />
+            </a>
+            <h5>Eppendorf 1.5 ml</h5>
+            <p class="brand-name"><i class="fas fa-syringe"></i> مستلزمات طبية ومعملية</p>
+            <p class="description">صورة مخصصة للمنتج — اضغطي على الصورة لفتح نتائج Google Images الخاصة به.</p>
+            <p class="price-text">اطلبي السعر عبر واتساب</p>
+            <a href="https://wa.me/201003432587?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Eppendorf%201.5%20ml" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <a href="https://www.google.com/search?tbm=isch&q=Eppendorf+tube+2+ml+microcentrifuge" target="_blank" class="image-link" title="فتح صور Google">
+              <img src="https://tse4.mm.bing.net/th?q=Eppendorf+tube+2+ml+microcentrifuge&w=900&h=650&c=7&rs=1&p=0&o=5&pid=1.7" alt="Eppendorf 2 ml" loading="lazy"
+                   onerror="this.src='https://placehold.co/900x650/e8f4f5/062527?text=Eppendorf+2+ml';" />
+            </a>
+            <h5>Eppendorf 2 ml</h5>
+            <p class="brand-name"><i class="fas fa-syringe"></i> مستلزمات طبية ومعملية</p>
+            <p class="description">صورة مخصصة للمنتج — اضغطي على الصورة لفتح نتائج Google Images الخاصة به.</p>
+            <p class="price-text">اطلبي السعر عبر واتساب</p>
+            <a href="https://wa.me/201003432587?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Eppendorf%202%20ml" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <a href="https://www.google.com/search?tbm=isch&q=ESR+Fast+Vacumax+tube" target="_blank" class="image-link" title="فتح صور Google">
+              <img src="https://tse4.mm.bing.net/th?q=ESR+Fast+Vacumax+tube&w=900&h=650&c=7&rs=1&p=0&o=5&pid=1.7" alt="ESR Fast Vacumax" loading="lazy"
+                   onerror="this.src='https://placehold.co/900x650/e8f4f5/062527?text=ESR+Fast+Vacumax';" />
+            </a>
+            <h5>ESR Fast Vacumax</h5>
+            <p class="brand-name"><i class="fas fa-syringe"></i> مستلزمات طبية ومعملية</p>
+            <p class="description">صورة مخصصة للمنتج — اضغطي على الصورة لفتح نتائج Google Images الخاصة به.</p>
+            <p class="price-text">اطلبي السعر عبر واتساب</p>
+            <a href="https://wa.me/201003432587?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20ESR%20Fast%20Vacumax" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <a href="https://www.google.com/search?tbm=isch&q=ESR+Voma+Med+tube" target="_blank" class="image-link" title="فتح صور Google">
+              <img src="https://tse4.mm.bing.net/th?q=ESR+Voma+Med+tube&w=900&h=650&c=7&rs=1&p=0&o=5&pid=1.7" alt="ESR Voma Med" loading="lazy"
+                   onerror="this.src='https://placehold.co/900x650/e8f4f5/062527?text=ESR+Voma+Med';" />
+            </a>
+            <h5>ESR Voma Med</h5>
+            <p class="brand-name"><i class="fas fa-syringe"></i> مستلزمات طبية ومعملية</p>
+            <p class="description">صورة مخصصة للمنتج — اضغطي على الصورة لفتح نتائج Google Images الخاصة به.</p>
+            <p class="price-text">اطلبي السعر عبر واتساب</p>
+            <a href="https://wa.me/201003432587?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20ESR%20Voma%20Med" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <a href="https://www.google.com/search?tbm=isch&q=yellow+sharps+safety+box+medical+heavy" target="_blank" class="image-link" title="فتح صور Google">
+              <img src="https://tse4.mm.bing.net/th?q=yellow+sharps+safety+box+medical+heavy&w=900&h=650&c=7&rs=1&p=0&o=5&pid=1.7" alt="Safety Box Yellow (ثقيل)" loading="lazy"
+                   onerror="this.src='https://placehold.co/900x650/e8f4f5/062527?text=Safety+Box+Yellow+%28%D8%AB%D9%82%D9%8A%D9%84%29';" />
+            </a>
+            <h5>Safety Box Yellow (ثقيل)</h5>
+            <p class="brand-name"><i class="fas fa-syringe"></i> مستلزمات طبية ومعملية</p>
+            <p class="description">صورة مخصصة للمنتج — اضغطي على الصورة لفتح نتائج Google Images الخاصة به.</p>
+            <p class="price-text">اطلبي السعر عبر واتساب</p>
+            <a href="https://wa.me/201003432587?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Safety%20Box%20Yellow%20%28%D8%AB%D9%82%D9%8A%D9%84%29" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <a href="https://www.google.com/search?tbm=isch&q=yellow+sharps+container+medical+light" target="_blank" class="image-link" title="فتح صور Google">
+              <img src="https://tse4.mm.bing.net/th?q=yellow+sharps+container+medical+light&w=900&h=650&c=7&rs=1&p=0&o=5&pid=1.7" alt="Safety Box Yellow (خفيف)" loading="lazy"
+                   onerror="this.src='https://placehold.co/900x650/e8f4f5/062527?text=Safety+Box+Yellow+%28%D8%AE%D9%81%D9%8A%D9%81%29';" />
+            </a>
+            <h5>Safety Box Yellow (خفيف)</h5>
+            <p class="brand-name"><i class="fas fa-syringe"></i> مستلزمات طبية ومعملية</p>
+            <p class="description">صورة مخصصة للمنتج — اضغطي على الصورة لفتح نتائج Google Images الخاصة به.</p>
+            <p class="price-text">اطلبي السعر عبر واتساب</p>
+            <a href="https://wa.me/201003432587?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Safety%20Box%20Yellow%20%28%D8%AE%D9%81%D9%8A%D9%81%29" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <a href="https://www.google.com/search?tbm=isch&q=glass+test+tube+laboratory" target="_blank" class="image-link" title="فتح صور Google">
+              <img src="https://tse4.mm.bing.net/th?q=glass+test+tube+laboratory&w=900&h=650&c=7&rs=1&p=0&o=5&pid=1.7" alt="Test Tube Glass (صينى)" loading="lazy"
+                   onerror="this.src='https://placehold.co/900x650/e8f4f5/062527?text=Test+Tube+Glass+%28%D8%B5%D9%8A%D9%86%D9%89%29';" />
+            </a>
+            <h5>Test Tube Glass (صينى)</h5>
+            <p class="brand-name"><i class="fas fa-syringe"></i> مستلزمات طبية ومعملية</p>
+            <p class="description">صورة مخصصة للمنتج — اضغطي على الصورة لفتح نتائج Google Images الخاصة به.</p>
+            <p class="price-text">اطلبي السعر عبر واتساب</p>
+            <a href="https://wa.me/201003432587?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Test%20Tube%20Glass%20%28%D8%B5%D9%8A%D9%86%D9%89%29" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <a href="https://www.google.com/search?tbm=isch&q=laboratory+glass+test+tubes" target="_blank" class="image-link" title="فتح صور Google">
+              <img src="https://tse4.mm.bing.net/th?q=laboratory+glass+test+tubes&w=900&h=650&c=7&rs=1&p=0&o=5&pid=1.7" alt="Test Tube Glass (مصرى)" loading="lazy"
+                   onerror="this.src='https://placehold.co/900x650/e8f4f5/062527?text=Test+Tube+Glass+%28%D9%85%D8%B5%D8%B1%D9%89%29';" />
+            </a>
+            <h5>Test Tube Glass (مصرى)</h5>
+            <p class="brand-name"><i class="fas fa-syringe"></i> مستلزمات طبية ومعملية</p>
+            <p class="description">صورة مخصصة للمنتج — اضغطي على الصورة لفتح نتائج Google Images الخاصة به.</p>
+            <p class="price-text">اطلبي السعر عبر واتساب</p>
+            <a href="https://wa.me/201003432587?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Test%20Tube%20Glass%20%28%D9%85%D8%B5%D8%B1%D9%89%29" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <a href="https://www.google.com/search?tbm=isch&q=PREMA+transparent+test+tube" target="_blank" class="image-link" title="فتح صور Google">
+              <img src="https://tse4.mm.bing.net/th?q=PREMA+transparent+test+tube&w=900&h=650&c=7&rs=1&p=0&o=5&pid=1.7" alt="Test Tube PREMA (شفاف)" loading="lazy"
+                   onerror="this.src='https://placehold.co/900x650/e8f4f5/062527?text=Test+Tube+PREMA+%28%D8%B4%D9%81%D8%A7%D9%81%29';" />
+            </a>
+            <h5>Test Tube PREMA (شفاف)</h5>
+            <p class="brand-name"><i class="fas fa-syringe"></i> مستلزمات طبية ومعملية</p>
+            <p class="description">صورة مخصصة للمنتج — اضغطي على الصورة لفتح نتائج Google Images الخاصة به.</p>
+            <p class="price-text">اطلبي السعر عبر واتساب</p>
+            <a href="https://wa.me/201003432587?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Test%20Tube%20PREMA%20%28%D8%B4%D9%81%D8%A7%D9%81%29" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <a href="https://www.google.com/search?tbm=isch&q=white+pipette+tips+200+ul" target="_blank" class="image-link" title="فتح صور Google">
+              <img src="https://tse4.mm.bing.net/th?q=white+pipette+tips+200+ul&w=900&h=650&c=7&rs=1&p=0&o=5&pid=1.7" alt="White Tips 200 MICRON" loading="lazy"
+                   onerror="this.src='https://placehold.co/900x650/e8f4f5/062527?text=White+Tips+200+MICRON';" />
+            </a>
+            <h5>White Tips 200 MICRON</h5>
+            <p class="brand-name"><i class="fas fa-syringe"></i> مستلزمات طبية ومعملية</p>
+            <p class="description">صورة مخصصة للمنتج — اضغطي على الصورة لفتح نتائج Google Images الخاصة به.</p>
+            <p class="price-text">اطلبي السعر عبر واتساب</p>
+            <a href="https://wa.me/201003432587?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20White%20Tips%20200%20MICRON" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+      
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-custom">
+    <div class="container text-center">
+      <h5>شركة الحكمة للتجهيزات الطبية</h5>
+      <p>بيع وصيانة الأجهزة الطبية والمعملية والمستلزمات الطبية</p>
+
+      <div class="footer-links mb-3">
+        <a href="index.html">الرئيسية</a>
+        <a href="عروض الحكمة.html">عروض الحكمة</a>
+        <a href="all-products.html">المنتجات</a>
+        <a href="صيانة وقطع غيار.html">الصيانة</a>
+        <a href="اراء.html">آراء العملاء</a>
+        <a href="contact.html">تواصل معنا</a>
+      </div>
+
+      <div class="social-icons mb-3">
+        <a href="https://www.facebook.com/profile.php?id=100065119627662" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/201003432587" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:elhekm.luxor@gmail.com"><i class="fas fa-envelope"></i></a>
+        <a href="tel:01021141996"><i class="fas fa-phone"></i></a>
+      </div>
+
+      <hr>
+      <div class="d-flex justify-content-between align-items-center flex-wrap">
+        <p class="copy mb-0">جميع الحقوق محفوظة &copy; 2026 شركة الحكمة للمستلزمات الطبية</p>
+        <p class="copy mb-0"><i class="fas fa-phone ms-1"></i> 01021141996</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%85%D9%84%D9%8A%D8%A9" target="_blank" class="whatsapp-float">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function performSearch() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.querySelectorAll('.product-card').forEach(card => {
+        const col = card.closest('.col-lg-3');
+        col.style.display = card.innerText.toLowerCase().includes(query) ? '' : 'none';
+      });
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const icon = document.getElementById('darkModeIcon');
+      icon.className = document.body.classList.contains('dark-mode') ? 'fas fa-sun' : 'fas fa-moon';
+    }
+
+    let isArabic = true;
+    function toggleLanguage() {
+      isArabic = !isArabic;
+      document.documentElement.lang = isArabic ? 'ar' : 'en';
+      document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+    }
+
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.15 });
+    revealElements.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>

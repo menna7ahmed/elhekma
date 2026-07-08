@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>الأكثر مبيعاً - الحكمة الطبية</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      font-family:'Cairo', sans-serif;
+      padding-top:120px;
+      overflow-x:hidden;
+      color:#222;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(79,195,247,.22), transparent 28%),
+        radial-gradient(circle at 90% 12%, rgba(6,37,39,.14), transparent 30%),
+        radial-gradient(circle at 75% 86%, rgba(37,211,102,.09), transparent 28%),
+        linear-gradient(135deg,#f8fbfc 0%,#edf7f8 45%,#fff 100%);
+      transition:.3s;
+    }
+
+    a { text-decoration:none; }
+
+    body::before {
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        url("https://cdn-icons-png.flaticon.com/512/2966/2966486.png"),
+        url("https://cdn-icons-png.flaticon.com/512/4320/4320337.png"),
+        url("https://cdn-icons-png.flaticon.com/512/3022/3022567.png"),
+        url("https://cdn-icons-png.flaticon.com/512/4149/4149672.png");
+      background-size:95px,85px,90px,75px;
+      background-position:6% 24%,93% 42%,13% 83%,82% 78%;
+      background-repeat:no-repeat;
+      opacity:.05;
+      pointer-events:none;
+      z-index:-2;
+      animation:medicalFloat 10s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-3;
+      background:
+        linear-gradient(90deg, rgba(6,37,39,.04) 1px, transparent 1px),
+        linear-gradient(rgba(6,37,39,.04) 1px, transparent 1px);
+      background-size:48px 48px;
+      mask-image:radial-gradient(circle at center,#000 0%,transparent 75%);
+    }
+
+    @keyframes medicalFloat {
+      from { transform:translateY(0) scale(1); }
+      to { transform:translateY(-25px) scale(1.02); }
+    }
+
+    .top-navbar {
+      background:#062527;
+      color:#fff;
+      padding:8px 0;
+      font-size:.85rem;
+      position:fixed;
+      top:0;
+      right:0;
+      left:0;
+      z-index:1050;
+      border-bottom:2px solid #fff;
+    }
+
+    .top-navbar a {
+      color:rgba(255,255,255,.9);
+      margin:0 8px;
+      font-weight:600;
+      font-size:.82rem;
+      white-space:nowrap;
+      transition:.3s;
+    }
+
+    .top-navbar a:hover { color:#4fc3f7; }
+
+    .main-navbar {
+      background:rgba(255,255,255,.94);
+      backdrop-filter:blur(14px);
+      box-shadow:0 8px 30px rgba(6,37,39,.12);
+      padding:12px 0;
+      position:fixed;
+      top:38px;
+      right:0;
+      left:0;
+      z-index:1040;
+    }
+
+    .navbar-brand {
+      font-weight:800;
+      color:#062527!important;
+      font-size:1.45rem;
+      display:flex;
+      align-items:center;
+    }
+
+    .navbar-brand img {
+      max-height:50px;
+      margin-left:10px;
+      border-radius:10px;
+    }
+
+    .dropdown-toggle {
+      background:linear-gradient(135deg,#062527,#0a5c61);
+      color:#fff;
+      border:none;
+      padding:9px 20px;
+      border-radius:50px;
+      font-weight:800;
+      box-shadow:0 8px 20px rgba(6,37,39,.25);
+      transition:.3s;
+    }
+
+    .dropdown-toggle:hover {
+      transform:translateY(-2px);
+      box-shadow:0 12px 26px rgba(6,37,39,.30);
+    }
+
+    .dropdown-menu {
+      padding:10px 0;
+      border:none;
+      box-shadow:0 15px 45px rgba(0,0,0,.16);
+      border-radius:18px;
+      min-width:300px;
+      max-height:520px;
+      overflow-y:auto;
+    }
+
+    .dropdown-item {
+      padding:10px 25px;
+      font-weight:600;
+      border-right:3px solid transparent;
+      transition:.25s;
+    }
+
+    .dropdown-item:hover {
+      background:#e8f4f5;
+      color:#062527;
+      border-right-color:#062527;
+    }
+
+    .dropdown-item i,
+    .dropdown-header i {
+      margin-left:10px;
+      color:#062527;
+      width:22px;
+      text-align:center;
+    }
+
+    .dropdown-header {
+      font-weight:800;
+      color:#062527;
+      background:#f0f7f7;
+      padding:10px 25px;
+      border-right:3px solid #062527;
+    }
+
+    .search-box {
+      display:flex;
+      align-items:center;
+      flex:1;
+      max-width:430px;
+      margin:0 15px;
+    }
+
+    .search-box input {
+      border-radius:50px 0 0 50px;
+      padding:9px 18px;
+      border:2px solid #dce8e9;
+      border-left:none;
+      background:#f8fafa;
+      width:100%;
+      outline:none;
+      transition:.3s;
+    }
+
+    .search-box input:focus {
+      border-color:#062527;
+      background:#fff;
+    }
+
+    .search-btn {
+      border-radius:0 50px 50px 0;
+      background:#062527;
+      color:#fff;
+      border:2px solid #062527;
+      padding:9px 20px;
+      font-weight:800;
+      white-space:nowrap;
+      transition:.3s;
+    }
+
+    .search-btn:hover {
+      background:#0a5c61;
+      border-color:#0a5c61;
+    }
+
+    .customer-service {
+      font-weight:800;
+      color:#062527;
+      white-space:nowrap;
+      margin-right:12px;
+      transition:.3s;
+    }
+
+    .customer-service:hover {
+      color:#25d366;
+      transform:translateY(-2px);
+    }
+
+    .icon-btn {
+      background:#eef7f8;
+      border:none;
+      color:#062527;
+      width:38px;
+      height:38px;
+      border-radius:50%;
+      margin-right:7px;
+      transition:.3s;
+    }
+
+    .icon-btn:hover {
+      background:#062527;
+      color:#fff;
+      transform:scale(1.1);
+    }
+
+    .page-header {
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(135deg,rgba(6,37,39,.96),rgba(10,72,76,.93));
+      color:#fff;
+      padding:90px 0 70px;
+      text-align:center;
+      margin-top:70px;
+    }
+
+    .page-header::before {
+      content:"";
+      position:absolute;
+      width:330px;
+      height:330px;
+      background:rgba(79,195,247,.18);
+      border-radius:50%;
+      top:-115px;
+      left:-90px;
+      filter:blur(5px);
+      animation:glowMove 5s ease-in-out infinite alternate;
+    }
+
+    .page-header::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:linear-gradient(45deg,rgba(255,255,255,.055) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.055) 50%,rgba(255,255,255,.055) 75%,transparent 75%,transparent);
+      background-size:34px 34px;
+      opacity:.22;
+    }
+
+    @keyframes glowMove {
+      from { transform:scale(1); opacity:.5; }
+      to { transform:scale(1.25); opacity:1; }
+    }
+
+    .page-header .container { position:relative; z-index:2; }
+    .page-header h1 { font-weight:800; font-size:2.8rem; text-shadow:0 8px 25px rgba(0,0,0,.25); }
+    .page-header p { font-size:1.2rem; opacity:.95; }
+
+    .section-title { text-align:center; margin-bottom:35px; }
+    .section-title h2 { color:#062527; font-weight:800; }
+    .section-title p { color:#666; font-weight:600; }
+
+    .product-card {
+      background:rgba(255,255,255,.96);
+      border:1px solid rgba(6,37,39,.08);
+      border-radius:24px;
+      padding:0 0 24px;
+      box-shadow:0 14px 35px rgba(6,37,39,.10);
+      transition:all .45s cubic-bezier(.4,0,.2,1);
+      height:100%;
+      text-align:center;
+      overflow:hidden;
+      position:relative;
+      backdrop-filter:blur(10px);
+    }
+
+    .product-card::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg,rgba(79,195,247,.18),transparent 45%);
+      opacity:0;
+      transition:.35s;
+      pointer-events:none;
+      z-index:1;
+    }
+
+    .product-card:hover::before { opacity:1; }
+
+    .product-card:hover {
+      transform:translateY(-10px) scale(1.015);
+      border-color:rgba(79,195,247,.55);
+      box-shadow:0 24px 60px rgba(6,37,39,.20),0 0 28px rgba(79,195,247,.18);
+    }
+
+    .product-card img {
+      width:100%;
+      height:170px;
+      object-fit:contain;
+      padding:14px;
+      margin-bottom:18px;
+      background:linear-gradient(135deg,#f8feff,#e8f4f5);
+      border-bottom:1px solid rgba(6,37,39,.06);
+      transition:.55s ease;
+    }
+
+    .product-card:hover img {
+      transform:scale(1.08) rotate(1deg);
+    }
+
+    .product-card h5,
+    .product-card p,
+    .product-card a {
+      position:relative;
+      z-index:2;
+    }
+
+    .product-card h5 {
+      font-weight:800;
+      font-size:.95rem;
+      color:#062527;
+      margin:0 16px 8px;
+      line-height:1.6;
+    }
+
+    .brand-name {
+      color:#062527;
+      font-weight:700;
+      font-size:.84rem;
+      margin-bottom:12px;
+    }
+
+    .brand-name i { margin-left:6px; }
+
+    .price-text {
+      color:#e74c3c;
+      font-weight:800;
+      font-size:.86rem;
+      margin-bottom:15px;
+      background:#fde8e8;
+      padding:8px 12px;
+      border-radius:50px;
+      display:inline-block;
+    }
+
+    .btn-whatsapp-offer {
+      background:#25d366;
+      color:#fff;
+      border:none;
+      padding:10px 18px;
+      border-radius:50px;
+      font-weight:800;
+      transition:.3s;
+      font-size:.86rem;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      box-shadow:0 8px 20px rgba(37,211,102,.22);
+    }
+
+    .btn-whatsapp-offer:hover {
+      background:#1da851;
+      transform:scale(1.05);
+      color:#fff;
+    }
+
+    .footer-custom {
+      background:#062527;
+      color:#fff;
+      padding:45px 0 20px;
+      margin-top:55px;
+    }
+
+    .footer-links a {
+      color:rgba(255,255,255,.75);
+      margin:0 10px;
+      font-size:.9rem;
+      transition:.3s;
+    }
+
+    .footer-links a:hover { color:#4fc3f7; }
+
+    .social-icons a {
+      display:inline-flex;
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      align-items:center;
+      justify-content:center;
+      background:rgba(255,255,255,.1);
+      color:#fff;
+      margin:0 5px;
+      transition:.3s;
+    }
+
+    .social-icons a:hover {
+      background:#4fc3f7;
+      color:#062527;
+      transform:translateY(-4px);
+    }
+
+    .copy {
+      color:rgba(255,255,255,.55);
+      font-size:.85rem;
+    }
+
+    .whatsapp-float {
+      position:fixed;
+      bottom:25px;
+      left:25px;
+      background:#25d366;
+      color:#fff;
+      width:62px;
+      height:62px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:2.4rem;
+      box-shadow:0 5px 25px rgba(37,211,102,.5);
+      z-index:999;
+      transition:.3s;
+    }
+
+    .whatsapp-float:hover {
+      transform:scale(1.1);
+      color:#fff;
+    }
+
+    .reveal {
+      opacity:0;
+      transform:translateY(35px);
+      transition:.75s ease;
+    }
+
+    .reveal.active {
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    body.dark-mode {
+      background:#101415;
+      color:#e0e0e0;
+    }
+
+    body.dark-mode .top-navbar {
+      background:#0a1a1c;
+      border-bottom-color:#333;
+    }
+
+    body.dark-mode .main-navbar,
+    body.dark-mode .product-card {
+      background:rgba(30,30,30,.94);
+      color:#e0e0e0;
+    }
+
+    body.dark-mode .navbar-brand,
+    body.dark-mode .customer-service,
+    body.dark-mode .section-title h2,
+    body.dark-mode .product-card h5,
+    body.dark-mode .brand-name {
+      color:#4fc3f7!important;
+    }
+
+    body.dark-mode .section-title p { color:#bbb; }
+    body.dark-mode .product-card img { background:linear-gradient(135deg,#182426,#101415); }
+    body.dark-mode .dropdown-menu { background:#252525; }
+    body.dark-mode .dropdown-item { color:#eee; }
+    body.dark-mode .dropdown-item:hover { background:#333; color:#4fc3f7; }
+    body.dark-mode .search-box input { background:#2d2d2d; border-color:#444; color:#e0e0e0; }
+    body.dark-mode .icon-btn { color:#4fc3f7; background:#2d2d2d; }
+
+    @media (max-width:992px) {
+      body { padding-top:95px; }
+      .top-navbar { display:none; }
+      .main-navbar { top:0; }
+      .search-box { max-width:100%; margin:15px 0; }
+      .page-header { margin-top:55px; padding:65px 0 45px; }
+      .page-header h1 { font-size:2.2rem; }
+    }
+
+    @media (max-width:768px) {
+      .navbar-brand { font-size:1.05rem; }
+      .navbar-brand img { max-height:34px; }
+      .dropdown-toggle { font-size:.75rem; padding:7px 12px; }
+      .page-header h1 { font-size:1.8rem; }
+      .page-header p { font-size:1rem; }
+      .product-card img { height:130px; }
+      .btn-whatsapp-offer { padding:8px 12px; font-size:.78rem; }
+      .price-text { font-size:.78rem; }
+      .whatsapp-float { width:54px; height:54px; font-size:2rem; bottom:18px; left:18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="top-navbar">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap">
+      <div class="d-flex flex-wrap">
+        <a href="index.html"><i class="fas fa-hospital ms-1"></i> الصفحة الرئيسية</a>
+        <a href="عروض الحكمة.html"><i class="fas fa-fire ms-1"></i> عروض الحكمة</a>
+        <a href="قسم المستعمل.html"><i class="fas fa-undo-alt ms-1"></i> قسم المستعمل</a>
+        <a href="صيانة وقطع غيار.html"><i class="fas fa-wrench ms-1"></i> طلب صيانة</a>
+        <a href="contact.html"><i class="fas fa-phone ms-1"></i> تواصل معنا</a>
+        <a href="اراء.html"><i class="fas fa-star ms-1"></i> آراء العملاء</a>
+      </div>
+    </div>
+  </nav>
+
+  <nav class="main-navbar navbar navbar-expand-lg">
+    <div class="container">
+      <div class="d-flex align-items-center" style="gap:10px;">
+        <a class="navbar-brand" href="index.html">
+          <img src="لوجو الحكمة.jpeg" alt="شعار الحكمة" onerror="this.style.display='none'" />
+          شركة الحكمة للتجهيزات الطبية
+        </a>
+
+        <div class="dropdown">
+          <button class="dropdown-toggle" type="button" id="categoriesDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-bars"></i> جميع التصنيفات
+          </button>
+
+          <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+            <li><a class="dropdown-item" href="all-products.html"><i class="fas fa-th-list"></i> عرض جميع المنتجات</a></li>
+            <li><a class="dropdown-item" href="الاكثر مبيعا.html"><i class="fas fa-crown"></i> الأكثر مبيعاً</a></li>
+            <li><a class="dropdown-item" href="عروض الحكمة.html"><i class="fas fa-fire"></i> عروض الحكمة</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li class="dropdown-header"><i class="fas fa-tags"></i> عروض أجهزة الحكمة</li>
+            <li><a class="dropdown-item" href="عروض اجهزة عد الدم.html"><i class="fas fa-microscope"></i> عروض اجهزة عد الدم</a></li>
+            <li><a class="dropdown-item" href="عروض اجهزة كيمياء.html"><i class="fas fa-vial"></i> عروض اجهزة الكيمياء</a></li>
+            <li><a class="dropdown-item" href="عروض اجهزة المعمل الاساسية.html"><i class="fas fa-flask"></i> عروض اجهزة المعمل الاساسية</a></li>
+            <li><a class="dropdown-item" href="قسم المستعمل.html"><i class="fas fa-undo-alt"></i> عروض اجهزة معامل مستعملة بالضمان</a></li>
+            <li><a class="dropdown-item" href="صيانة وقطع غيار.html"><i class="fas fa-tools"></i> عروض الصيانة وقطع الغيار</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li class="dropdown-header"><i class="fas fa-layer-group"></i> أقسام الأجهزة</li>
+            <li><a class="dropdown-item" href="املاح.html"><i class="fas fa-bolt"></i> اجهزة أملاح</a></li>
+            <li><a class="dropdown-item" href="اليزا.html"><i class="fas fa-table"></i> اجهزة إليزا</a></li>
+            <li><a class="dropdown-item" href="التنفس.html"><i class="fas fa-lungs"></i> اجهزة التنفس</a></li>
+            <li><a class="dropdown-item" href="poc.html"><i class="fas fa-bolt"></i> اجهزة POC</a></li>
+            <li><a class="dropdown-item" href="سونار.html"><i class="fas fa-wave-square"></i> اجهزة السونار</a></li>
+            <li><a class="dropdown-item" href="سنترفيوج.html"><i class="fas fa-sync-alt"></i> سنترفيوج</a></li>
+            <li><a class="dropdown-item" href="cbc-devices.html"><i class="fas fa-x-ray"></i> اجهزة أشعة</a></li>
+            <li><a class="dropdown-item" href="ميكروسكوب.html"><i class="fas fa-microscope"></i> اجهزة ميكروسكوب</a></li>
+            <li><a class="dropdown-item" href="هرمونات.html"><i class="fas fa-dna"></i> اجهزة هرمونات</a></li>
+            <li><a class="dropdown-item" href="coagulation-devices.html"><i class="fas fa-clock"></i> اجهزة تحليل سيولة</a></li>
+            <li><a class="dropdown-item" href="تقطير المياه.html"><i class="fas fa-water"></i> اجهزة تقطير المياه</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li class="dropdown-header"><i class="fas fa-boxes-stacked"></i> المستهلكات والمحاليل</li>
+            <li><a class="dropdown-item" href="محاليل كيمياء.html"><i class="fas fa-flask"></i> محاليل كيمياء</a></li>
+            <li><a class="dropdown-item" href="مستلزمات معملية.html"><i class="fas fa-syringe"></i> مستلزمات معملية</a></li>
+            <li><a class="dropdown-item" href="اختبارات سريعة.html"><i class="fas fa-bolt"></i> اختبارات سريعة</a></li>
+            <li><a class="dropdown-item" href="semen-analysis.html"><i class="fas fa-flask"></i> تحليل السائل المنوي</a></li>
+            <li><a class="dropdown-item" href="protein-analysis.html"><i class="fas fa-dna"></i> تحليل بروتينات</a></li>
+            <li><a class="dropdown-item" href="محاليل فاين كير.html"><i class="fas fa-heartbeat"></i> محاليل فاين كير</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li><a class="dropdown-item" href="اراء.html"><i class="fas fa-star"></i> آراء العملاء</a></li>
+            <li><a class="dropdown-item" href="contact.html"><i class="fas fa-phone"></i> تواصل معنا</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <div class="search-box">
+          <input type="text" placeholder="ابحث في الأكثر مبيعاً" id="searchInput" oninput="performSearch()">
+          <button class="search-btn" onclick="performSearch()">
+            <i class="fas fa-search"></i> بحث
+          </button>
+        </div>
+
+        <a class="customer-service" href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9" target="_blank">
+          <i class="fas fa-headset"></i> خدمة العملاء
+        </a>
+
+        <div class="theme-icons">
+          <button class="icon-btn" onclick="toggleLanguage()" title="تغيير اللغة">
+            <i class="fas fa-globe"></i>
+          </button>
+          <button class="icon-btn" onclick="toggleDarkMode()" title="الوضع الداكن/الفاتح">
+            <i class="fas fa-moon" id="darkModeIcon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1><i class="fas fa-crown ms-2"></i> الأكثر مبيعاً</h1>
+      <p>أكثر المنتجات مبيعاً وطلباً من عملائنا الكرام</p>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="section-title">
+        <h2>منتجات الأكثر مبيعاً</h2>
+        <p>اختاري المنتج المناسب واطلبي تفاصيل السعر والتوريد عبر واتساب</p>
+      </div>
+
+      <div class="row g-4" id="productsGrid">
+        
+
+        <!-- 1. Anti-b Monoclonal 200 ml - Spectrum -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a1.webp" alt="Anti-b Monoclonal" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>Anti-b Monoclonal 200 ml</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Spectrum</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+Anti-b+Monoclonal+200+ml" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 2. CHOLESTEROL -LQ CHOD-POD Enz-Color 2×50 ml - بدون علامة -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a2.webp" alt="CHOLESTEROL LQ" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>CHOLESTEROL -LQ CHOD-POD Enz-Color 2×50 ml</h5>
+            <!-- تم حذف سطر العلامة التجارية -->
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+CHOLESTEROL+LQ" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. Cholesterol CHOD-PAP (Single Reagent) 2*25 - بدون علامة -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a3.webp" alt="Cholesterol CHOD-PAP" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>Cholesterol CHOD-PAP (Single Reagent) 2*25</h5>
+            <!-- تم حذف سطر العلامة التجارية -->
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+Cholesterol+CHOD-PAP" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 4. Hcg Abon 40 test - Abon -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a4.webp" alt="Hcg Abon" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>Hcg Abon 40 test</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Abon</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+Hcg+Abon+40+test" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 5. انابيب اديتا xinile - Xinile -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a5.webp" alt="انابيب اديتا" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>انابيب اديتا xinile</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Xinile</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+انابيب+اديتا+xinile" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 6. باكة جهاز أملاح كورنلي الأصلية - Cornley -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a6.webp" alt="باكة جهاز أملاح كورنلي" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>باكة جهاز أملاح كورنلي الأصلية</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Cornley</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+باكة+جهاز+أملاح+كورنلي" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 7. باكة جهاز غازات سنساكور - Sensacore -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a7.webp" alt="باكة جهاز غازات سنساكور" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>باكة جهاز غازات سنساكور Sensacore ABG Reagents</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Sensacore</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+باكة+جهاز+غازات+سنساكور" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 8. جهاز CBC Bioline 6500 - Bioline -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a8.webp" alt="جهاز CBC Bioline 6500" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز CBC Bioline 6500</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Bioline</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+CBC+Bioline+6500" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 9. جهاز CBC Diagon D-cell 60 - Diagon -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a9.webp" alt="جهاز CBC Diagon D-cell 60" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز CBC Diagon D-cell 60</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Diagon</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+CBC+Diagon+D-cell+60" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 10. جهاز CBC Hemax 330 plus - Hemax -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a10.webp" alt="جهاز CBC Hemax 330 plus" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز CBC Hemax 330 plus</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Hemax</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+CBC+Hemax+330+plus" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 11. جهاز CBC Mindray BC-21S - Mindray -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a11.webp" alt="جهاز CBC Mindray BC-21S" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز CBC Mindray BC-21S</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Mindray</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+CBC+Mindray+BC-21S" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 12. جهاز CBC PH-70 - PH -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a12.webp" alt="جهاز CBC PH-70" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز CBC PH-70</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: PH</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+CBC+PH-70" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 13. جهاز POC hipro A1 - Hipro -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a13.webp" alt="جهاز POC hipro A1" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز POC hipro A1</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Hipro</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+POC+hipro+A1" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 14. جهاز إلكتروليت كورنلي AFT-C - Cornley -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a14.webp" alt="جهاز إلكتروليت كورنلي" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز إلكتروليت كورنلي أحدث إصدار Cornley AFT-C</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Cornley</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+إلكتروليت+كورنلي+AFT-C" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 15. جهاز البروتينات هيبرو - Hipro -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a15.webp" alt="جهاز البروتينات هيبرو" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز البروتينات هيبرو Hipro Hurricane</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Hipro</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+البروتينات+هيبرو" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 16. جهاز الهرمونات اكري ACCRE 6 - ACCRE -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a16.webp" alt="جهاز الهرمونات اكري" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز الهرمونات الاتوميشن اكري ACCRE 6</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: ACCRE</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+الهرمونات+اكري+ACCRE+6" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 17. جهاز الهرمونات mindray CL-960i - Mindray -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a17.webp" alt="جهاز الهرمونات mindray" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز الهرمونات الاتوميشن ميندراى mindray CL-960i</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Mindray</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+الهرمونات+Mindray+CL-960i" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 18. جهاز تحليل السائل المنوي MiraCasa - MiraLab -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a18.webp" alt="جهاز MiraCasa" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز تحليل السائل المنوي من ميرالاب MiraCasa</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: MiraLab</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+MiraCasa" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 19. جهاز تحليل سيولة الدم CoaDATA 504 - CoaDATA -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a19.webp" alt="جهاز CoaDATA 504" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز تحليل سيولة الدم CoaDATA 504</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: CoaDATA</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+CoaDATA+504" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 20. جهاز تحليل غازات الدم Edan i15 - Edan -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a20.webp" alt="جهاز Edan i15" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز تحليل غازات الدم ABG ايدان Edan i15</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Edan</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+Edan+i15" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 21. جهاز كيمياء الدم AGD 2020 - AGD -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a21.webp" alt="جهاز AGD 2020" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز كيمياء الدم AGD 2020</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: AGD</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+AGD+2020" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 22. جهاز كيمياء الدم BioSystems BTS - BioSystems -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a22.webp" alt="جهاز BioSystems" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز كيمياء الدم BioSystems BTS</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: BioSystems</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+BioSystems+BTS" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 23. جهاز كيمياء الدم Mindray BA-88A - Mindray -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a23.webp" alt="جهاز Mindray BA-88A" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز كيمياء الدم Mindray BA-88A</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Mindray</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+Mindray+BA-88A" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 24. جهاز كيمياء الدم Mindray BS-230 - Mindray -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a24.webp" alt="جهاز Mindray BS-230" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز كيمياء الدم Mindray BS-230</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Mindray</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+Mindray+BS-230" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 25. جهاز كيمياء الدم Mindray BS-430 - Mindray -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a25.webp" alt="جهاز Mindray BS-430" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز كيمياء الدم mindray BS-430</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Mindray</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+Mindray+BS-430" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 26. جهاز كيمياء الدم ROBONIK Prietest - Robonik -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a26.webp" alt="جهاز ROBONIK" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جهاز كيمياء الدم ROBONIK Prietest touch Plus</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Robonik</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جهاز+ROBONIK+Prietest" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 27. جوانتي لاتكس طبي - بدون علامة -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a27.webp" alt="جوانتي لاتكس" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>جوانتي لاتكس طبي</h5>
+            <!-- تم حذف سطر العلامة التجارية -->
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+جوانتي+لاتكس+طبي" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 28. سنترفيوج 8 عيون Centrifuge TD4 - Centrifuge -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a28.webp" alt="سنترفيوج TD4" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>سنترفيوج 8 عيون Centrifuge TD4</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Centrifuge</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+سنترفيوج+8+عيون+TD4" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 29. سنترفيوج ايزى لاب C-4001 - Easy Lab -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a29.webp" alt="سنترفيوج ايزى لاب" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>سنترفيوج ايزى لاب 6 عيون Centrifuge Easy Lab C-4001</h5>
+            <p class="brand-name"><i class="fas fa-tag"></i> العلامة التجارية: Easy Lab</p>
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+سنترفيوج+Easy+Lab+C-4001" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+        <!-- 30. شريحة عد الماني - بدون علامة -->
+        <div class="col-lg-3 col-md-4 col-6 reveal">
+          <div class="product-card">
+            <img src="a30.webp" alt="شريحة عد الماني" loading="lazy" onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=Best+Seller\';" />
+            <h5>شريحة عد الماني</h5>
+            <!-- تم حذف سطر العلامة التجارية -->
+            <p class="price-text"><i class="fas fa-phone"></i> لمعرفة السعر تحدث مع المورد</p>
+            <a href="https://wa.me/201003432587?text=استفسار+عن+شريحة+عد+الماني" target="_blank" class="btn-whatsapp-offer">
+              <i class="fab fa-whatsapp"></i> تواصل مع المورد
+            </a>
+          </div>
+        </div>
+
+       
+
+      
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-custom">
+    <div class="container text-center">
+      <h5>شركة الحكمة للتجهيزات الطبية</h5>
+      <p>بيع وصيانة الأجهزة الطبية والمعملية والمستلزمات الطبية</p>
+
+      <div class="footer-links mb-3">
+        <a href="index.html">الرئيسية</a>
+        <a href="عروض الحكمة.html">عروض الحكمة</a>
+        <a href="all-products.html">المنتجات</a>
+        <a href="صيانة وقطع غيار.html">الصيانة</a>
+        <a href="اراء.html">آراء العملاء</a>
+        <a href="contact.html">تواصل معنا</a>
+      </div>
+
+      <div class="social-icons mb-3">
+        <a href="https://www.facebook.com/profile.php?id=100065119627662" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/201003432587" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:elhekm.luxor@gmail.com"><i class="fas fa-envelope"></i></a>
+        <a href="tel:01021141996"><i class="fas fa-phone"></i></a>
+      </div>
+
+      <hr>
+      <div class="d-flex justify-content-between align-items-center flex-wrap">
+        <p class="copy mb-0">جميع الحقوق محفوظة &copy; 2026 شركة الحكمة للمستلزمات الطبية</p>
+        <p class="copy mb-0"><i class="fas fa-phone ms-1"></i> 01021141996</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D9%83%D8%AB%D8%B1%20%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D9%8B" target="_blank" class="whatsapp-float">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    function performSearch() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.querySelectorAll('.product-card').forEach(card => {
+        const col = card.closest('.col-lg-3');
+        col.style.display = card.innerText.toLowerCase().includes(query) ? '' : 'none';
+      });
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const icon = document.getElementById('darkModeIcon');
+      icon.className = document.body.classList.contains('dark-mode') ? 'fas fa-sun' : 'fas fa-moon';
+    }
+
+    let isArabic = true;
+    function toggleLanguage() {
+      isArabic = !isArabic;
+
+      if (isArabic) {
+        document.documentElement.lang = 'ar';
+        document.documentElement.dir = 'rtl';
+        document.querySelector('.search-box input').placeholder = 'ابحث في الأكثر مبيعاً';
+        document.querySelector('.search-box .search-btn').innerHTML = '<i class="fas fa-search"></i> بحث';
+        document.querySelector('.customer-service').innerHTML = '<i class="fas fa-headset"></i> خدمة العملاء';
+        document.querySelector('.main-navbar .dropdown-toggle').innerHTML = '<i class="fas fa-bars"></i> جميع التصنيفات';
+        document.querySelector('.page-header h1').innerHTML = '<i class="fas fa-crown ms-2"></i> الأكثر مبيعاً';
+        document.querySelector('.page-header p').textContent = 'أكثر المنتجات مبيعاً وطلباً من عملائنا الكرام';
+        document.title = 'الأكثر مبيعاً - الحكمة الطبية';
+      } else {
+        document.documentElement.lang = 'en';
+        document.documentElement.dir = 'ltr';
+        document.querySelector('.search-box input').placeholder = 'Search best sellers';
+        document.querySelector('.search-box .search-btn').innerHTML = '<i class="fas fa-search"></i> Search';
+        document.querySelector('.customer-service').innerHTML = '<i class="fas fa-headset"></i> Customer Service';
+        document.querySelector('.main-navbar .dropdown-toggle').innerHTML = '<i class="fas fa-bars"></i> All Categories';
+        document.querySelector('.page-header h1').innerHTML = '<i class="fas fa-crown ms-2"></i> Best Sellers';
+        document.querySelector('.page-header p').textContent = 'Most popular and requested products from our valued customers';
+        document.title = 'Best Sellers - Alhekma Medical';
+      }
+    }
+
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.15 });
+    revealElements.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
