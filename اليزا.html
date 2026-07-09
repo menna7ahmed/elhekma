@@ -673,48 +673,120 @@
           left: 18px;
         }
       }
+      .main-navbar .container {
+        flex-wrap: wrap;
+      }
+
+      .main-navbar .navbar-toggler {
+        border: 2px solid #062527;
+        border-radius: 10px;
+        padding: 6px 10px;
+      }
+
+      .main-navbar .navbar-toggler:focus {
+        box-shadow: 0 0 0 0.2rem rgba(6, 37, 39, 0.25);
+      }
+
+      .categories-wrapper {
+        order: 3;
+        width: 100%;
+      }
+
+      @media (min-width: 992px) {
+        .categories-wrapper {
+          width: auto;
+          order: 0;
+        }
+        .navbar-collapse {
+          flex-grow: 1;
+        }
+      }
+
+      /* موبايل: كل عنصر ياخد سطر لوحده وميعملش overflow */
+      @media (max-width: 991.98px) {
+        .navbar-collapse {
+          margin-top: 12px;
+        }
+        .categories-wrapper.dropdown {
+          position: static;
+        }
+
+        .categories-wrapper .dropdown-menu {
+          position: static !important;
+          inset: auto !important;
+          transform: none !important;
+          float: none;
+          width: 100% !important;
+          max-width: 100% !important;
+          margin-top: 8px;
+        }
+        .dropdown-menu {
+          min-width: unset;
+          width: 100%;
+          max-width: calc(100vw - 2rem);
+        }
+        .customer-service {
+          display: block;
+          text-align: center;
+          margin: 12px 0 !important;
+        }
+        .theme-icons {
+          display: flex;
+          justify-content: center;
+          gap: 10px;
+          margin-top: 8px;
+        }
+      }
+
     </style>
   </head>
 
   <body>
+    <!-- الشريط العلوي (يختفي على الهواتف) -->
     <nav class="top-navbar">
       <div
         class="container d-flex justify-content-between align-items-center flex-wrap"
       >
         <div class="d-flex flex-wrap">
-          <a href="index.html"
-            ><i class="fas fa-hospital ms-1"></i> الصفحة الرئيسية</a
-          >
+          <a href="index.html"><i class="fas fa-hospital ms-1"></i> الرئيسية</a>
           <a href="عروض الحكمة.html"
             ><i class="fas fa-fire ms-1"></i> عروض الحكمة</a
           >
           <a href="قسم المستعمل.html"
-            ><i class="fas fa-undo-alt ms-1"></i> قسم المستعمل</a
+            ><i class="fas fa-undo-alt ms-1"></i> المستعمل</a
           >
           <a href="صيانة وقطع غيار.html"
-            ><i class="fas fa-wrench ms-1"></i> طلب صيانة</a
+            ><i class="fas fa-wrench ms-1"></i> صيانة</a
           >
-          <a href="contact.html"
-            ><i class="fas fa-phone ms-1"></i> تواصل معنا</a
-          >
-          <a href="اراء.html"><i class="fas fa-star ms-1"></i> آراء العملاء</a>
+          <a href="contact.html"><i class="fas fa-phone ms-1"></i> تواصل</a>
+          <a href="اراء.html"><i class="fas fa-star ms-1"></i> آراء</a>
         </div>
       </div>
     </nav>
 
+    <!-- الشريط الرئيسي -->
     <nav class="main-navbar navbar navbar-expand-lg">
-      <div class="container">
-        <div class="d-flex align-items-center" style="gap: 10px">
-          <a class="navbar-brand" href="index.html">
-            <img
-              src="لوجو الحكمة.jpeg"
-              alt="شعار الحكمة"
-              onerror="this.style.display = 'none'"
-            />
-            شركة الحكمة
-          </a>
+      <div class="container d-flex align-items-center justify-content-between">
+        <a class="navbar-brand" href="index.html">
+          <img
+            src="لوجو الحكمة.jpeg"
+            alt="شعار الحكمة"
+            onerror="this.style.display = 'none'"
+          />
+          شركة الحكمة
+        </a>
 
-          <div class="dropdown">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <div class="dropdown categories-wrapper my-2 my-lg-0">
             <button
               class="dropdown-toggle"
               type="button"
@@ -881,18 +953,7 @@
               </li>
             </ul>
           </div>
-        </div>
 
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#mainNavbar"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNavbar">
           <div class="search-box">
             <input
               type="text"
@@ -955,7 +1016,7 @@
                 src="e1.webp"
                 alt="CA-200 Microplate Elisa Washer"
                 loading="lazy"
-                onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device\';"
+                onerror="this.src='https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device';"
               />
               <h5>جهاز إليزا CA-200 Microplate Elisa Washer</h5>
               <p class="brand-name">
@@ -985,7 +1046,7 @@
                 src="e2.webp"
                 alt="CA-2000 Microplate Elisa Reader"
                 loading="lazy"
-                onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device\';"
+                onerror="this.src='https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device';"
               />
               <h5>جهاز إليزا CA-2000 Microplate Elisa Reader</h5>
               <p class="brand-name">
@@ -1015,7 +1076,7 @@
                 src="e3.webp"
                 alt="ChroMate 4300 Microplate Elisa Reader"
                 loading="lazy"
-                onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device\';"
+                onerror="this.src='https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device';"
               />
               <h5>جهاز إليزا ChroMate 4300 Microplate Elisa Reader</h5>
               <p class="brand-name">
@@ -1045,7 +1106,7 @@
                 src="e4.webp"
                 alt="DIA2000 Microplate Elisa Reader"
                 loading="lazy"
-                onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device\';"
+                onerror="this.src='https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device';"
               />
               <h5>جهاز إليزا DIA2000 Microplate Elisa Reader</h5>
               <p class="brand-name">
@@ -1075,7 +1136,7 @@
                 src="e5.webp"
                 alt="DIA3000 Microplate Elisa Washer"
                 loading="lazy"
-                onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device\';"
+                onerror="this.src='https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device';"
               />
               <h5>جهاز إليزا DIA3000 Microplate Elisa Washer</h5>
               <p class="brand-name">
@@ -1104,7 +1165,7 @@
                 src="e6.webp"
                 alt="ELAN 30s"
                 loading="lazy"
-                onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device\';"
+                onerror="this.src='https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device';"
               />
               <h5>جهاز إليزا ELAN 30s</h5>
               <p class="brand-name">
@@ -1134,7 +1195,7 @@
                 src="e7.webp"
                 alt="LisaScan EM Microplate Elisa Reader"
                 loading="lazy"
-                onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device\';"
+                onerror="this.src='https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device';"
               />
               <h5>جهاز إليزا LisaScan EM Microplate Elisa Reader</h5>
               <p class="brand-name">
@@ -1160,11 +1221,11 @@
           <!-- 8. Microlisa Strip Reader - Microlab -->
           <div class="col-lg-3 col-md-4 col-6 reveal">
             <div class="product-card">
-              <img
+           <img
                 src="e8.webp"
                 alt="Microlisa Strip Reader"
                 loading="lazy"
-                onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device\';"
+                onerror="this.src='https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device';"
               />
               <h5>جهاز إليزا Microlisa Strip Reader</h5>
               <p class="brand-name">
@@ -1194,7 +1255,7 @@
                 src="e9.webp"
                 alt="NEXgen Microplate Elisa Reader"
                 loading="lazy"
-                onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device\';"
+                onerror="this.src='https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device';"
               />
               <h5>جهاز إليزا NEXgen Microplate Elisa Reader</h5>
               <p class="brand-name">
@@ -1224,7 +1285,7 @@
                 src="e10.webp"
                 alt="Readwell Touch Microplate Elisa Reader"
                 loading="lazy"
-                onerror="this.src=\'https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device\';"
+                onerror="this.src='https://placehold.co/600x420/e8f4f5/062527?text=ELISA+Device';"
               />
               <h5>جهاز إليزا Readwell Touch Microplate Elisa Reader</h5>
               <p class="brand-name">
