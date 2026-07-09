@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>جميع المنتجات - الحكمة الطبية</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      font-family:'Cairo', sans-serif;
+      padding-top:120px;
+      overflow-x:hidden;
+      color:#222;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(79,195,247,.22), transparent 28%),
+        radial-gradient(circle at 90% 12%, rgba(6,37,39,.14), transparent 30%),
+        radial-gradient(circle at 75% 86%, rgba(37,211,102,.09), transparent 28%),
+        linear-gradient(135deg,#f8fbfc 0%,#edf7f8 45%,#fff 100%);
+      transition:.3s;
+    }
+
+    a { text-decoration:none; }
+
+    body::before {
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        url("https://cdn-icons-png.flaticon.com/512/2966/2966486.png"),
+        url("https://cdn-icons-png.flaticon.com/512/4320/4320337.png"),
+        url("https://cdn-icons-png.flaticon.com/512/3022/3022567.png"),
+        url("https://cdn-icons-png.flaticon.com/512/4149/4149672.png");
+      background-size:95px,85px,90px,75px;
+      background-position:6% 24%,93% 42%,13% 83%,82% 78%;
+      background-repeat:no-repeat;
+      opacity:.05;
+      pointer-events:none;
+      z-index:-2;
+      animation:medicalFloat 10s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-3;
+      background:
+        linear-gradient(90deg, rgba(6,37,39,.04) 1px, transparent 1px),
+        linear-gradient(rgba(6,37,39,.04) 1px, transparent 1px);
+      background-size:48px 48px;
+      mask-image:radial-gradient(circle at center,#000 0%,transparent 75%);
+    }
+
+    @keyframes medicalFloat {
+      from { transform:translateY(0) scale(1); }
+      to { transform:translateY(-25px) scale(1.02); }
+    }
+
+    .top-navbar {
+      background:#062527;
+      color:#fff;
+      padding:8px 0;
+      font-size:.85rem;
+      position:fixed;
+      top:0;
+      right:0;
+      left:0;
+      z-index:1050;
+      border-bottom:2px solid #fff;
+    }
+
+    .top-navbar a {
+      color:rgba(255,255,255,.9);
+      margin:0 8px;
+      font-weight:600;
+      font-size:.82rem;
+      white-space:nowrap;
+      transition:.3s;
+    }
+
+    .top-navbar a:hover { color:#4fc3f7; }
+
+    .main-navbar {
+      background:rgba(255,255,255,.94);
+      backdrop-filter:blur(14px);
+      box-shadow:0 8px 30px rgba(6,37,39,.12);
+      padding:12px 0;
+      position:fixed;
+      top:38px;
+      right:0;
+      left:0;
+      z-index:1040;
+    }
+
+    .navbar-brand {
+      font-weight:800;
+      color:#062527!important;
+      font-size:1.45rem;
+      display:flex;
+      align-items:center;
+    }
+
+    .navbar-brand img {
+      max-height:50px;
+      margin-left:10px;
+      border-radius:10px;
+    }
+
+    .dropdown-toggle {
+      background:linear-gradient(135deg,#062527,#0a5c61);
+      color:#fff;
+      border:none;
+      padding:9px 20px;
+      border-radius:50px;
+      font-weight:800;
+      box-shadow:0 8px 20px rgba(6,37,39,.25);
+      transition:.3s;
+    }
+
+    .dropdown-toggle:hover {
+      transform:translateY(-2px);
+      box-shadow:0 12px 26px rgba(6,37,39,.30);
+    }
+
+    .dropdown-menu {
+      padding:10px 0;
+      border:none;
+      box-shadow:0 15px 45px rgba(0,0,0,.16);
+      border-radius:18px;
+      min-width:300px;
+      max-height:520px;
+      overflow-y:auto;
+    }
+
+    .dropdown-item {
+      padding:10px 25px;
+      font-weight:600;
+      border-right:3px solid transparent;
+      transition:.25s;
+    }
+
+    .dropdown-item:hover {
+      background:#e8f4f5;
+      color:#062527;
+      border-right-color:#062527;
+    }
+
+    .dropdown-item i,
+    .dropdown-header i {
+      margin-left:10px;
+      color:#062527;
+      width:22px;
+      text-align:center;
+    }
+
+    .dropdown-header {
+      font-weight:800;
+      color:#062527;
+      background:#f0f7f7;
+      padding:10px 25px;
+      border-right:3px solid #062527;
+    }
+
+    .search-box {
+      display:flex;
+      align-items:center;
+      flex:1;
+      max-width:430px;
+      margin:0 15px;
+    }
+
+    .search-box input {
+      border-radius:50px 0 0 50px;
+      padding:9px 18px;
+      border:2px solid #dce8e9;
+      border-left:none;
+      background:#f8fafa;
+      width:100%;
+      outline:none;
+      transition:.3s;
+    }
+
+    .search-box input:focus {
+      border-color:#062527;
+      background:#fff;
+    }
+
+    .search-btn {
+      border-radius:0 50px 50px 0;
+      background:#062527;
+      color:#fff;
+      border:2px solid #062527;
+      padding:9px 20px;
+      font-weight:800;
+      white-space:nowrap;
+      transition:.3s;
+    }
+
+    .search-btn:hover {
+      background:#0a5c61;
+      border-color:#0a5c61;
+    }
+
+    .customer-service {
+      font-weight:800;
+      color:#062527;
+      white-space:nowrap;
+      margin-right:12px;
+      transition:.3s;
+    }
+
+    .customer-service:hover {
+      color:#25d366;
+      transform:translateY(-2px);
+    }
+
+    .icon-btn {
+      background:#eef7f8;
+      border:none;
+      color:#062527;
+      width:38px;
+      height:38px;
+      border-radius:50%;
+      margin-right:7px;
+      transition:.3s;
+    }
+
+    .icon-btn:hover {
+      background:#062527;
+      color:#fff;
+      transform:scale(1.1);
+    }
+
+    .page-header {
+      position:relative;
+      overflow:hidden;
+      background:
+        linear-gradient(135deg,rgba(6,37,39,.96),rgba(10,72,76,.93)),
+        url("https://images.unsplash.com/photo-1581093458791-9d15482442f6?auto=format&fit=crop&w=1600&q=80");
+      background-size:cover;
+      background-position:center;
+      color:#fff;
+      padding:90px 0 70px;
+      text-align:center;
+      margin-top:70px;
+    }
+
+    .page-header::before {
+      content:"";
+      position:absolute;
+      width:330px;
+      height:330px;
+      background:rgba(79,195,247,.18);
+      border-radius:50%;
+      top:-115px;
+      left:-90px;
+      filter:blur(5px);
+      animation:glowMove 5s ease-in-out infinite alternate;
+    }
+
+    .page-header::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:linear-gradient(45deg,rgba(255,255,255,.055) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.055) 50%,rgba(255,255,255,.055) 75%,transparent 75%,transparent);
+      background-size:34px 34px;
+      opacity:.22;
+    }
+
+    @keyframes glowMove {
+      from { transform:scale(1); opacity:.5; }
+      to { transform:scale(1.25); opacity:1; }
+    }
+
+    .page-header .container { position:relative; z-index:2; }
+    .page-header h1 { font-weight:800; font-size:2.8rem; text-shadow:0 8px 25px rgba(0,0,0,.25); }
+    .page-header p { font-size:1.2rem; opacity:.95; }
+
+    .categories-grid { padding:65px 0 45px; }
+    .section-title { text-align:center; margin-bottom:38px; }
+    .section-title h2 { color:#062527; font-weight:800; margin-bottom:8px; }
+    .section-title p { color:#666; font-weight:600; }
+
+    .category-link { display:block; height:100%; }
+    .category-card {
+      height:100%;
+      position:relative;
+      overflow:hidden;
+      background:rgba(255,255,255,.95);
+      border-radius:24px;
+      border:1px solid rgba(6,37,39,.09);
+      box-shadow:0 14px 35px rgba(6,37,39,.11);
+      transition:.45s cubic-bezier(.4,0,.2,1);
+      backdrop-filter:blur(10px);
+    }
+
+    .category-card::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg,rgba(79,195,247,.18),transparent 45%);
+      opacity:0;
+      transition:.4s;
+      z-index:1;
+    }
+
+    .category-card:hover::before { opacity:1; }
+    .category-card:hover {
+      transform:translateY(-12px) scale(1.02);
+      border-color:rgba(24,195,214,.65);
+      box-shadow:0 24px 60px rgba(6,37,39,.22),0 0 26px rgba(24,195,214,.18);
+    }
+
+    .category-img { height:145px; overflow:hidden; position:relative; }
+    .category-img img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:.55s ease;
+    }
+
+    .category-card:hover .category-img img { transform:scale(1.13) rotate(1deg); }
+
+    .category-img::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,rgba(6,37,39,.65),transparent);
+    }
+
+    .category-icon {
+      position:absolute;
+      bottom:-27px;
+      right:22px;
+      width:58px;
+      height:58px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#062527,#0a5c61);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.55rem;
+      box-shadow:0 10px 25px rgba(6,37,39,.3);
+      z-index:3;
+      transition:.4s;
+    }
+
+    .category-card:hover .category-icon {
+      transform:rotate(8deg) scale(1.08);
+      box-shadow:0 0 30px rgba(79,195,247,.55);
+    }
+
+    .category-content {
+      position:relative;
+      z-index:2;
+      padding:40px 20px 22px;
+    }
+
+    .category-content h5 {
+      color:#062527;
+      font-weight:800;
+      font-size:1rem;
+      margin-bottom:8px;
+      line-height:1.5;
+    }
+
+    .category-content p {
+      color:#666;
+      font-size:.84rem;
+      margin-bottom:16px;
+      min-height:42px;
+    }
+
+    .category-btn {
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      color:#062527;
+      background:#e8f4f5;
+      border:1px solid rgba(6,37,39,.11);
+      padding:8px 15px;
+      border-radius:50px;
+      font-weight:800;
+      font-size:.84rem;
+      transition:.3s;
+    }
+
+    .category-card:hover .category-btn {
+      background:#062527;
+      color:#fff;
+      transform:translateX(-4px);
+    }
+
+    .footer-custom {
+      background:#062527;
+      color:#fff;
+      padding:45px 0 20px;
+      margin-top:55px;
+    }
+
+    .footer-links a {
+      color:rgba(255,255,255,.75);
+      margin:0 10px;
+      font-size:.9rem;
+      transition:.3s;
+    }
+
+    .footer-links a:hover { color:#4fc3f7; }
+
+    .social-icons a {
+      display:inline-flex;
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      align-items:center;
+      justify-content:center;
+      background:rgba(255,255,255,.1);
+      color:#fff;
+      margin:0 5px;
+      transition:.3s;
+    }
+
+    .social-icons a:hover {
+      background:#4fc3f7;
+      color:#062527;
+      transform:translateY(-4px);
+    }
+
+    .copy { color:rgba(255,255,255,.55); font-size:.85rem; }
+
+    .whatsapp-float {
+      position:fixed;
+      bottom:25px;
+      left:25px;
+      background:#25d366;
+      color:#fff;
+      width:62px;
+      height:62px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:2.4rem;
+      box-shadow:0 5px 25px rgba(37,211,102,.5);
+      z-index:999;
+      transition:.3s;
+    }
+
+    .whatsapp-float:hover { transform:scale(1.1); color:#fff; }
+
+    .reveal {
+      opacity:0;
+      transform:translateY(35px);
+      transition:.75s ease;
+    }
+
+    .reveal.active {
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    body.dark-mode {
+      background:#101415;
+      color:#e0e0e0;
+    }
+
+    body.dark-mode .top-navbar {
+      background:#0a1a1c;
+      border-bottom-color:#333;
+    }
+
+    body.dark-mode .main-navbar,
+    body.dark-mode .category-card {
+      background:rgba(30,30,30,.94);
+      color:#e0e0e0;
+    }
+
+    body.dark-mode .navbar-brand,
+    body.dark-mode .customer-service,
+    body.dark-mode .section-title h2,
+    body.dark-mode .category-content h5 {
+      color:#4fc3f7!important;
+    }
+
+    body.dark-mode .category-content p,
+    body.dark-mode .section-title p { color:#bbb; }
+    body.dark-mode .dropdown-menu { background:#252525; }
+    body.dark-mode .dropdown-item { color:#eee; }
+    body.dark-mode .dropdown-item:hover { background:#333; color:#4fc3f7; }
+    body.dark-mode .search-box input { background:#2d2d2d; border-color:#444; color:#e0e0e0; }
+    body.dark-mode .icon-btn { color:#4fc3f7; background:#2d2d2d; }
+
+    @media (max-width:992px) {
+      body { padding-top:95px; }
+      .top-navbar { display:none; }
+      .main-navbar { top:0; }
+      .search-box { max-width:100%; margin:15px 0; }
+      .page-header { margin-top:55px; padding:65px 0 45px; }
+      .page-header h1 { font-size:2.2rem; }
+    }
+
+    @media (max-width:768px) {
+      .navbar-brand { font-size:1.05rem; }
+      .navbar-brand img { max-height:34px; }
+      .dropdown-toggle { font-size:.75rem; padding:7px 12px; }
+      .page-header h1 { font-size:1.8rem; }
+      .page-header p { font-size:1rem; }
+      .category-img { height:130px; }
+      .category-content { padding:38px 15px 20px; }
+      .whatsapp-float { width:54px; height:54px; font-size:2rem; bottom:18px; left:18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="top-navbar">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap">
+      <div class="d-flex flex-wrap">
+        <a href="index.html"><i class="fas fa-hospital ms-1"></i> الصفحة الرئيسية</a>
+        <a href="عروض الحكمة.html"><i class="fas fa-fire ms-1"></i> عروض الحكمة</a>
+        <a href="قسم المستعمل.html"><i class="fas fa-undo-alt ms-1"></i> قسم المستعمل</a>
+        <a href="صيانة وقطع غيار.html"><i class="fas fa-wrench ms-1"></i> طلب صيانة</a>
+        <a href="contact.html"><i class="fas fa-phone ms-1"></i> تواصل معنا</a>
+        <a href="اراء.html"><i class="fas fa-star ms-1"></i> آراء العملاء</a>
+      </div>
+    </div>
+  </nav>
+
+  <nav class="main-navbar navbar navbar-expand-lg">
+    <div class="container">
+      <div class="d-flex align-items-center" style="gap:10px;">
+        <a class="navbar-brand" href="index.html">
+          <img src="لوجو الحكمة.jpeg" alt="شعار الحكمة" onerror="this.style.display='none'" />
+          شركة الحكمة للتجهيزات الطبية
+        </a>
+
+        <div class="dropdown">
+          <button class="dropdown-toggle" type="button" id="categoriesDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-bars"></i> جميع التصنيفات
+          </button>
+
+          <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+            <li><a class="dropdown-item" href="all-products.html"><i class="fas fa-th-list"></i> عرض جميع المنتجات</a></li>
+            <li><a class="dropdown-item" href="الاكثر مبيعا.html"><i class="fas fa-crown"></i> الأكثر مبيعاً</a></li>
+            <li><a class="dropdown-item" href="عروض الحكمة.html"><i class="fas fa-fire"></i> عروض الحكمة</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li class="dropdown-header"><i class="fas fa-tags"></i> عروض أجهزة الحكمة</li>
+            <li><a class="dropdown-item" href="عروض اجهزة عد الدم.html"><i class="fas fa-microscope"></i> عروض اجهزة عد الدم</a></li>
+            <li><a class="dropdown-item" href="عروض اجهزة كيمياء.html"><i class="fas fa-vial"></i> عروض اجهزة الكيمياء</a></li>
+            <li><a class="dropdown-item" href="عروض اجهزة المعمل الاساسية.html"><i class="fas fa-flask"></i> عروض اجهزة المعمل الاساسية</a></li>
+            <li><a class="dropdown-item" href="قسم المستعمل.html"><i class="fas fa-undo-alt"></i> عروض اجهزة معامل مستعملة بالضمان</a></li>
+            <li><a class="dropdown-item" href="صيانة وقطع غيار.html"><i class="fas fa-tools"></i> عروض الصيانة وقطع الغيار</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li class="dropdown-header"><i class="fas fa-layer-group"></i> أقسام الأجهزة</li>
+            <li><a class="dropdown-item" href="املاح.html"><i class="fas fa-bolt"></i> اجهزة أملاح</a></li>
+            <li><a class="dropdown-item" href="اليزا.html"><i class="fas fa-table"></i> اجهزة إليزا</a></li>
+            <li><a class="dropdown-item" href="التنفس.html"><i class="fas fa-lungs"></i> اجهزة التنفس</a></li>
+            <li><a class="dropdown-item" href="poc.html"><i class="fas fa-bolt"></i> اجهزة POC</a></li>
+            <li><a class="dropdown-item" href="سونار.html"><i class="fas fa-wave-square"></i> اجهزة السونار</a></li>
+            <li><a class="dropdown-item" href="سنترفيوج.html"><i class="fas fa-sync-alt"></i> سنترفيوج</a></li>
+            <li><a class="dropdown-item" href="cbc-devices.html"><i class="fas fa-x-ray"></i> اجهزة أشعة</a></li>
+            <li><a class="dropdown-item" href="ميكروسكوب.html"><i class="fas fa-microscope"></i> اجهزة ميكروسكوب</a></li>
+            <li><a class="dropdown-item" href="هرمونات.html"><i class="fas fa-dna"></i> اجهزة هرمونات</a></li>
+            <li><a class="dropdown-item" href="coagulation-devices.html"><i class="fas fa-clock"></i> اجهزة تحليل سيولة</a></li>
+            <li><a class="dropdown-item" href="تقطير المياه.html"><i class="fas fa-water"></i> اجهزة تقطير المياه</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li class="dropdown-header"><i class="fas fa-boxes-stacked"></i> المستهلكات والمحاليل</li>
+            <li><a class="dropdown-item" href="محاليل كيمياء.html"><i class="fas fa-flask"></i> محاليل كيمياء</a></li>
+            <li><a class="dropdown-item" href="مستلزمات معملية.html"><i class="fas fa-syringe"></i> مستلزمات معملية</a></li>
+            <li><a class="dropdown-item" href="اختبارات سريعة.html"><i class="fas fa-bolt"></i> اختبارات سريعة</a></li>
+            <li><a class="dropdown-item" href="semen-analysis.html"><i class="fas fa-flask"></i> تحليل السائل المنوي</a></li>
+            <li><a class="dropdown-item" href="protein-analysis.html"><i class="fas fa-dna"></i> تحليل بروتينات</a></li>
+            <li><a class="dropdown-item" href="محاليل فاين كير.html"><i class="fas fa-heartbeat"></i> محاليل فاين كير</a></li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li><a class="dropdown-item" href="اراء.html"><i class="fas fa-star"></i> آراء العملاء</a></li>
+            <li><a class="dropdown-item" href="contact.html"><i class="fas fa-phone"></i> تواصل معنا</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <div class="search-box">
+          <input type="text" placeholder="ابحث عن قسم أو منتج" id="searchInput" oninput="performSearch()">
+          <button class="search-btn" onclick="performSearch()">
+            <i class="fas fa-search"></i> بحث
+          </button>
+        </div>
+
+        <a class="customer-service" href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9" target="_blank">
+          <i class="fas fa-headset"></i> خدمة العملاء
+        </a>
+
+        <div class="theme-icons">
+          <button class="icon-btn" onclick="toggleDarkMode()" title="الوضع الداكن/الفاتح">
+            <i class="fas fa-moon" id="darkModeIcon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1><i class="fas fa-th-list ms-2"></i> جميع المنتجات</h1>
+      <p>تصفح جميع أقسام وتصنيفات شركة الحكمة للأجهزة والمستلزمات الطبية</p>
+    </div>
+  </section>
+
+  <section class="categories-grid">
+  <div class="container">
+    <div class="section-title">
+      <h2>أقسام الحكمة الطبية</h2>
+      <p>اختاري القسم المطلوب وشوفي المنتجات والعروض المتاحة</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="الاكثر مبيعا.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="مبيعا.jpg" alt="الأكثر مبيعاً">
+              <div class="category-icon"><i class="fas fa-crown"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>الأكثر مبيعاً</h5>
+              <p>أكثر الأجهزة والمستلزمات طلبًا من عملائنا.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="عروض اجهزة عد الدم.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1579154341098-e4e158cc7f55?auto=format&fit=crop&w=900&q=80" alt="أجهزة عد الدم">
+              <div class="category-icon"><i class="fas fa-microscope"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>أجهزة عد الدم</h5>
+              <p>أجهزة CBC ومعامل التحاليل بضمان وخدمة صيانة.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="عروض اجهزة كيمياء.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=900&q=80" alt="أجهزة كيمياء">
+              <div class="category-icon"><i class="fas fa-vial"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>أجهزة الكيمياء</h5>
+              <p>أجهزة تحليل كيمياء الدم ومحاليلها المختلفة.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="عروض اجهزة المعمل الاساسية.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=900&q=80" alt="أجهزة المعمل الأساسية">
+              <div class="category-icon"><i class="fas fa-flask"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>أجهزة المعمل الأساسية</h5>
+              <p>احتياجات المعمل الأساسية من أجهزة ومعدات.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="اجهزة معامل مستعملة بالضمان.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=900&q=80" alt="أجهزة مستعملة">
+              <div class="category-icon"><i class="fas fa-undo-alt"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>أجهزة مستعملة بالضمان</h5>
+              <p>أجهزة معامل مستعملة بحالة ممتازة وبضمان.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="صيانة وقطع غيار.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80" alt="صيانة وقطع غيار">
+              <div class="category-icon"><i class="fas fa-tools"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>صيانة وقطع غيار</h5>
+              <p>خدمات صيانة وقطع غيار للأجهزة الطبية والمعملية.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="املاح.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1581595219315-a187dd40c322?auto=format&fit=crop&w=900&q=80" alt="أجهزة أملاح">
+              <div class="category-icon"><i class="fas fa-bolt"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>أجهزة أملاح</h5>
+              <p>أجهزة Electrolyte Analyzer وتحليل الأملاح.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="اليزا.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1576671081837-49000212a370?auto=format&fit=crop&w=900&q=80" alt="أجهزة إليزا">
+              <div class="category-icon"><i class="fas fa-table"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>أجهزة إليزا</h5>
+              <p>أجهزة قارئ وغاسل إليزا للمعامل المتخصصة.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="التنفس.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="تنفسسس.jpg" alt="أجهزة التنفس">
+              <div class="category-icon"><i class="fas fa-lungs"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>أجهزة التنفس</h5>
+              <p>أجهزة تنفس ومستلزمات دعم تنفسي طبية.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="poc.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="poc.jpeg" alt="أجهزة POC">
+              <div class="category-icon"><i class="fas fa-bolt"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>أجهزة POC</h5>
+              <p>أجهزة Point Of Care للفحوصات السريعة والدقيقة.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="سونار.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=900&q=80" alt="أجهزة السونار">
+              <div class="category-icon"><i class="fas fa-wave-square"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>أجهزة السونار</h5>
+              <p>أجهزة Ultrasound للعيادات والمراكز الطبية.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="سنترفيوج.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1581093806997-124204d9fa9d?auto=format&fit=crop&w=900&q=80" alt="سنترفيوج">
+              <div class="category-icon"><i class="fas fa-sync-alt"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>سنترفيوج</h5>
+              <p>أجهزة الطرد المركزي بموديلات وسعات مختلفة.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="اجهزة هرمونات.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=80" alt="أجهزة هرمونات">
+              <div class="category-icon"><i class="fas fa-dna"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>أجهزة هرمونات</h5>
+              <p>أجهزة تحليل الهرمونات والفحوصات المناعية.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="تقطير مياه.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?auto=format&fit=crop&w=900&q=80" alt="تقطير مياه">
+              <div class="category-icon"><i class="fas fa-water"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>تقطير مياه</h5>
+              <p>أجهزة تقطير وتنقية المياه للمعامل.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="اجهزة سيولة.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=900&q=80" alt="أجهزة سيولة">
+              <div class="category-icon"><i class="fas fa-clock"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>أجهزة سيولة الدم</h5>
+              <p>أجهزة Coagulation لاختبارات السيولة والتجلط.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="اختبارات سريعة.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=900&q=80" alt="اختبارات سريعة">
+              <div class="category-icon"><i class="fas fa-vial-circle-check"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>اختبارات سريعة</h5>
+              <p>Rapid Tests للمعامل والعيادات والمراكز الطبية.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="اجهزة اشعة.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=900&q=80" alt="أجهزة الأشعة">
+              <div class="category-icon"><i class="fas fa-x-ray"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>أجهزة الأشعة</h5>
+              <p>تجهيزات وأجهزة أشعة للمراكز الطبية.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="محاليل الكيمياء.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1606206873764-fd15e242df52?auto=format&fit=crop&w=900&q=80" alt="محاليل كيمياء">
+              <div class="category-icon"><i class="fas fa-flask-vial"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>محاليل كيمياء</h5>
+              <p>محاليل Reagents لأجهزة الكيمياء المختلفة.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="cbc-solutions.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=900&q=80" alt="محاليل عد الدم">
+              <div class="category-icon"><i class="fas fa-droplet"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>محاليل عد الدم</h5>
+              <p>محاليل CBC للأجهزة والموديلات المختلفة.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="مستلزمات معملية.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80" alt="مستلزمات معملية">
+              <div class="category-icon"><i class="fas fa-syringe"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>مستلزمات معملية</h5>
+              <p>تيبس وأنابيب وسرنجات ومستلزمات تشغيل المعامل.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="محاليل فاين كير.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=900&q=80" alt="محاليل فاين كير">
+              <div class="category-icon"><i class="fas fa-heartbeat"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>محاليل فاين كير</h5>
+              <p>محاليل Finecare الأصلية للتشغيل والتحليل.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6 reveal">
+        <a href="device-solutions.html" class="category-link">
+          <div class="category-card">
+            <div class="category-img">
+              <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=900&q=80" alt="محاليل أجهزة">
+              <div class="category-icon"><i class="fas fa-prescription-bottle"></i></div>
+            </div>
+            <div class="category-content">
+              <h5>محاليل أجهزة</h5>
+              <p>محاليل تشغيل ومعايرة للأجهزة الطبية والمعملية.</p>
+              <span class="category-btn">تصفح القسم <i class="fas fa-arrow-left"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <footer class="footer-custom">
+    <div class="container text-center">
+      <h5>شركة الحكمة للتجهيزات الطبية</h5>
+      <p>بيع وصيانة الأجهزة الطبية والمعملية والمستلزمات الطبية</p>
+
+      <div class="footer-links mb-3">
+        <a href="index.html">الرئيسية</a>
+        <a href="عروض الحكمة.html">عروض الحكمة</a>
+        <a href="all-products.html">المنتجات</a>
+        <a href="صيانة وقطع غيار.html">الصيانة</a>
+        <a href="اراء.html">آراء العملاء</a>
+        <a href="contact.html">تواصل معنا</a>
+      </div>
+
+      <div class="social-icons mb-3">
+        <a href="https://www.facebook.com/profile.php?id=100065119627662" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/201003432587" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:elhekm.luxor@gmail.com"><i class="fas fa-envelope"></i></a>
+        <a href="tel:01021141996"><i class="fas fa-phone"></i></a>
+      </div>
+
+      <hr>
+      <div class="d-flex justify-content-between align-items-center flex-wrap">
+        <p class="copy mb-0">جميع الحقوق محفوظة &copy; 2026 شركة الحكمة للمستلزمات الطبية</p>
+        <p class="copy mb-0"><i class="fas fa-phone ms-1"></i> 01021141996</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/201003432587?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9" target="_blank" class="whatsapp-float">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    function performSearch() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      document.querySelectorAll(".category-card").forEach(card => {
+        const col = card.closest(".col-lg-3");
+        col.style.display = card.innerText.toLowerCase().includes(query) ? "" : "none";
+      });
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+      const icon = document.getElementById("darkModeIcon");
+      icon.className = document.body.classList.contains("dark-mode") ? "fas fa-sun" : "fas fa-moon";
+    }
+
+    const revealElements = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add("active"), index * 70);
+        }
+      });
+    }, { threshold:.15 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
